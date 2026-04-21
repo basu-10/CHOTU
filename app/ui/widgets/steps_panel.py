@@ -436,6 +436,27 @@ class StepsPanel(QFrame):
                     f"<br>{indent}"
                     f'<span style="color:{theme.TEXT_MUTED};">{detail_lines}</span>'
                 )
+            ctx = (step.meta or {}).get("context_stats")
+            if ctx:
+                total  = ctx.get("total", 0)
+                parts  = []
+                for key, lbl in [
+                    ("plan_prompt",   "plan prompt"),
+                    ("system_prompt", "system prompt"),
+                    ("conv_history",  "conv history"),
+                    ("tool_results",  "tool results"),
+                ]:
+                    val = ctx.get(key)
+                    if val:
+                        parts.append(f"{lbl}&nbsp;{val:,}")
+                breakdown = " &nbsp;|&nbsp; ".join(parts)
+                indent    = "&nbsp;" * (_STEP_KIND_PAD + 3)
+                log_html += (
+                    f"<br>{indent}"
+                    f'<span style="color:{theme.ACCENT}; font-size:10px;" '
+                    f'title="Estimated token count (chars÷4 approximation)">'
+                    f'~{total:,} tokens: {breakdown}</span>'
+                )
             self._append_log_html(log_html)
 
     # ── Internals ─────────────────────────────────────────────────────

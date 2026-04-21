@@ -25786,3 +25786,966 @@ RuntimeError: Signal source has been deleted
 2026-04-21 12:14:11.600  [MainThread/31972]  DEBUG    HEARTBEAT  main-thread alive
 2026-04-21 12:14:13.601  [MainThread/31972]  DEBUG    HEARTBEAT  main-thread alive
 2026-04-21 12:14:15.595  [MainThread/31972]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:34.229  [MainThread/32608]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 13:43:34.229  [MainThread/32608]  INFO       MainWindow.__init__ complete
+2026-04-21 13:43:34.229  [MainThread/32608]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 13:43:36.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:38.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:40.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:42.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:44.225  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:46.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:48.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:50.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:52.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:54.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:56.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:43:58.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:00.241  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:02.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:02.915  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:02.916  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:02.922  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:02.923  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:02.930  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:02.930  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:02.930  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:02.935  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:02.939  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:02.939  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:02.939  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:02.939  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:02.943  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:02.946  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:02.947  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:02.948  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:02.948  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:02.950  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:02.953  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:02.953  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:02.954  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:02.954  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:02.970  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:02.983  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:02.983  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:02.985  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:02.985  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:02.988  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:02.990  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:02.991  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:02.991  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:02.991  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:02.996  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:02.999  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:02.999  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:02.999  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:02.999  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.003  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.006  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.006  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.007  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.007  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.010  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.013  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.013  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.013  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.013  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.018  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.022  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.022  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.022  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.023  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.026  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.029  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.029  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.030  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:03.030  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.042  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.057  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.057  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:03.059  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:03.059  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.063  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.064  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.065  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:03.065  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.065  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.069  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.072  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.072  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.072  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.072  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.076  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.079  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.079  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.079  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.080  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.083  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.085  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.085  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.086  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.086  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.089  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.093  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.094  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.094  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:03.094  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.106  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.117  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.118  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:03.119  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:03.119  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.122  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.124  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.124  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:03.124  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:03.124  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.137  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.152  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.153  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:03.153  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:03.153  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.157  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.158  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.159  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:03.159  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:03.159  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.170  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.182  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.183  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:03.185  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:03.185  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.187  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.189  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.190  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:03.190  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.190  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.195  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.199  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.199  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.199  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.201  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.204  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.206  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.206  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.206  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:03.206  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.220  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.235  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.235  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:03.236  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:03.236  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.239  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.241  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.241  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:03.242  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.242  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.247  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.250  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.250  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.250  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.250  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.254  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.256  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.256  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.256  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:03.257  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.269  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.284  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.284  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:03.285  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:03.285  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.289  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.291  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.292  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:03.292  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:03.292  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.294  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.296  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.297  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:03.297  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:03.297  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:03.305  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:03.314  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:03.315  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:04.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:06.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:08.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:10.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:12.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:14.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:16.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:18.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:20.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:22.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:24.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:26.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:28.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:30.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:32.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:34.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:36.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:38.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:38.686  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:38.687  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.689  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.691  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.691  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:38.691  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.691  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.696  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.699  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.700  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.700  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.700  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.703  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.706  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.706  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.707  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.707  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.709  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.716  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.717  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.717  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:38.717  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.731  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.744  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.745  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:38.745  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:38.747  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.750  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.751  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.752  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:38.752  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.752  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.758  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.761  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.761  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.762  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.762  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.765  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.769  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.769  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.769  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.769  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.773  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.776  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.776  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.777  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.777  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.782  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.787  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.788  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.788  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.788  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.793  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.796  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.797  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.797  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:38.797  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.810  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.824  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.825  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:38.826  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:38.826  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.829  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.832  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.832  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:38.832  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.832  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.836  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.839  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.840  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.840  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.840  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.844  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.846  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.847  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.847  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.847  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.851  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.854  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.854  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.854  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:38.854  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.858  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.863  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.863  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:38.863  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:38.863  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.875  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.887  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.888  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:38.889  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:38.889  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.893  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.894  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.895  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:38.895  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:38.895  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:38.908  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:38.923  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:38.924  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:40.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:40.691  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:40.695  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.696  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.698  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.699  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:40.699  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.699  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.703  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.707  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.707  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.708  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.708  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.711  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.714  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.714  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.714  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.715  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.718  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.721  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.722  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.722  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:40.722  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.735  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.750  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.751  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:40.752  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:40.752  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.754  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.757  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.757  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:40.758  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.758  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.762  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.765  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.765  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.765  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.766  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.769  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.773  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.773  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.773  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.774  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.777  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.779  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.780  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.780  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.780  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.784  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.788  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.789  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.789  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.789  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.793  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.796  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.796  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.796  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:40.796  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.812  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.827  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.828  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:40.829  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:40.829  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.832  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.835  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.835  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:40.835  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.835  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.839  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.843  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.843  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.843  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.844  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.846  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.850  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.850  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.851  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.851  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.855  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.857  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.858  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.858  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:40.858  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.863  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.866  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.867  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:40.867  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:40.867  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.878  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.891  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.891  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:40.892  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:40.892  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.895  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.896  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.897  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:40.897  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:40.897  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:40.911  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:40.925  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:40.925  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.079  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.079  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.082  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.083  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.084  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.084  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.084  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.088  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.092  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.092  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.092  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.092  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.096  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.098  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.098  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.099  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.099  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.102  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.105  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.105  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.106  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.106  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.118  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.134  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.134  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.135  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.135  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.137  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.140  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.140  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.140  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.140  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.144  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.147  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.147  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.147  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.148  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.152  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.154  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.155  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.155  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.155  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.157  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.160  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.161  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.161  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.161  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.165  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.168  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.168  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.168  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.168  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.173  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.176  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.176  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.177  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.177  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.189  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.202  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.203  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.204  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.204  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.207  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.210  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.211  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.211  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.211  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.215  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.218  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.218  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.218  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.218  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.221  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.224  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.224  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.224  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.225  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.228  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.231  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.231  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.232  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.232  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.236  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.240  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.240  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.240  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.240  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.250  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.262  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.263  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.264  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.264  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.266  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.269  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.269  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.269  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.270  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.285  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.299  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.300  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.301  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.301  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.304  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.306  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.306  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.306  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.306  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.318  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.330  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.332  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.332  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.332  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.334  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.337  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.338  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.338  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.338  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.342  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.346  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.346  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.347  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.347  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.350  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.354  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.354  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.354  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.355  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.366  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.383  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.384  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.385  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.385  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.387  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.390  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.390  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.390  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.390  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.395  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.399  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.400  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.400  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.400  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.403  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.406  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.406  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.407  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.407  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.422  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.437  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.437  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.439  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:44:42.439  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.441  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.443  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.445  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:44:42.445  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:44:42.445  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.447  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.449  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.449  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:44:42.450  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:44:42.450  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:44:42.457  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:44:42.466  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:44:42.466  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:44:42.469  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:44.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:46.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:48.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:50.225  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:52.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:54.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:56.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:44:58.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:00.225  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:02.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:04.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:06.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:08.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:10.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:12.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:14.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:16.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:18.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:20.235  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:22.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:24.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:26.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:28.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:30.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:32.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:34.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:36.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:38.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:40.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:42.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:44.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:46.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:48.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:50.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:52.255  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:54.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:56.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:45:58.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:00.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:02.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:04.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:06.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:08.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:10.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:12.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:14.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:16.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:18.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:20.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:22.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:24.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:26.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:28.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:30.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:32.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:34.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:36.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:38.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:39.880  [MainThread/32608]  INFO     _on_message_sent  len=70  session=ccbc3793-b9c1-4bba-8510-691997e7a617
+2026-04-21 13:46:39.905  [MainThread/32608]  INFO     WorkQueue.submit: session=ccbc3793  queue_depth=1
+2026-04-21 13:46:39.911  [MainThread/32608]  INFO     WorkQueue: starting run for session=ccbc3793
+2026-04-21 13:46:39.940  [Dummy-1/16924]  INFO     Research graph compiled and checkpointer initialised
+2026-04-21 13:46:39.956  [Dummy-1/16924]  INFO     planner_node: context ~786 tokens  (plan_prompt=769, conv_history=17)
+2026-04-21 13:46:39.956  [Dummy-1/16924]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-21 13:46:40.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:41.109  [Dummy-1/16924]  INFO     planner_node: trying model 'nvidia/nemotron-3-nano-30b-a3b:free'
+2026-04-21 13:46:42.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:44.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:46.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:48.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:49.377  [Dummy-1/16924]  INFO     planner_node: plan obtained from model 'nvidia/nemotron-3-nano-30b-a3b:free'
+2026-04-21 13:46:49.377  [Dummy-1/16924]  INFO     planner_node: plan has 3 tool calls: ['web_search', 'wiki_search', 'arxiv_search']
+2026-04-21 13:46:49.381  [ThreadPoolExecutor-1_2/5796]  INFO     tool_executor: running web_search with args={'query': 'new developments in transformer technology AI LLMs'}
+2026-04-21 13:46:49.382  [ThreadPoolExecutor-1_3/21660]  INFO     tool_executor: running wiki_search with args={'query': 'Transformer (machine learning model)'}
+2026-04-21 13:46:49.385  [ThreadPoolExecutor-1_4/17948]  INFO     tool_executor: running arxiv_search with args={'query': 'transformer'}
+2026-04-21 13:46:49.387  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:46:49.388  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:46:49.392  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:46:49.396  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:46:49.397  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:46:50.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:50.797  [ThreadPoolExecutor-1_2/5796]  INFO     tool_executor: web_search returned 1928 chars
+2026-04-21 13:46:50.798  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:46:50.799  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:46:50.803  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:46:50.807  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:46:50.808  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:46:51.485  [ThreadPoolExecutor-1_4/17948]  INFO     tool_executor: arxiv_search returned 4129 chars
+2026-04-21 13:46:51.486  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:46:51.486  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:46:51.493  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:46:51.500  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:46:51.500  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:46:52.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:53.301  [ThreadPoolExecutor-1_3/21660]  INFO     tool_executor: wiki_search returned 1000 chars
+2026-04-21 13:46:53.302  [Dummy-1/16924]  INFO     synthesizer_node: context ~1889 tokens  (system_prompt=70, conv_history=17, tool_results=1802)
+2026-04-21 13:46:53.302  [Dummy-1/16924]  INFO     synthesizer_node: calling synthesis LLM, 3 tool results
+2026-04-21 13:46:53.304  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:46:53.304  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:46:53.307  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:46:53.310  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:46:53.313  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:46:54.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:56.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:46:58.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:00.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:02.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:04.235  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:06.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:08.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:10.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:12.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:14.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:16.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:18.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:20.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:20.469  [Dummy-1/16924]  INFO     synthesizer_node: got answer (9368 chars) from nvidia/nemotron-3-nano-30b-a3b:free
+2026-04-21 13:47:20.481  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:47:20.483  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:47:20.498  [Dummy-1/16924]  INFO     stream_agent: session=ccbc3793 done in 40.5s, 5 steps
+2026-04-21 13:47:20.499  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:47:20.512  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:47:20.512  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:47:20.530  [MainThread/32608]  INFO     _on_queue_finished  session=ccbc3793  reply_len=9368
+2026-04-21 13:47:22.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:24.225  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:26.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:28.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:30.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:32.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:34.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:36.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:38.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:40.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:42.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:44.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:46.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:48.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:50.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:52.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:54.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:56.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:47:58.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:00.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:02.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:04.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:06.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:08.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:10.225  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:12.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:14.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:16.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:18.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:20.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:22.235  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:24.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:26.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:28.225  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:30.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:32.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:34.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:36.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:38.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:40.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:42.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:44.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:46.235  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:48.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:50.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:52.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:54.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:56.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:48:58.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:00.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:02.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:04.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:06.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:08.235  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:10.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:12.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:14.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:16.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:18.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:20.147  [MainThread/32608]  INFO     _on_message_sent  len=37  session=ccbc3793-b9c1-4bba-8510-691997e7a617
+2026-04-21 13:49:20.166  [MainThread/32608]  INFO     WorkQueue.submit: session=ccbc3793  queue_depth=1
+2026-04-21 13:49:20.171  [MainThread/32608]  INFO     WorkQueue: starting run for session=ccbc3793
+2026-04-21 13:49:20.185  [Dummy-2/20104]  INFO     planner_node: context ~3138 tokens  (plan_prompt=769, conv_history=2369)
+2026-04-21 13:49:20.185  [Dummy-2/20104]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-21 13:49:20.189  [Dummy-2/20104]  INFO     planner_node: trying model 'nvidia/nemotron-3-nano-30b-a3b:free'
+2026-04-21 13:49:20.225  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:22.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:24.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:26.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:27.700  [Dummy-2/20104]  INFO     planner_node: plan obtained from model 'nvidia/nemotron-3-nano-30b-a3b:free'
+2026-04-21 13:49:27.701  [Dummy-2/20104]  INFO     planner_node: plan has 3 tool calls: ['web_search', 'arxiv_search', 'wiki_search']
+2026-04-21 13:49:27.704  [ThreadPoolExecutor-2_2/27476]  INFO     tool_executor: running web_search with args={'query': 'latest transformer developments in AI LLMs 2024 2025'}
+2026-04-21 13:49:27.705  [ThreadPoolExecutor-2_3/22700]  INFO     tool_executor: running arxiv_search with args={'query': 'transformer 2024'}
+2026-04-21 13:49:27.706  [ThreadPoolExecutor-2_4/26940]  INFO     tool_executor: running wiki_search with args={'query': 'Transformer (deep learning)'}
+2026-04-21 13:49:27.708  [MainThread/32608]  DEBUG    add_step  kind=thinking  start
+2026-04-21 13:49:27.712  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:49:27.716  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:49:27.719  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:49:27.719  [MainThread/32608]  DEBUG    add_step  done  kind=thinking
+2026-04-21 13:49:28.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:29.420  [ThreadPoolExecutor-2_3/22700]  INFO     tool_executor: arxiv_search returned 4067 chars
+2026-04-21 13:49:29.421  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:49:29.421  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:49:29.428  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:49:29.435  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:49:29.435  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:49:30.220  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:30.253  [ThreadPoolExecutor-2_2/27476]  INFO     tool_executor: web_search returned 1276 chars
+2026-04-21 13:49:30.254  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:49:30.254  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:49:30.258  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:49:30.261  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:49:30.261  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:49:31.541  [ThreadPoolExecutor-2_4/26940]  INFO     tool_executor: wiki_search returned 1000 chars
+2026-04-21 13:49:31.543  [Dummy-2/20104]  INFO     synthesizer_node: context ~4062 tokens  (system_prompt=70, conv_history=2368, tool_results=1624)
+2026-04-21 13:49:31.544  [Dummy-2/20104]  INFO     synthesizer_node: calling synthesis LLM, 3 tool results
+2026-04-21 13:49:31.544  [MainThread/32608]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 13:49:31.544  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:49:31.550  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:49:31.557  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:49:31.558  [MainThread/32608]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 13:49:32.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:34.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:36.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:38.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:40.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:42.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:44.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:46.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:48.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:50.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:52.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:54.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:56.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:49:58.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:00.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:02.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:04.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:06.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:08.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:10.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:12.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:12.644  [Dummy-2/20104]  INFO     synthesizer_node: got answer (14226 chars) from nvidia/nemotron-3-nano-30b-a3b:free
+2026-04-21 13:50:12.654  [MainThread/32608]  DEBUG    add_step  kind=answer  start
+2026-04-21 13:50:12.655  [MainThread/32608]  DEBUG    add_step  creating StepWidget
+2026-04-21 13:50:12.671  [Dummy-2/20104]  INFO     stream_agent: session=ccbc3793 done in 52.5s, 5 steps
+2026-04-21 13:50:12.671  [MainThread/32608]  DEBUG    add_step  inserting widget into layout
+2026-04-21 13:50:12.684  [MainThread/32608]  DEBUG    add_step  appending log html
+2026-04-21 13:50:12.686  [MainThread/32608]  DEBUG    add_step  done  kind=answer
+2026-04-21 13:50:12.702  [MainThread/32608]  INFO     _on_queue_finished  session=ccbc3793  reply_len=14226
+2026-04-21 13:50:14.234  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:16.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:18.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:20.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:22.228  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:24.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:26.232  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:28.221  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:30.229  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:32.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:34.231  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:36.226  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:38.235  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:40.227  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:42.223  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:44.224  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:46.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:48.222  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:50.233  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:52.230  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:54.236  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:56.240  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:50:58.236  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:00.244  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:02.248  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:04.238  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:06.249  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:08.246  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:10.240  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:12.249  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:14.245  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:16.241  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:18.239  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:20.247  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:22.236  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:24.249  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:26.242  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:28.244  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:30.244  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:32.249  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:34.242  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:36.242  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:38.247  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:40.244  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:42.240  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:44.243  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:46.242  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:48.236  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:50.240  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:52.248  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:54.242  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:56.245  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:51:58.248  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:00.247  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:02.236  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:04.248  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:06.245  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:08.237  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:10.245  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:12.236  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:14.244  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:16.259  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:18.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:20.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:22.274  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:24.277  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:26.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:28.273  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:30.275  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:32.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:34.279  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:36.269  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:38.269  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:40.271  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:42.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:44.273  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:46.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:48.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:50.274  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:52.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:54.274  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:56.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:52:58.273  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:00.273  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:02.273  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:04.278  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:06.275  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:08.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:10.275  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:12.269  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:14.278  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:16.274  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:18.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:20.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:22.272  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:24.277  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:26.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:28.276  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:30.270  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:32.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:34.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:36.271  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:38.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:40.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:42.271  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:44.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:46.270  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:48.275  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:50.269  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:52.274  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:54.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:56.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:53:58.274  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:00.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:02.272  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:04.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:06.271  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:08.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:10.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:12.269  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:14.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:16.269  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:18.273  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:20.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:22.273  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:24.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:26.277  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:28.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:30.275  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:32.267  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:34.275  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:36.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:38.277  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:40.268  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:42.276  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:44.271  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:46.272  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:48.274  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:50.271  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:52.277  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:54.272  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 13:54:56.269  [MainThread/32608]  DEBUG    HEARTBEAT  main-thread alive

@@ -62,3 +62,7 @@ class ResearchState(TypedDict):
     search_plan: SearchPlan | None
     # Final answer text for the current turn (overwritten each turn)
     final_answer: str | None
+    # Ephemeral: token-count breakdown from the most recent LLM call (overwritten each LLM step)
+    context_stats: dict | None
+    # Ephemeral: name of the model used in the most recent LLM call
+    used_model: str

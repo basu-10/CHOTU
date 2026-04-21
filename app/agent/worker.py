@@ -69,12 +69,12 @@ async def stream_agent(
 
             for event in graph.stream(input_state, config, stream_mode="updates"):
                 for node_name, node_update in event.items():
-                    step = _node_to_step(node_name, node_update)
-                    if step:
+                    for step in _node_to_steps(node_name, node_update):
                         steps.append({
                             "kind":   step.kind,
                             "label":  step.label,
                             "detail": step.detail,
+                            "meta":   step.meta,
                         })
                         loop.call_soon_threadsafe(item_q.put_nowait, ("step", step))
 
@@ -134,38 +134,52 @@ async def stream_agent(
 # Internal helpers
 # ---------------------------------------------------------------------------
 
-def _node_to_step(node_name: str, node_update: dict[str, Any]) -> AgentStep | None:
-    """Convert a LangGraph node update dict to an AgentStep, or None."""
+def _node_to_steps(node_name: str, node_update: dict[str, Any]) -> list[AgentStep]:
+    """Convert a LangGraph node update dict to a list of AgentSteps (may be empty)."""
+    import json as _json
 
-    # Extract optional context stats threaded back from graph nodes
-    context_stats = node_update.get("_context_stats")
-    used_model    = node_update.get("_used_model", "")
+    # Context stats and model name are now valid ResearchState fields, so LangGraph
+    # preserves them in stream updates (underscore-prefixed keys were stripped).
+    context_stats = node_update.get("context_stats")
+    used_model    = node_update.get("used_model", "")
 
     if node_name == "planner_node":
         plan       = node_update.get("search_plan")
         reasoning  = ""
-        tool_names: list[str] = []
+        tool_calls_spec: list = []
         if plan is not None:
-            reasoning  = getattr(plan, "reasoning", "") or ""
-            tool_names = [tc.tool_name for tc in (getattr(plan, "tool_calls", None) or [])]
+            reasoning       = getattr(plan, "reasoning", "") or ""
+            tool_calls_spec = getattr(plan, "tool_calls", None) or []
+
+        tool_names = [tc.tool_name for tc in tool_calls_spec]
         label = f"Planning: {', '.join(tool_names)}" if tool_names else "Planning (no tools)"
         meta: dict = {}
         if used_model:
             meta["llm_model"] = used_model
         if context_stats:
             meta["context_stats"] = context_stats
-        return AgentStep(kind="thinking", label=label, detail=reasoning, meta=meta or None)
+        steps = [AgentStep(kind="thinking", label=label, detail=reasoning, meta=meta or None)]
+
+        # Emit one tool_call step per planned tool so the UI shows call inputs
+        for tc in tool_calls_spec:
+            args_text = _json.dumps(tc.args, indent=2, ensure_ascii=False) if tc.args else "(no args)"
+            steps.append(AgentStep(
+                kind   = "tool_call",
+                label  = f"Calling: {tc.tool_name}",
+                detail = args_text,
+            ))
+        return steps
 
     if node_name == "tool_executor":
         for msg in (node_update.get("messages") or []):
             if isinstance(msg, ToolMessage):
                 content  = msg.content or ""
                 is_error = content.startswith("[TOOL ERROR]")
-                return AgentStep(
+                return [AgentStep(
                     kind   = "tool_result",
                     label  = "Tool error" if is_error else "Tool result",
                     detail = content,
-                )
+                )]
 
     if node_name == "synthesizer_node":
         for msg in (node_update.get("messages") or []):
@@ -181,6 +195,6 @@ def _node_to_step(node_name: str, node_update: dict[str, Any]) -> AgentStep | No
                     meta["llm_model"] = used_model
                 if context_stats:
                     meta["context_stats"] = context_stats
-                return AgentStep(kind="answer", label="Answer", detail=content, meta=meta or None)
+                return [AgentStep(kind="answer", label="Answer", detail=content, meta=meta or None)]
 
-    return None
+    return []

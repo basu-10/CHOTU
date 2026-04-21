@@ -169,7 +169,7 @@ def planner_node(state: ResearchState) -> dict:
     )
 
     if not valid_calls:
-        return {"search_plan": plan, "final_answer": None, "_context_stats": context_stats, "_used_model": used_model}
+        return {"search_plan": plan, "final_answer": None, "context_stats": context_stats, "used_model": used_model}
 
     # Build AIMessage with tool_calls so ToolMessages can reference them
     lc_tool_calls = [
@@ -182,7 +182,7 @@ def planner_node(state: ResearchState) -> dict:
         for tc in valid_calls
     ]
     ai_msg = AIMessage(content="", tool_calls=lc_tool_calls)
-    return {"messages": [ai_msg], "search_plan": plan, "final_answer": None, "_context_stats": context_stats, "_used_model": used_model}
+    return {"messages": [ai_msg], "search_plan": plan, "final_answer": None, "context_stats": context_stats, "used_model": used_model}
 
 
 def _extract_conversation_text(messages: list) -> str:
@@ -411,8 +411,8 @@ def synthesizer_node(state: ResearchState) -> dict:
             return {
                 "messages":     [AIMessage(content=answer)],
                 "final_answer": answer,
-                "_context_stats": context_stats,
-                "_used_model":    model_name,
+                "context_stats": context_stats,
+                "used_model":    model_name,
             }
         except Exception as exc:
             _log.warning("synthesizer_node: model %s failed: %s", model_name, exc)
@@ -424,7 +424,7 @@ def synthesizer_node(state: ResearchState) -> dict:
     return {
         "messages":     [AIMessage(content=err_msg)],
         "final_answer": err_msg,
-        "_context_stats": context_stats,
+        "context_stats": context_stats,
     }
 
 
