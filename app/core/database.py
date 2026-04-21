@@ -79,6 +79,35 @@ def init_db() -> None:
             conn.commit()
         except sqlite3.OperationalError:
             pass  # Column already exists
+        # ── Test-run tables ───────────────────────────────────────────
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS test_runs (
+                id         TEXT PRIMARY KEY,
+                name       TEXT NOT NULL,
+                config     TEXT NOT NULL DEFAULT '{}',
+                status     TEXT NOT NULL DEFAULT 'pending',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS test_cells (
+                id            TEXT PRIMARY KEY,
+                run_id        TEXT NOT NULL REFERENCES test_runs(id) ON DELETE CASCADE,
+                provider_id   TEXT NOT NULL,
+                provider_name TEXT NOT NULL,
+                query_idx     INTEGER NOT NULL,
+                query_text    TEXT NOT NULL,
+                query_kind    TEXT NOT NULL DEFAULT 'standalone',
+                status        TEXT NOT NULL DEFAULT 'pending',
+                steps         TEXT,
+                final_answer  TEXT,
+                latency_s     REAL,
+                error         TEXT,
+                created_at    TEXT NOT NULL
+            )
+        """)
+        conn.commit()
         conn.execute("""
             CREATE TABLE IF NOT EXISTS connection_profiles (
                 id          TEXT PRIMARY KEY,
@@ -474,6 +503,201 @@ def set_active_profile(profile_id: str) -> None:
             "UPDATE connection_profiles SET is_active=1, updated_at=? WHERE id=?",
             (_now(), profile_id),
         )
+        conn.commit()
+
+
+def get_usage_stats() -> dict:
+    """
+    Scan all assistant messages across every workspace and extract aggregated
+    usage statistics from the stored tool_steps JSON.
+
+    Returns
+    -------
+    {
+      "tool_calls":   {tool_name: int},
+      "llm_calls":    {model_name: {"planner": int, "synthesizer": int}},
+      "url_domains":  {domain: int},
+      "per_workspace": {ws_id: {"name": str, "color": str, "runs": int,
+                                 "tool_calls": int, "llm_calls": int}},
+      "total_runs":    int,
+    }
+    """
+    from urllib.parse import urlparse
+    from collections import defaultdict
+
+    tool_calls:    dict[str, int]  = defaultdict(int)
+    llm_calls:     dict[str, dict] = defaultdict(lambda: {"planner": 0, "synthesizer": 0})
+    url_domains:   dict[str, int]  = defaultdict(int)
+    per_workspace: dict[str, dict] = {}
+    total_runs = 0
+
+    # Pre-populate workspace entries
+    for ws in list_workspaces():
+        per_workspace[ws["id"]] = {
+            "name": ws["name"], "color": ws["color"],
+            "runs": 0, "tool_calls": 0, "llm_calls": 0,
+        }
+
+    with _connect() as conn:
+        rows = conn.execute("""
+            SELECT m.tool_steps, s.workspace_id
+            FROM messages m
+            JOIN sessions s ON m.session_id = s.id
+            WHERE m.role = 'assistant' AND m.tool_steps IS NOT NULL
+        """).fetchall()
+
+    for row in rows:
+        try:
+            steps = json.loads(row["tool_steps"]) or []
+        except Exception:
+            continue
+        if not steps:
+            continue
+
+        ws_id = row["workspace_id"]
+        ws_entry = per_workspace.setdefault(ws_id, {
+            "name": ws_id[:8], "color": "#4A90D9",
+            "runs": 0, "tool_calls": 0, "llm_calls": 0,
+        })
+        total_runs += 1
+        ws_entry["runs"] += 1
+
+        for step in steps:
+            kind  = step.get("kind", "")
+            label = step.get("label", "")
+            meta  = step.get("meta") or {}
+
+            if kind == "tool_call":
+                # label is "Calling: {tool_name}"
+                tool_name = label.removeprefix("Calling:").strip()
+                if tool_name:
+                    tool_calls[tool_name] += 1
+                    ws_entry["tool_calls"] += 1
+                    # For visit_url, extract the domain from the detail JSON
+                    if tool_name == "visit_url":
+                        try:
+                            args = json.loads(step.get("detail") or "{}")
+                            url  = args.get("url", "")
+                            parsed = urlparse(url)
+                            domain = parsed.netloc or url[:40]
+                            if domain:
+                                url_domains[domain] += 1
+                        except Exception:
+                            pass
+
+            elif kind in ("thinking", "answer"):
+                model = (meta.get("llm_model") or "").strip()
+                if model:
+                    role_key = "planner" if kind == "thinking" else "synthesizer"
+                    llm_calls[model][role_key] += 1
+                    ws_entry["llm_calls"] += 1
+
+    return {
+        "tool_calls":    dict(sorted(tool_calls.items(), key=lambda x: -x[1])),
+        "llm_calls":     {k: dict(v) for k, v in sorted(
+                             llm_calls.items(),
+                             key=lambda x: -(x[1]["planner"] + x[1]["synthesizer"]),
+                         )},
+        "url_domains":   dict(sorted(url_domains.items(), key=lambda x: -x[1])),
+        "per_workspace": per_workspace,
+        "total_runs":    total_runs,
+    }
+
+
+def create_test_run(name: str, config: dict) -> str:
+    run_id = str(uuid.uuid4())
+    now = _now()
+    with _connect() as conn:
+        conn.execute(
+            "INSERT INTO test_runs (id, name, config, status, created_at, updated_at) VALUES (?,?,?,?,?,?)",
+            (run_id, name, json.dumps(config), "pending", now, now),
+        )
+        conn.commit()
+    return run_id
+
+
+def update_test_run_status(run_id: str, status: str) -> None:
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE test_runs SET status=?, updated_at=? WHERE id=?",
+            (status, _now(), run_id),
+        )
+        conn.commit()
+
+
+def list_test_runs() -> list[dict]:
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT id, name, config, status, created_at, updated_at FROM test_runs ORDER BY created_at DESC"
+        ).fetchall()
+    result = []
+    for r in rows:
+        d = dict(r)
+        d["config"] = json.loads(d["config"]) if d["config"] else {}
+        result.append(d)
+    return result
+
+
+def add_test_cell(
+    run_id: str,
+    provider_id: str,
+    provider_name: str,
+    query_idx: int,
+    query_text: str,
+    query_kind: str,
+) -> str:
+    cell_id = str(uuid.uuid4())
+    with _connect() as conn:
+        conn.execute(
+            "INSERT INTO test_cells (id, run_id, provider_id, provider_name, query_idx, "
+            "query_text, query_kind, status, created_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            (cell_id, run_id, provider_id, provider_name, query_idx,
+             query_text, query_kind, "pending", _now()),
+        )
+        conn.commit()
+    return cell_id
+
+
+def update_test_cell(
+    cell_id: str,
+    status: str,
+    steps: list | None = None,
+    final_answer: str | None = None,
+    latency_s: float | None = None,
+    error: str | None = None,
+) -> None:
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE test_cells SET status=?, steps=?, final_answer=?, latency_s=?, error=? WHERE id=?",
+            (
+                status,
+                json.dumps(steps) if steps is not None else None,
+                final_answer,
+                latency_s,
+                error,
+                cell_id,
+            ),
+        )
+        conn.commit()
+
+
+def get_test_cells(run_id: str) -> list[dict]:
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM test_cells WHERE run_id=? ORDER BY provider_id, query_idx",
+            (run_id,),
+        ).fetchall()
+    result = []
+    for r in rows:
+        d = dict(r)
+        d["steps"] = json.loads(d["steps"]) if d["steps"] else []
+        result.append(d)
+    return result
+
+
+def delete_test_run(run_id: str) -> None:
+    with _connect() as conn:
+        conn.execute("DELETE FROM test_runs WHERE id=?", (run_id,))
         conn.commit()
 
 

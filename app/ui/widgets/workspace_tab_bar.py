@@ -21,8 +21,10 @@ home_requested()
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QColor
+from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import (
     QColorDialog, QComboBox, QDialog, QDialogButtonBox, QFrame, QHBoxLayout,
     QLabel, QLineEdit, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
@@ -44,9 +46,11 @@ class WorkspaceTabBar(QWidget):
     workspace_switched = Signal(str)   # workspace_id
     workspace_created  = Signal()
     workspace_renamed  = Signal(str, str)  # workspace_id, new_name
-    app_settings_requested = Signal()
+    app_settings_requested   = Signal()
     sidebar_toggle_requested = Signal()
-    home_requested = Signal()
+    home_requested           = Signal()
+    dashboard_requested      = Signal()
+    testspace_requested      = Signal()
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -75,6 +79,11 @@ class WorkspaceTabBar(QWidget):
         self._home_btn.setObjectName("home_btn")
         self._home_btn.setToolTip("Open the CHOTU home page")
         self._home_btn.clicked.connect(self.home_requested)
+        _face = Path(__file__).parents[3] / "assets" / "CHOTU_robot_face.png"
+        if _face.exists():
+            self._home_btn.setIcon(QIcon(str(_face)))
+            from PySide6.QtCore import QSize
+            self._home_btn.setIconSize(QSize(24, 24))
         app_col.addWidget(self._home_btn)
 
         app_subtitle = QLabel("Your Tiny Assistant")
@@ -101,6 +110,20 @@ class WorkspaceTabBar(QWidget):
 
         self._scroll.setWidget(self._tab_container)
         surface_layout.addWidget(self._scroll, 1)
+
+        self._testspace_btn = QPushButton("🧪")
+        self._testspace_btn.setFixedSize(32, 32)
+        self._testspace_btn.setToolTip("Open Testspace — batch test queries across provider presets")
+        self._testspace_btn.setObjectName("flat_btn")
+        self._testspace_btn.clicked.connect(self.testspace_requested)
+        surface_layout.addWidget(self._testspace_btn)
+
+        self._dashboard_btn = QPushButton("📊")
+        self._dashboard_btn.setFixedSize(32, 32)
+        self._dashboard_btn.setToolTip("View usage dashboard — tool calls, endpoints, domains")
+        self._dashboard_btn.setObjectName("flat_btn")
+        self._dashboard_btn.clicked.connect(self.dashboard_requested)
+        surface_layout.addWidget(self._dashboard_btn)
 
         self._settings_btn = QPushButton("⚙")
         self._settings_btn.setFixedSize(32, 32)

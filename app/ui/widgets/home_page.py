@@ -6,7 +6,10 @@ Shown when the user clicks the CHOTU label in the top bar.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QScrollArea, QVBoxLayout, QWidget,
 )
@@ -34,18 +37,21 @@ class HomePage(QWidget):
 
         hero = QFrame()
         hero.setObjectName("home_hero")
-        hero_layout = QVBoxLayout(hero)
+        hero_layout = QHBoxLayout(hero)
         hero_layout.setContentsMargins(22, 22, 22, 22)
-        hero_layout.setSpacing(8)
+        hero_layout.setSpacing(24)
+
+        text_col = QVBoxLayout()
+        text_col.setSpacing(8)
 
         badge = QLabel("CHOTU")
         badge.setObjectName("section_label")
-        hero_layout.addWidget(badge)
+        text_col.addWidget(badge)
 
         title = QLabel("One app, many workflow-specific workspaces")
         title.setObjectName("home_title")
         title.setWordWrap(True)
-        hero_layout.addWidget(title)
+        text_col.addWidget(title)
 
         subtitle = QLabel(
             "Create separate workspaces for different tasks, keep their tool sets fixed, "
@@ -53,7 +59,20 @@ class HomePage(QWidget):
         )
         subtitle.setObjectName("home_subtitle")
         subtitle.setWordWrap(True)
-        hero_layout.addWidget(subtitle)
+        text_col.addWidget(subtitle)
+        text_col.addStretch(1)
+        hero_layout.addLayout(text_col, 1)
+
+        _poster_path = Path(__file__).parents[3] / "assets" / "CHOTU_POSTER_transparent_bg.png"
+        if _poster_path.exists():
+            poster_label = QLabel()
+            poster_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            pixmap = QPixmap(str(_poster_path)).scaledToHeight(
+                180, Qt.TransformationMode.SmoothTransformation
+            )
+            poster_label.setPixmap(pixmap)
+            hero_layout.addWidget(poster_label)
+
         content.addWidget(hero)
 
         first_row = QHBoxLayout()

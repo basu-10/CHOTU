@@ -4,8 +4,10 @@ Sidebar widget — session list, new-chat button, collapse control, and settings
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QColor
+from PySide6.QtGui import QColor, QPixmap
 from PySide6.QtWidgets import (
     QFrame, QInputDialog, QLabel, QListWidget, QListWidgetItem,
     QMenu, QMessageBox, QPushButton, QSizePolicy, QVBoxLayout, QWidget,
@@ -105,6 +107,18 @@ class Sidebar(QFrame):
         self._list.currentItemChanged.connect(self._on_item_changed)
         self._list.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
         layout.addWidget(self._list, 1)
+
+        _robot_path = Path(__file__).parents[3] / "assets" / "CHOTU_robot_full.png"
+        if _robot_path.exists():
+            robot_label = QLabel()
+            robot_label.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom)
+            robot_label.setContentsMargins(0, 6, 0, 0)
+            _pm = QPixmap(str(_robot_path)).scaledToWidth(
+                100, Qt.TransformationMode.SmoothTransformation
+            )
+            robot_label.setPixmap(_pm)
+            robot_label.setToolTip("CHOTU")
+            layout.addWidget(robot_label)
 
         theme.emitter.theme_changed.connect(lambda _: self._apply_inline_styles())
 

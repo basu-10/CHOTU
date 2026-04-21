@@ -6,8 +6,10 @@ ChatPanel, and StepsPanel.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, Slot
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QDialog, QHBoxLayout, QMainWindow, QSplitter, QStackedWidget, QVBoxLayout, QWidget,
 )
@@ -21,7 +23,9 @@ from app.core.logger import attach_session_file_handler, log, log_sep
 from app.core.notifications import get_notification_service
 from app.ui import theme
 from app.ui.widgets.chat_panel import ChatPanel
+from app.ui.widgets.dashboard import DashboardPage
 from app.ui.widgets.home_page import HomePage
+from app.ui.widgets.test_page import TestPage
 from app.ui.widgets.notification_manager import NotificationManager
 from app.ui.widgets.sidebar import Sidebar
 from app.ui.widgets.steps_panel import StepsPanel
@@ -36,6 +40,10 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(theme.APP_NAME)
         self.resize(1280, 780)
         self.setMinimumSize(800, 500)
+
+        _logo = Path(__file__).parents[2] / "assets" / "CHOTU_robot_face.png"
+        if _logo.exists():
+            self.setWindowIcon(QIcon(str(_logo)))
 
         self._current_workspace_id: str | None = None
         self._current_session_id:   str | None = None
@@ -69,6 +77,12 @@ class MainWindow(QMainWindow):
         self._home_page = HomePage()
         self._content_stack.addWidget(self._home_page)
 
+        self._dashboard_page = DashboardPage()
+        self._content_stack.addWidget(self._dashboard_page)
+
+        self._test_page = TestPage()
+        self._content_stack.addWidget(self._test_page)
+
         # Main horizontal splitter: sidebar | chat | steps
         self._main_splitter = QSplitter(Qt.Horizontal)
         self._main_splitter.setHandleWidth(2)
@@ -101,6 +115,8 @@ class MainWindow(QMainWindow):
         self._ws_tab_bar.app_settings_requested.connect(self._open_settings)
         self._ws_tab_bar.sidebar_toggle_requested.connect(self._toggle_sidebar)
         self._ws_tab_bar.home_requested.connect(self._show_home_page)
+        self._ws_tab_bar.dashboard_requested.connect(self._show_dashboard_page)
+        self._ws_tab_bar.testspace_requested.connect(self._show_test_page)
 
         self._sidebar.session_selected.connect(self._on_session_selected)
         self._sidebar.new_session_requested.connect(self._on_new_session)
@@ -141,6 +157,14 @@ class MainWindow(QMainWindow):
 
     def _show_home_page(self) -> None:
         self._content_stack.setCurrentWidget(self._home_page)
+
+    def _show_dashboard_page(self) -> None:
+        self._dashboard_page.refresh()
+        self._content_stack.setCurrentWidget(self._dashboard_page)
+
+    def _show_test_page(self) -> None:
+        self._test_page._config.reload_providers()
+        self._content_stack.setCurrentWidget(self._test_page)
 
     # -- Utilities ---------------------------------------------------------
 

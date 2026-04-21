@@ -273,23 +273,24 @@ def planner_node(state: ResearchState) -> dict:
     return {"messages": [ai_msg], "search_plan": plan, "final_answer": None, "context_stats": context_stats, "used_model": used_model}
 
 
-def _extract_conversation_text(messages: list) -> str:
+_SLIDE_DATA_CHAR_LIMIT = 40_000   # ~10k tokens — safe for cheap/small models
+
+
+def _extract_conversation_text(messages: list, max_chars: int = 0) -> str:
     """
     Build the authoritative source text for slide/text-dump generation from
     LangGraph state.
 
-    Both raw tool results AND synthesized assistant answers are treated as
-    primary content — the structuring model should preserve ALL of it.
+    Ordering (most-to-least concise — cheaper models are served first):
+      1. Assistant (AIMessage) synthesized responses — human-readable summaries.
+      2. Raw tool results (ToolMessage) — verbose but richest source of detail.
 
-    Ordering:
-      1. Raw tool results (ToolMessage) — the unfiltered research data; richest
-         and most detailed source of facts, figures, and findings.
-      2. Assistant (AIMessage) synthesized responses — human-readable summaries
-         that capture what was actually discussed.  Included so the model can
-         use the assistant's framing and organisation as a guide.
-
-    Both sections are labelled clearly so the structuring model knows that
-    EVERYTHING here should be preserved in the output, not condensed.
+    When *max_chars* > 0 the output is capped:
+      • Assistant summaries are included in full first (they're the most concise
+        and are exactly what the user saw, so they make the best slide source).
+      • Raw tool dumps fill the remaining budget, oldest results dropped first
+        when the cap is hit.  A truncation notice is appended so the structuring
+        model knows the content may be incomplete.
     """
     tool_parts: list[str] = []
     assistant_parts: list[str] = []
@@ -301,18 +302,46 @@ def _extract_conversation_text(messages: list) -> str:
         elif isinstance(m, AIMessage) and m.content and not m.tool_calls:
             assistant_parts.append(str(m.content).strip())
 
-    sections: list[str] = []
-    if tool_parts:
-        sections.append(
-            "=== RAW RESEARCH DATA — preserve EVERY fact, figure, and finding ===\n\n"
-            + "\n\n---\n\n".join(tool_parts)
-        )
-    if assistant_parts:
-        sections.append(
-            "=== CONVERSATION SUMMARIES — use for organisation and framing ===\n\n"
-            + "\n\n---\n\n".join(assistant_parts)
-        )
-    return "\n\n".join(sections)
+    # Build sections — assistant summaries first so they survive any truncation
+    summary_section = (
+        "=== CONVERSATION SUMMARIES — use for organisation and framing ===\n\n"
+        + "\n\n---\n\n".join(assistant_parts)
+    ) if assistant_parts else ""
+
+    tool_section = (
+        "=== RAW RESEARCH DATA — preserve EVERY fact, figure, and finding ===\n\n"
+        + "\n\n---\n\n".join(tool_parts)
+    ) if tool_parts else ""
+
+    if not max_chars:
+        # No cap — return everything (original behaviour for large-context models)
+        sections = [s for s in [summary_section, tool_section] if s]
+        return "\n\n".join(sections)
+
+    # Apply cap: always keep summaries; fill remaining budget with tool data
+    parts: list[str] = []
+    budget = max_chars
+
+    if summary_section:
+        parts.append(summary_section)
+        budget -= len(summary_section)
+
+    if tool_section and budget > 200:
+        if len(tool_section) <= budget:
+            parts.append(tool_section)
+        else:
+            # Truncate tool section from the end, keeping newest results intact
+            truncated = tool_section[:budget - 120].rsplit("\n", 1)[0]
+            parts.append(
+                truncated
+                + "\n\n[... raw research data truncated to fit model context limit ...]"
+            )
+            _log.warning(
+                "_extract_conversation_text: tool data truncated from %d to ~%d chars",
+                len(tool_section), budget,
+            )
+
+    return "\n\n".join(parts)
 
 
 def route_after_plan(state: ResearchState) -> list:
@@ -344,7 +373,7 @@ def route_after_plan(state: ResearchState) -> list:
         # it may summarise or omit content.  The conversation state is the
         # single source of truth.
         if tc["name"] in ("create_slides", "save_text"):
-            context_text = _extract_conversation_text(all_messages)
+            context_text = _extract_conversation_text(all_messages, max_chars=_SLIDE_DATA_CHAR_LIMIT)
             if context_text:
                 args["data"] = context_text
                 _log.info(
@@ -445,13 +474,29 @@ def synthesizer_node(state: ResearchState) -> dict:
         )
         # Label error results clearly
         results_text = results_text.replace("[TOOL ERROR]", "⚠ TOOL ERROR:")
-        synthesis_user_content = (
-            f"Based on the following research results, please answer the question thoroughly.\n\n"
-            f"Research results:\n{results_text}"
-        )
+
+        # Artifact-only turns (create_slides / save_text): use a minimal prompt
+        # so cheap models don't re-synthesise the research instead of confirming.
+        _ARTIFACT_TOOLS = {"create_slides", "save_text"}
+        plan_tool_names = {tc.tool_name for tc in plan.tool_calls} if plan else set()
+        only_artifacts  = bool(plan_tool_names) and plan_tool_names.issubset(_ARTIFACT_TOOLS)
+
+        if only_artifacts:
+            synthesis_user_content = (
+                "The following file-creation tool(s) just ran. "
+                "Write a single short sentence (max 2 sentences) confirming what was saved "
+                "and where. Do NOT summarise or repeat the research content.\n\n"
+                f"Tool results:\n{results_text}"
+            )
+        else:
+            synthesis_user_content = (
+                f"Based on the following research results, please answer the question thoroughly.\n\n"
+                f"Research results:\n{results_text}"
+            )
     else:
         # No tools ran — answer directly
         synthesis_user_content = None
+        only_artifacts         = False
 
     # Build messages for synthesis LLM: history (human+assistant only) + synthesis request
     history_for_synth = [
@@ -461,7 +506,16 @@ def synthesizer_node(state: ResearchState) -> dict:
         )
     ]
 
-    if synthesis_user_content:
+    # Artifact-only turns: do NOT include prior conversation history.
+    # Cheap models will reference old slide/save runs from prior turns if given
+    # history context, even with an explicit instruction not to.  The confirmation
+    # sentence needs nothing more than the tool result itself.
+    if synthesis_user_content and only_artifacts:
+        lc_messages = [
+            HumanMessage(content=SYSTEM_PROMPT),
+            HumanMessage(content=synthesis_user_content),
+        ]
+    elif synthesis_user_content:
         lc_messages = [HumanMessage(content=SYSTEM_PROMPT)] + history_for_synth + [
             HumanMessage(content=synthesis_user_content)
         ]
