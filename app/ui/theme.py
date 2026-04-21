@@ -12,11 +12,52 @@ available to any widget created afterwards.
 from __future__ import annotations
 
 import base64
+import sys
 
+from PySide6.QtCore import QObject, Signal
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QApplication
 
-from app.core.config import is_dark_mode, load_config, save_config
+from app.core.config import get_theme_mode, load_config, save_config
+
+
+def is_system_dark() -> bool:
+    """Return True if the OS is currently set to a dark colour scheme.
+
+    Reads HKCU\\...\\Personalize\\AppsUseLightTheme on Windows.
+    Returns True (dark) on non-Windows or when the key is absent.
+    """
+    if sys.platform != "win32":
+        return True
+    try:
+        import winreg
+        key = winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+        )
+        value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
+        winreg.CloseKey(key)
+        return value == 0          # 0 = dark, 1 = light
+    except Exception:
+        return True
+
+
+def current_is_dark() -> bool:
+    """Return the effective dark-mode state, honouring the 'auto' mode."""
+    mode = get_theme_mode()
+    if mode == "auto":
+        return is_system_dark()
+    return mode == "dark"
+
+
+# ── Theme-change signal emitter ───────────────────────────────────────────────
+
+class _ThemeEmitter(QObject):
+    """Singleton QObject that broadcasts theme changes."""
+    theme_changed = Signal(bool)   # True = dark, False = light
+
+
+emitter: _ThemeEmitter = _ThemeEmitter()
 
 APP_NAME = "CHOTU"
 
@@ -599,5 +640,7 @@ def apply_theme(dark: bool) -> None:
         app.setPalette(palette)
 
     cfg = load_config()
-    cfg["dark_mode"] = dark
+    cfg["dark_mode"] = dark          # keep legacy key in sync
     save_config(cfg)
+
+    emitter.theme_changed.emit(dark)

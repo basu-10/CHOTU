@@ -18,6 +18,7 @@ Checkpointer: SqliteSaver backed by checkpoints.db (separate from chat_history.d
 
 from __future__ import annotations
 
+import re
 import sqlite3
 import uuid
 from pathlib import Path
@@ -36,6 +37,14 @@ from app.core.config import _PROJECT_ROOT
 from app.core.logger import log as _log
 
 CHECKPOINT_DB_PATH = _PROJECT_ROOT / "checkpoints.db"
+
+_MD_FENCE_RE = re.compile(r'^```(?:json)?\s*\n?(.*?)\n?```\s*$', re.DOTALL)
+
+
+def _strip_md_fences(text: str) -> str:
+    """Strip ```json ... ``` or ``` ... ``` fences that some models wrap their output in."""
+    m = _MD_FENCE_RE.match(text.strip())
+    return m.group(1).strip() if m else text.strip()
 
 
 # ── Context-token estimation helpers ─────────────────────────────────────────
@@ -133,14 +142,30 @@ def planner_node(state: ResearchState) -> dict:
     last_exc:  Exception | None  = None
     used_model: str = ""
 
+    invoke_msgs = (
+        [HumanMessage(content=plan_sys)]
+        + [m for m in messages if isinstance(m, (HumanMessage, AIMessage))]
+    )
+
     for llm, model_name in build_planner_llms():
         try:
             _log.info("planner_node: trying model '%s'", model_name)
-            structured_llm = llm.with_structured_output(SearchPlan)
-            plan = structured_llm.invoke(
-                [HumanMessage(content=plan_sys)]
-                + [m for m in messages if isinstance(m, (HumanMessage, AIMessage))]
-            )
+            # include_raw=True so we can recover from models that wrap JSON in
+            # markdown fences (e.g. Gemma) without making a second API call.
+            result = llm.with_structured_output(SearchPlan, include_raw=True).invoke(invoke_msgs)
+            if result.get("parsed") is not None:
+                plan = result["parsed"]
+            elif result.get("raw") is not None:
+                # Model returned fenced/raw text — strip fences and parse manually
+                raw_text = getattr(result["raw"], "content", "") or ""
+                clean    = _strip_md_fences(raw_text)
+                _log.warning(
+                    "planner_node: model '%s' returned unparsed output, "
+                    "trying fence-strip fallback", model_name,
+                )
+                plan = SearchPlan.model_validate_json(clean)
+            else:
+                raise ValueError("with_structured_output returned neither parsed nor raw")
             used_model = model_name
             _log.info("planner_node: plan obtained from model '%s'", model_name)
             break

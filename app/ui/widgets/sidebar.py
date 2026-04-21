@@ -56,7 +56,6 @@ class Sidebar(QFrame):
             f"color: {theme.TEXT_MUTED}; font-size: 11px;"
         )
         summary_layout.addWidget(self._workspace_meta)
-
         tools_label = QLabel("TOOLS IN THIS WORKSPACE")
         tools_label.setObjectName("section_label")
         summary_layout.addWidget(tools_label)
@@ -106,6 +105,17 @@ class Sidebar(QFrame):
         self._list.currentItemChanged.connect(self._on_item_changed)
         self._list.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
         layout.addWidget(self._list, 1)
+
+        theme.emitter.theme_changed.connect(lambda _: self._apply_inline_styles())
+
+    def _apply_inline_styles(self) -> None:
+        """Re-apply inline styles that can't be driven by QSS alone."""
+        self._workspace_name.setStyleSheet(
+            f"color: {theme.TEXT_PRIMARY}; font-size: 15px; font-weight: 700;"
+        )
+        self._workspace_meta.setStyleSheet(
+            f"color: {theme.TEXT_MUTED}; font-size: 11px;"
+        )
 
     # ── Public API ────────────────────────────────────────────────────
 

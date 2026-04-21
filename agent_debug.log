@@ -31499,3 +31499,772 @@ RuntimeError: Signal source has been deleted
 2026-04-21 17:24:12.227  [MainThread/31784]  DEBUG    HEARTBEAT  main-thread alive
 2026-04-21 17:24:14.232  [MainThread/31784]  DEBUG    HEARTBEAT  main-thread alive
 2026-04-21 17:24:16.220  [MainThread/31784]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:05.540  [MainThread/30156]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 17:26:05.540  [MainThread/30156]  INFO       MainWindow.__init__ complete
+2026-04-21 17:26:05.541  [MainThread/30156]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 17:26:07.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:09.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:11.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:13.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:15.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:17.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:19.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:21.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:23.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:25.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:27.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:29.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:31.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:33.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:35.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:37.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:39.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:41.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:43.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:45.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:47.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:49.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:51.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:53.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:55.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:57.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:26:59.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:01.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:03.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:04.788  [MainThread/30156]  DEBUG    add_step  kind=thinking  start
+2026-04-21 17:27:04.788  [MainThread/30156]  DEBUG    add_step  creating StepWidget
+2026-04-21 17:27:04.793  [MainThread/30156]  DEBUG    add_step  inserting widget into layout
+2026-04-21 17:27:04.795  [MainThread/30156]  DEBUG    add_step  appending log html
+2026-04-21 17:27:04.796  [MainThread/30156]  DEBUG    add_step  done  kind=thinking
+2026-04-21 17:27:04.796  [MainThread/30156]  DEBUG    add_step  kind=tool_call  start
+2026-04-21 17:27:04.796  [MainThread/30156]  DEBUG    add_step  creating StepWidget
+2026-04-21 17:27:04.799  [MainThread/30156]  DEBUG    add_step  inserting widget into layout
+2026-04-21 17:27:04.800  [MainThread/30156]  DEBUG    add_step  appending log html
+2026-04-21 17:27:04.801  [MainThread/30156]  DEBUG    add_step  done  kind=tool_call
+2026-04-21 17:27:04.801  [MainThread/30156]  DEBUG    add_step  kind=tool_call  start
+2026-04-21 17:27:04.801  [MainThread/30156]  DEBUG    add_step  creating StepWidget
+2026-04-21 17:27:04.803  [MainThread/30156]  DEBUG    add_step  inserting widget into layout
+2026-04-21 17:27:04.805  [MainThread/30156]  DEBUG    add_step  appending log html
+2026-04-21 17:27:04.805  [MainThread/30156]  DEBUG    add_step  done  kind=tool_call
+2026-04-21 17:27:04.805  [MainThread/30156]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 17:27:04.805  [MainThread/30156]  DEBUG    add_step  creating StepWidget
+2026-04-21 17:27:04.808  [MainThread/30156]  DEBUG    add_step  inserting widget into layout
+2026-04-21 17:27:04.810  [MainThread/30156]  DEBUG    add_step  appending log html
+2026-04-21 17:27:04.810  [MainThread/30156]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 17:27:04.810  [MainThread/30156]  DEBUG    add_step  kind=tool_result  start
+2026-04-21 17:27:04.811  [MainThread/30156]  DEBUG    add_step  creating StepWidget
+2026-04-21 17:27:04.817  [MainThread/30156]  DEBUG    add_step  inserting widget into layout
+2026-04-21 17:27:04.824  [MainThread/30156]  DEBUG    add_step  appending log html
+2026-04-21 17:27:04.825  [MainThread/30156]  DEBUG    add_step  done  kind=tool_result
+2026-04-21 17:27:04.825  [MainThread/30156]  DEBUG    add_step  kind=answer  start
+2026-04-21 17:27:04.825  [MainThread/30156]  DEBUG    add_step  creating StepWidget
+2026-04-21 17:27:04.843  [MainThread/30156]  DEBUG    add_step  inserting widget into layout
+2026-04-21 17:27:04.856  [MainThread/30156]  DEBUG    add_step  appending log html
+2026-04-21 17:27:04.856  [MainThread/30156]  DEBUG    add_step  done  kind=answer
+2026-04-21 17:27:05.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:07.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:09.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:11.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:13.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:15.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:17.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:19.558  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:21.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:23.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:25.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:27.548  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:29.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:31.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:31.886  [MainThread/30156]  INFO     _on_message_sent  len=70  session=9aeefab6-739e-41c7-a758-57e46e21ea64
+2026-04-21 17:27:31.908  [MainThread/30156]  INFO     WorkQueue.submit: session=9aeefab6  queue_depth=1
+2026-04-21 17:27:31.913  [MainThread/30156]  INFO     WorkQueue: starting run for session=9aeefab6
+2026-04-21 17:27:31.938  [Dummy-1/32052]  INFO     Research graph compiled and checkpointer initialised
+2026-04-21 17:27:31.949  [Dummy-1/32052]  INFO     planner_node: context ~821 tokens  (plan_prompt=804, conv_history=17)
+2026-04-21 17:27:31.949  [Dummy-1/32052]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-21 17:27:32.763  [Dummy-1/32052]  INFO     planner_node: trying model 'meta-llama/llama-3.3-70b-instruct:free'
+2026-04-21 17:27:33.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:35.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:37.063  [Dummy-1/32052]  ERROR    planner_node: model 'meta-llama/llama-3.3-70b-instruct:free' failed: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'meta-llama/llama-3.3-70b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Venice', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-21 17:27:37.063  [Dummy-1/32052]  INFO     planner_node: trying model 'google/gemma-3-27b-it:free'
+2026-04-21 17:27:37.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:39.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:41.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:41.718  [Dummy-1/32052]  ERROR    planner_node: model 'google/gemma-3-27b-it:free' failed: 1 validation error for SearchPlan
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  "tool_call...  }\n    }\n  ]\n}\n```', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+2026-04-21 17:27:41.726  [Dummy-1/32052]  ERROR    stream_agent: unhandled exception: Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  "tool_call...  }\n    }\n  ]\n}\n```', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+Traceback (most recent call last):
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\worker.py", line 70, in _run_sync
+    for event in graph.stream(input_state, config, stream_mode="updates"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2736, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\graph.py", line 153, in planner_node
+    raise RuntimeError(
+RuntimeError: Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  "tool_call...  }\n    }\n  ]\n}\n```', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+During task with name 'planner_node' and id 'db19ee27-f4f4-7c9f-ffac-9ac31fb60589'
+2026-04-21 17:27:41.728  [MainThread/30156]  ERROR    _on_queue_error  session=9aeefab6  msg=Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  "tool_call.
+2026-04-21 17:27:43.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:45.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:47.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:49.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:51.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:53.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:55.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:57.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:27:59.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:01.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:03.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:05.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:07.542  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:09.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:11.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:13.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:15.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:17.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:19.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:21.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:23.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:25.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:27.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:29.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:31.542  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:33.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:35.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:37.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:39.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:41.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:43.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:45.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:47.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:49.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:51.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:53.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:55.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:57.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:28:59.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:01.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:03.532  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:05.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:07.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:09.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:11.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:13.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:15.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:17.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:19.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:21.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:23.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:25.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:27.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:29.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:31.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:33.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:35.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:37.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:39.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:41.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:43.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:45.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:47.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:49.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:51.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:53.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:55.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:57.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:29:59.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:01.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:03.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:05.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:07.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:09.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:11.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:13.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:15.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:17.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:19.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:21.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:23.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:25.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:27.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:29.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:31.548  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:33.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:35.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:37.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:39.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:41.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:43.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:45.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:47.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:49.542  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:51.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:53.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:55.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:57.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:30:59.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:01.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:03.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:05.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:07.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:09.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:11.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:13.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:15.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:17.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:19.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:21.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:23.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:25.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:27.532  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:29.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:31.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:33.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:35.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:37.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:39.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:41.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:43.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:45.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:47.532  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:49.542  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:51.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:53.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:55.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:57.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:31:59.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:01.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:03.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:05.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:07.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:09.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:11.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:13.542  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:15.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:17.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:19.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:21.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:23.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:25.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:27.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:29.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:31.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:33.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:35.547  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:37.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:39.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:41.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:43.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:45.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:47.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:49.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:51.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:53.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:55.537  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:57.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:32:59.545  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:01.539  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:03.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:05.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:07.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:09.543  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:11.544  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:13.532  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:15.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:17.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:19.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:21.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:23.542  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:25.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:27.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:29.541  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:31.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:33.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:35.538  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:37.546  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:39.535  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:41.542  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:43.534  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:45.540  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:47.536  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:49.533  [MainThread/30156]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:33:57.368  [MainThread/4576]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 17:33:57.368  [MainThread/4576]  INFO       MainWindow.__init__ complete
+2026-04-21 17:33:57.368  [MainThread/4576]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 17:33:59.364  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:00.768  [MainThread/4576]  INFO     _on_message_sent  len=70  session=9aeefab6-739e-41c7-a758-57e46e21ea64
+2026-04-21 17:34:00.785  [MainThread/4576]  INFO     WorkQueue.submit: session=9aeefab6  queue_depth=1
+2026-04-21 17:34:00.792  [MainThread/4576]  INFO     WorkQueue: starting run for session=9aeefab6
+2026-04-21 17:34:00.814  [Dummy-1/30940]  INFO     Research graph compiled and checkpointer initialised
+2026-04-21 17:34:00.822  [Dummy-1/30940]  INFO     planner_node: context ~838 tokens  (plan_prompt=804, conv_history=34)
+2026-04-21 17:34:00.822  [Dummy-1/30940]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-21 17:34:01.364  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:01.629  [Dummy-1/30940]  INFO     planner_node: trying model 'meta-llama/llama-3.3-70b-instruct:free'
+2026-04-21 17:34:03.367  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:05.361  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:06.257  [Dummy-1/30940]  ERROR    planner_node: model 'meta-llama/llama-3.3-70b-instruct:free' failed: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'meta-llama/llama-3.3-70b-instruct:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Venice', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-21 17:34:06.258  [Dummy-1/30940]  INFO     planner_node: trying model 'google/gemma-3-27b-it:free'
+2026-04-21 17:34:07.368  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:08.883  [Dummy-1/30940]  ERROR    planner_node: model 'google/gemma-3-27b-it:free' failed: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'google/gemma-3-27b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-21 17:34:08.897  [Dummy-1/30940]  ERROR    stream_agent: unhandled exception: Planning LLM failed on all configured models. Last error: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'google/gemma-3-27b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+Traceback (most recent call last):
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\worker.py", line 70, in _run_sync
+    for event in graph.stream(input_state, config, stream_mode="updates"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2736, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\graph.py", line 178, in planner_node
+    raise RuntimeError(
+RuntimeError: Planning LLM failed on all configured models. Last error: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'google/gemma-3-27b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Google AI Studio', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+During task with name 'planner_node' and id '4678bc38-22b8-a753-ae34-4ca7797d924e'
+2026-04-21 17:34:08.899  [MainThread/4576]  ERROR    _on_queue_error  session=9aeefab6  msg=Planning LLM failed on all configured models. Last error: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'google/gemma-3-27b-it:free is temporarily
+2026-04-21 17:34:09.372  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:11.366  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:13.371  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:15.361  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:17.370  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:19.362  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:21.370  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:23.362  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:25.366  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:27.362  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:29.366  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:31.376  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:33.386  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:35.378  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:37.388  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:39.383  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:41.389  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:43.381  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:45.391  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:47.383  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:49.385  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:34:51.379  [MainThread/4576]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:13.038  [MainThread/27752]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 17:37:13.039  [MainThread/27752]  INFO       MainWindow.__init__ complete
+2026-04-21 17:37:13.039  [MainThread/27752]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-21 17:37:15.033  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:17.043  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:19.036  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:21.032  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:23.036  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:25.033  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:27.039  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:29.047  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:31.039  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:33.034  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:35.034  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:37.034  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:39.045  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:41.036  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:43.033  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:45.034  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:47.033  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:49.034  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:51.038  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:53.037  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:55.036  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:55.288  [MainThread/27752]  INFO     _on_message_sent  len=70  session=9aeefab6-739e-41c7-a758-57e46e21ea64
+2026-04-21 17:37:55.304  [MainThread/27752]  INFO     WorkQueue.submit: session=9aeefab6  queue_depth=1
+2026-04-21 17:37:55.310  [MainThread/27752]  INFO     WorkQueue: starting run for session=9aeefab6
+2026-04-21 17:37:55.335  [Dummy-1/23348]  INFO     Research graph compiled and checkpointer initialised
+2026-04-21 17:37:55.347  [Dummy-1/23348]  INFO     planner_node: context ~855 tokens  (plan_prompt=804, conv_history=51)
+2026-04-21 17:37:55.347  [Dummy-1/23348]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-21 17:37:56.219  [Dummy-1/23348]  INFO     planner_node: trying model 'nousresearch/hermes-3-llama-3.1-405b:free'
+2026-04-21 17:37:57.034  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:37:59.038  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:00.192  [Dummy-1/23348]  ERROR    planner_node: model 'nousresearch/hermes-3-llama-3.1-405b:free' failed: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'nousresearch/hermes-3-llama-3.1-405b:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Venice', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-21 17:38:00.192  [Dummy-1/23348]  INFO     planner_node: trying model 'qwen/qwen3-coder:free'
+2026-04-21 17:38:01.036  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:03.045  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:03.530  [Dummy-1/23348]  ERROR    planner_node: model 'qwen/qwen3-coder:free' failed: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'qwen/qwen3-coder:free is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Venice', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-21 17:38:03.530  [Dummy-1/23348]  INFO     planner_node: trying model 'minimax/minimax-m2.5:free'
+2026-04-21 17:38:04.815  [Dummy-1/23348]  WARNING  planner_node: model 'minimax/minimax-m2.5:free' returned unparsed output, trying fence-strip fallback
+2026-04-21 17:38:04.815  [Dummy-1/23348]  ERROR    planner_node: model 'minimax/minimax-m2.5:free' failed: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+2026-04-21 17:38:04.822  [Dummy-1/23348]  ERROR    stream_agent: unhandled exception: Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+Traceback (most recent call last):
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\worker.py", line 70, in _run_sync
+    for event in graph.stream(input_state, config, stream_mode="updates"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2736, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\graph.py", line 178, in planner_node
+    raise RuntimeError(
+RuntimeError: Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+During task with name 'planner_node' and id 'd8545667-c1bc-adea-c2a1-0a86b22b016b'
+2026-04-21 17:38:04.823  [MainThread/27752]  ERROR    _on_queue_error  session=9aeefab6  msg=Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=
+2026-04-21 17:38:05.038  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:07.039  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:09.046  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:11.038  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:13.040  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:15.032  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:17.038  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:19.033  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:21.040  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:23.034  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:25.038  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:27.047  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:29.036  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:31.044  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:33.033  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:35.040  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:37.039  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:39.033  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:41.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:43.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:45.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:47.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:49.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:51.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:53.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:55.063  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:57.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:38:59.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:01.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:03.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:05.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:07.063  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:09.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:11.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:13.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:15.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:17.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:19.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:21.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:23.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:25.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:27.060  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:29.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:31.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:33.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:35.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:37.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:39.060  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:41.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:43.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:45.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:47.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:49.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:51.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:53.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:55.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:57.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:39:59.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:01.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:03.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:05.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:07.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:09.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:11.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:13.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:15.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:17.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:19.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:21.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:23.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:25.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:27.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:29.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:31.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:33.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:35.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:37.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:39.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:41.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:43.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:45.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:47.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:49.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:51.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:53.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:54.046  [MainThread/27752]  INFO     _on_message_sent  len=70  session=9aeefab6-739e-41c7-a758-57e46e21ea64
+2026-04-21 17:40:54.060  [MainThread/27752]  INFO     WorkQueue.submit: session=9aeefab6  queue_depth=1
+2026-04-21 17:40:54.062  [MainThread/27752]  INFO     WorkQueue: starting run for session=9aeefab6
+2026-04-21 17:40:54.078  [Dummy-2/8080]  INFO     planner_node: context ~872 tokens  (plan_prompt=804, conv_history=68)
+2026-04-21 17:40:54.078  [Dummy-2/8080]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-21 17:40:54.083  [Dummy-2/8080]  INFO     planner_node: trying model 'liquid/lfm-2.5-1.2b-thinking:free'
+2026-04-21 17:40:55.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:57.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:40:59.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:01.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:03.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:05.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:07.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:09.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:11.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:13.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:15.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:17.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:19.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:21.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:23.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:25.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:27.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:29.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:31.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:33.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:35.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:37.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:39.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:41.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:43.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:45.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:47.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:49.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:51.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:53.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:55.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:57.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:41:59.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:01.060  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:03.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:05.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:07.060  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:09.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:11.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:13.060  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:15.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:17.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:19.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:21.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:23.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:25.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:27.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:29.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:31.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:33.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:35.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:37.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:39.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:41.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:43.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:45.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:47.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:49.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:51.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:53.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:55.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:55.744  [Dummy-2/8080]  ERROR    planner_node: model 'liquid/lfm-2.5-1.2b-thinking:free' failed: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing an object at line 18469 column 0 [type=json_invalid, input_value='{"reasoning": \n\n"Okay,... \n\n  \n\n  \n\n  \n\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+2026-04-21 17:42:55.752  [Dummy-2/8080]  ERROR    stream_agent: unhandled exception: Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing an object at line 18469 column 0 [type=json_invalid, input_value='{"reasoning": \n\n"Okay,... \n\n  \n\n  \n\n  \n\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+Traceback (most recent call last):
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\worker.py", line 70, in _run_sync
+    for event in graph.stream(input_state, config, stream_mode="updates"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2736, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\graph.py", line 178, in planner_node
+    raise RuntimeError(
+RuntimeError: Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing an object at line 18469 column 0 [type=json_invalid, input_value='{"reasoning": \n\n"Okay,... \n\n  \n\n  \n\n  \n\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+During task with name 'planner_node' and id 'fa4a666a-156b-2923-df35-4f47f5279b13'
+2026-04-21 17:42:55.753  [MainThread/27752]  ERROR    _on_queue_error  session=9aeefab6  msg=Planning LLM failed on all configured models. Last error: 1 validation error for SearchPlan
+  Invalid JSON: EOF while parsing an object at line 18469 column 0 [type=json_invalid, input_value='{"reason
+2026-04-21 17:42:57.063  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:42:59.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:01.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:03.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:05.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:07.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:09.063  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:11.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:13.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:15.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:17.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:19.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:21.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:23.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:25.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:27.060  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:29.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:31.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:33.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:35.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:37.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:39.063  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:41.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:43.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:45.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:47.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:49.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:51.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:53.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:55.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:57.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:43:59.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:01.060  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:03.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:05.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:07.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:09.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:11.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:13.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:15.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:17.061  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:19.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:21.054  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:23.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:25.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:27.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:29.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:31.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:33.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:35.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:37.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:39.052  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:41.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:43.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:45.057  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:47.063  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:49.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:51.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:53.056  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:55.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:57.062  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:44:59.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:01.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:03.055  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:05.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:07.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:09.049  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:11.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:13.059  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:15.050  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:17.051  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:19.063  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:21.053  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:23.048  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:25.058  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:27.065  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:29.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:31.070  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:33.076  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:35.072  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:37.070  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:39.075  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:41.068  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:43.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:45.068  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:47.071  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:49.077  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:51.073  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:53.064  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:55.071  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:57.064  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:45:59.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:01.071  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:03.069  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:05.073  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:07.069  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:09.064  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:11.071  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:13.078  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:15.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:17.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:19.064  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:21.070  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:23.073  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:25.079  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:27.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:29.071  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:31.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:33.073  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:35.065  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:37.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:39.078  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:41.072  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:43.073  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:45.065  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:47.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:49.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:51.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:53.069  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:55.064  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:57.073  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:46:59.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:01.070  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:03.067  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:05.078  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:07.068  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:09.076  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:11.071  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:13.067  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:15.064  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:17.075  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:19.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:21.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:23.078  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:25.073  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:27.076  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:29.066  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:31.074  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:33.071  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:35.067  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:37.077  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:39.065  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-21 17:47:41.076  [MainThread/27752]  DEBUG    HEARTBEAT  main-thread alive

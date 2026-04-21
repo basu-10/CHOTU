@@ -23,8 +23,38 @@ class StepWidget(QFrame):
     def __init__(self, step: AgentStep, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("step_frame")
-        self._expanded = False
+        self._expanded  = False
+        self._step_kind = step.kind
         self.setToolTip("Click to expand or collapse this run detail")
+        self._build(step)
+        theme.emitter.theme_changed.connect(lambda _: self.refresh_theme())
+
+    def refresh_theme(self) -> None:
+        """Re-apply inline styles after a theme switch."""
+        color       = theme.STEP_COLORS.get(self._step_kind, theme.BG_LIGHT)
+        border      = theme.STEP_BORDER_COLORS.get(self._step_kind, theme.BORDER_COLOR)
+        label_color = theme.STEP_LABEL_COLORS.get(self._step_kind, theme.TEXT_PRIMARY)
+        self.setStyleSheet(
+            f"QFrame#step_frame {{ background: {color}; "
+            f"border-top-right-radius: 10px; border-bottom-right-radius: 10px; "
+            f"border-top-left-radius: 4px; border-bottom-left-radius: 4px; "
+            f"border: 1px solid {border}; border-left: 3px solid {label_color}; }}"
+            f"QFrame#step_frame:hover {{ border: 1px solid {border}; "
+            f"border-left: 3px solid {label_color}; background: {color}; }}"
+        )
+        self._title_label.setStyleSheet(
+            f"color: {label_color}; font-weight: bold; "
+            f"font-size: 12px; background: transparent;"
+        )
+        self._arrow_lbl.setStyleSheet(
+            f"color: {label_color}; font-size: 10px; background: transparent;"
+        )
+        self._detail_label.setStyleSheet(
+            f"QTextBrowser {{ color: {theme.TEXT_MUTED}; font-size: 11px; "
+            f"font-family: 'Courier New', monospace; background: transparent; border: none; padding: 0; }}"
+        )
+
+    def _build(self, step: AgentStep) -> None:
 
         color       = theme.STEP_COLORS.get(step.kind, theme.BG_LIGHT)
         border      = theme.STEP_BORDER_COLORS.get(step.kind, theme.BORDER_COLOR)

@@ -31,8 +31,33 @@ def save_config(data: dict) -> None:
 
 
 def is_dark_mode() -> bool:
-    """Return True when dark mode is enabled (default: True)."""
-    return load_config().get("dark_mode", True)
+    """Return True when dark mode is enabled (default: True).
+
+    Kept for backward compatibility. Prefers ``theme_mode`` when present.
+    """
+    cfg = load_config()
+    if "theme_mode" in cfg:
+        return cfg["theme_mode"] != "light"
+    return cfg.get("dark_mode", True)
+
+
+def get_theme_mode() -> str:
+    """Return the current theme mode: 'auto', 'dark', or 'light' (default: 'dark')."""
+    cfg = load_config()
+    if "theme_mode" in cfg:
+        mode = cfg["theme_mode"]
+        if mode in ("auto", "dark", "light"):
+            return mode
+    # Migrate legacy dark_mode bool
+    return "dark" if cfg.get("dark_mode", True) else "light"
+
+
+def set_theme_mode(mode: str) -> None:
+    """Persist the theme mode ('auto', 'dark', or 'light') to config."""
+    cfg = load_config()
+    cfg["theme_mode"] = mode
+    cfg["dark_mode"] = mode != "light"   # keep legacy key in sync
+    save_config(cfg)
 
 
 def get_save_dir() -> Path:

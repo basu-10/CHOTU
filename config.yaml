@@ -1,6 +1,7 @@
-dark_mode: false
+dark_mode: true
 lm_studio:
   api_base: http://localhost:1234/v1
   model: ''
 max_batch_searches: 4
 save_location: ~/Documents/tinyAgent
+theme_mode: dark

@@ -18,7 +18,6 @@ from PySide6.QtWidgets import (
 
 from app.ui import theme
 from app.ui.widgets.auto_text_browser import AutoTextBrowser
-from app.core.config import is_dark_mode
 
 
 # ── ErrorRetryBubble ──────────────────────────────────────────────────────────
@@ -38,38 +37,33 @@ class ErrorRetryBubble(QFrame):
         outer = QHBoxLayout(self)
         outer.setContentsMargins(0, 2, 0, 2)
 
-        bubble = QFrame()
-        bubble.setObjectName("err_bubble")
-        _dark       = is_dark_mode()
-        _err_bg     = "#1e1508" if _dark else "#fffbeb"
-        _err_border = "#4a3510" if _dark else "#f59e0b"
-        _err_title  = "#b09050" if _dark else "#92400e"
-        _err_detail = "#907868" if _dark else "#b45309"
-        bubble.setStyleSheet(
-            f"QFrame#err_bubble {{ background-color: {_err_bg}; border-radius: 8px; "
-            f"border: 1px solid {_err_border}; }}"
-        )
-        vl = QVBoxLayout(bubble)
+        self._bubble_frame = QFrame()
+        self._bubble_frame.setObjectName("err_bubble")
+        vl = QVBoxLayout(self._bubble_frame)
         vl.setContentsMargins(14, 10, 14, 10)
         vl.setSpacing(6)
 
-        title_lbl = QLabel(f"\u26a0\u2002 {title}")
-        title_lbl.setStyleSheet(
-            f"color: {_err_title}; font-weight: bold; font-size: 12px; background: transparent;"
+        self._err_title_lbl = QLabel(f"\u26a0\u2002 {title}")
+        self._err_title_lbl.setStyleSheet(
+            "font-weight: bold; font-size: 12px; background: transparent;"
         )
-        vl.addWidget(title_lbl)
+        vl.addWidget(self._err_title_lbl)
 
+        self._err_detail_lbl: QLabel | None = None
         if detail:
-            detail_lbl = QLabel(detail)
-            detail_lbl.setWordWrap(True)
-            detail_lbl.setStyleSheet(
-                f"color: {_err_detail}; font-size: 11px; "
+            self._err_detail_lbl = QLabel(detail)
+            self._err_detail_lbl.setWordWrap(True)
+            self._err_detail_lbl.setStyleSheet(
+                "font-size: 11px; "
                 "font-family: 'Courier New', monospace; background: transparent;"
             )
-            detail_lbl.setTextInteractionFlags(
+            self._err_detail_lbl.setTextInteractionFlags(
                 Qt.TextInteractionFlag.TextSelectableByMouse
             )
-            vl.addWidget(detail_lbl)
+            vl.addWidget(self._err_detail_lbl)
+
+        self._apply_err_colors()
+        theme.emitter.theme_changed.connect(lambda _: self._apply_err_colors())
 
         btn_row = QHBoxLayout()
         btn_row.setSpacing(8)
@@ -88,10 +82,29 @@ class ErrorRetryBubble(QFrame):
 
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
-        outer.addWidget(bubble)
+        outer.addWidget(self._bubble_frame)
         outer.addWidget(spacer)
         outer.setStretch(0, 3)
         outer.setStretch(1, 1)
+
+    def _apply_err_colors(self) -> None:
+        dark        = theme.current_is_dark()
+        err_bg      = "#1e1508" if dark else "#fffbeb"
+        err_border  = "#4a3510" if dark else "#f59e0b"
+        err_title   = "#b09050" if dark else "#92400e"
+        err_detail  = "#907868" if dark else "#b45309"
+        self._bubble_frame.setStyleSheet(
+            f"QFrame#err_bubble {{ background-color: {err_bg}; border-radius: 8px; "
+            f"border: 1px solid {err_border}; }}"
+        )
+        self._err_title_lbl.setStyleSheet(
+            f"color: {err_title}; font-weight: bold; font-size: 12px; background: transparent;"
+        )
+        if self._err_detail_lbl is not None:
+            self._err_detail_lbl.setStyleSheet(
+                f"color: {err_detail}; font-size: 11px; "
+                "font-family: 'Courier New', monospace; background: transparent;"
+            )
 
     def _do_retry(self, callback) -> None:
         self.hide()
@@ -120,47 +133,39 @@ class MessageBubble(QFrame):
         self._content    = content
         self._metadata   = metadata or {}
         self._message_id = message_id or ""
+        self._is_user    = role == "user"
         self._setup(role, content)
+        theme.emitter.theme_changed.connect(lambda _: self.refresh_theme())
 
-    def _setup(self, role: str, content: str) -> None:
-        from app.ui.widgets.dialogs import MetadataDialog
-
-        is_user = role == "user"
-        bg      = theme.USER_BUBBLE if is_user else theme.BOT_BUBBLE
-        border  = theme.ACCENT if is_user else theme.BORDER_COLOR
-
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(0, 2, 0, 2)
-        outer.setSpacing(0)
-
-        row = QHBoxLayout()
-        row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(0)
-
-        bubble_frame = QFrame()
-        bubble_frame.setObjectName("bubble")
-        bubble_frame.setToolTip("User message" if is_user else "Assistant message")
-        bubble_frame.setStyleSheet(
+    def refresh_theme(self) -> None:
+        """Re-apply all inline styles to match the current theme palette."""
+        is_user = self._is_user
+        bg     = theme.USER_BUBBLE if is_user else theme.BOT_BUBBLE
+        border = theme.ACCENT      if is_user else theme.BORDER_COLOR
+        self._bubble_frame.setStyleSheet(
             f"QFrame#bubble {{ background-color: {bg}; border-radius: 8px; "
             f"border: 1px solid {border}; }}"
         )
-
-        vl = QVBoxLayout(bubble_frame)
-        vl.setContentsMargins(14, 10, 14, 8)
-        vl.setSpacing(4)
-
-        role_label = QLabel("YOU" if is_user else "ASSISTANT")
-        role_lbl_color = theme.ACCENT if is_user else theme.ACCENT_HOVER
-        role_label.setStyleSheet(
-            f"color: {role_lbl_color}; "
+        role_color = theme.ACCENT if is_user else theme.ACCENT_HOVER
+        self._role_label.setStyleSheet(
+            f"color: {role_color}; "
             "font-size: 10px; font-weight: 700; letter-spacing: 1.2px; background: transparent;"
         )
-        vl.addWidget(role_label)
+        self._text_view.document().setDefaultStyleSheet(self._html_css())
+        # re-render markdown so the new CSS takes effect
+        normalised = re.sub(r'<br\s*/?>', '\n', self._content, flags=re.IGNORECASE)
+        self._text_view.setMarkdown(normalised)
+        for btn in self._action_btns:
+            btn.setStyleSheet(self._action_btn_css())
+        if hasattr(self, "_edit_input"):
+            self._edit_input.setStyleSheet(
+                f"QTextEdit {{ background: {theme.BG_LIGHT}; color: {theme.TEXT_PRIMARY}; "
+                f"border: 1px solid {theme.ACCENT}; border-radius: 6px; "
+                f"font-size: 13px; padding: 4px; }}"
+            )
 
-        self._text_view = AutoTextBrowser()
-        text_view = self._text_view
-        text_view.document().setDefaultStyleSheet(
-            f"""
+    def _html_css(self) -> str:
+        return f"""
             body  {{ color: {theme.TEXT_PRIMARY}; font-family: 'Segoe UI', Arial, sans-serif;
                      font-size: 13px; background: transparent; margin: 0; padding: 0; }}
             table {{ border-collapse: collapse; width: auto; min-width: 100%; margin: 6px 0; }}
@@ -181,7 +186,55 @@ class MessageBubble(QFrame):
             blockquote {{ border-left: 3px solid {theme.ACCENT}; margin: 4px 0;
                           padding-left: 10px; color: {theme.TEXT_MUTED}; }}
             """
+
+    def _action_btn_css(self) -> str:
+        return (
+            f"QPushButton {{ background: transparent; color: {theme.TEXT_MUTED}; "
+            f"border: 1px solid transparent; border-radius: 6px; font-size: 11px; padding: 0; }}"
+            f"QPushButton:hover {{ color: {theme.TEXT_PRIMARY}; "
+            f"border-color: {theme.BORDER_COLOR}; background: {theme.BG_LIGHT}; }}"
+            f"QPushButton:pressed {{ background: {theme.ACCENT}; color: white; "
+            f"border-color: {theme.ACCENT}; }}"
         )
+
+    def _setup(self, role: str, content: str) -> None:
+        from app.ui.widgets.dialogs import MetadataDialog
+
+        is_user = self._is_user
+        bg      = theme.USER_BUBBLE if is_user else theme.BOT_BUBBLE
+        border  = theme.ACCENT if is_user else theme.BORDER_COLOR
+
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 2, 0, 2)
+        outer.setSpacing(0)
+
+        row = QHBoxLayout()
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(0)
+
+        self._bubble_frame = QFrame()
+        self._bubble_frame.setObjectName("bubble")
+        self._bubble_frame.setToolTip("User message" if is_user else "Assistant message")
+        self._bubble_frame.setStyleSheet(
+            f"QFrame#bubble {{ background-color: {bg}; border-radius: 8px; "
+            f"border: 1px solid {border}; }}"
+        )
+
+        vl = QVBoxLayout(self._bubble_frame)
+        vl.setContentsMargins(14, 10, 14, 8)
+        vl.setSpacing(4)
+
+        self._role_label = QLabel("YOU" if is_user else "ASSISTANT")
+        role_lbl_color = theme.ACCENT if is_user else theme.ACCENT_HOVER
+        self._role_label.setStyleSheet(
+            f"color: {role_lbl_color}; "
+            "font-size: 10px; font-weight: 700; letter-spacing: 1.2px; background: transparent;"
+        )
+        vl.addWidget(self._role_label)
+
+        self._text_view = AutoTextBrowser()
+        text_view = self._text_view
+        text_view.document().setDefaultStyleSheet(self._html_css())
         normalised = re.sub(r'<br\s*/?>', '\n', content, flags=re.IGNORECASE)
         text_view.setMarkdown(normalised)
         text_view.setStyleSheet("QTextBrowser { background: transparent; border: none; }")
@@ -193,18 +246,14 @@ class MessageBubble(QFrame):
         action_bar.setSpacing(4)
         action_bar.addStretch()
 
+        self._action_btns: list[QPushButton] = []
+
         def _make_action_btn(icon_text: str, tooltip: str) -> QPushButton:
             btn = QPushButton(icon_text)
             btn.setToolTip(tooltip)
             btn.setFixedSize(26, 22)
-            btn.setStyleSheet(
-                f"QPushButton {{ background: transparent; color: {theme.TEXT_MUTED}; "
-                f"border: 1px solid transparent; border-radius: 6px; font-size: 11px; padding: 0; }}"
-                f"QPushButton:hover {{ color: {theme.TEXT_PRIMARY}; "
-                f"border-color: {theme.BORDER_COLOR}; background: {theme.BG_LIGHT}; }}"
-                f"QPushButton:pressed {{ background: {theme.ACCENT}; color: white; "
-                f"border-color: {theme.ACCENT}; }}"
-            )
+            btn.setStyleSheet(self._action_btn_css())
+            self._action_btns.append(btn)
             return btn
 
         copy_btn = _make_action_btn("⎘", "Copy to clipboard")
@@ -282,11 +331,11 @@ class MessageBubble(QFrame):
 
         if is_user:
             row.addWidget(spacer)
-            row.addWidget(bubble_frame)
+            row.addWidget(self._bubble_frame)
             row.setStretch(0, 1)
             row.setStretch(1, 3)
         else:
-            row.addWidget(bubble_frame)
+            row.addWidget(self._bubble_frame)
             row.addWidget(spacer)
             row.setStretch(0, 3)
             row.setStretch(1, 1)

@@ -1,13 +1,13 @@
 """
 Dialogs used by the CHOTU UI.
 
-MetadataDialog          — compact popup showing LLM metadata for a message or step.
-_RoleConfigWidget       — per-role provider+model selector (used in advanced profile mode).
-ProfileEditDialog       — create or edit a single connection profile (basic or advanced mode).
-ToolSettingsDialog      — configure per-tool defaults and limits (slides, search, etc.).
-ConnectionProfilesDialog — manage all profiles; also houses general settings.
-NewWorkspaceDialog      — create a workspace with tool selection and profile assignment.
-ForkDialog              — fork a conversation to another workspace.
+MetadataDialog    — compact popup showing LLM metadata for a message or step.
+_RoleConfigWidget — per-role provider+model selector (used in advanced profile mode).
+ProfileEditDialog — create or edit a single connection profile (basic or advanced mode).
+SettingsDialog    — unified 3-tab settings: Connections | Tools | General.
+                    ConnectionProfilesDialog and ToolSettingsDialog are kept as aliases.
+NewWorkspaceDialog — create a workspace with tool selection and profile assignment.
+ForkDialog         — fork a conversation to another workspace.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 )
 
 import app.core.database as db
-from app.core.config import is_dark_mode, load_config, save_config, get_tool_settings, save_tool_settings
+from app.core.config import get_theme_mode, load_config, save_config, get_tool_settings, save_tool_settings
 from app.ui import theme
 from app.ui.widgets.auto_text_browser import AutoTextBrowser
 
@@ -509,22 +509,189 @@ class ProfileEditDialog(QDialog):
         return self._result
 
 
-# ── ToolSettingsDialog ────────────────────────────────────────────────────────
+# ── _HelpDialog ───────────────────────────────────────────────────────────────
 
-class ToolSettingsDialog(QDialog):
-    """Configure per-tool defaults and limits (slides, search tools, YouTube)."""
+class _HelpDialog(QDialog):
+    """Small scrollable help popup with HTML content."""
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(self, title: str, html: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Tool Settings")
-        self.setMinimumSize(520, 540)
+        self.setWindowTitle(title)
+        self.setMinimumSize(520, 420)
+        self.setModal(True)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 16, 18, 14)
+        layout.setSpacing(10)
+
+        hdr = QLabel(title)
+        hdr.setStyleSheet(
+            f"color: {theme.ACCENT_HOVER}; font-size: 14px; font-weight: bold;"
+        )
+        layout.addWidget(hdr)
+
+        sep = QFrame()
+        sep.setFrameShape(QFrame.Shape.HLine)
+        sep.setStyleSheet(f"color: {theme.BORDER_COLOR};")
+        layout.addWidget(sep)
+
+        browser = AutoTextBrowser()
+        browser.document().setDefaultStyleSheet(
+            f"""
+            body  {{ color:{theme.TEXT_PRIMARY}; font-family:'Segoe UI',Arial,sans-serif;
+                     font-size:13px; background:transparent; margin:0; padding:0; }}
+            h4    {{ color:{theme.ACCENT_HOVER}; margin:10px 0 4px 0; font-size:13px; }}
+            p,li  {{ color:{theme.TEXT_PRIMARY}; line-height:1.55; }}
+            ul    {{ margin:2px 0 6px 0; padding-left:18px; }}
+            code  {{ background:{theme.BG_LIGHT}; color:{theme.ACCENT_HOVER};
+                     padding:1px 5px; border-radius:3px;
+                     font-family:'Courier New',monospace; font-size:12px; }}
+            a     {{ color:{theme.ACCENT_HOVER}; }}
+            .muted{{ color:{theme.TEXT_MUTED}; font-size:11px; }}
+            """
+        )
+        browser.setHtml(html)
+        browser.setOpenExternalLinks(True)
+        browser.setReadOnly(True)
+        layout.addWidget(browser, 1)
+
+        close_box = QDialogButtonBox(QDialogButtonBox.Close)
+        close_box.rejected.connect(self.accept)
+        layout.addWidget(close_box)
+
+
+# ── SettingsDialog ────────────────────────────────────────────────────────────
+
+_HELP_CONNECTIONS = """
+<h4>Connection Profiles</h4>
+<p>A <b>profile</b> tells CHOTU which LLM backend to use.
+Only the <b>active profile (★)</b> is used when sending messages.</p>
+
+<h4>LM Studio &nbsp;—&nbsp; local inference</h4>
+<ul>
+  <li>Download and install from <a href="https://lmstudio.ai">lmstudio.ai</a></li>
+  <li>Load a model and start the local server (default port <b>1234</b>)</li>
+  <li><b>API Base URL:</b> <code>http://localhost:1234/v1</code></li>
+  <li><b>Agent Model:</b> the identifier shown in LM Studio, e.g.&nbsp;<code>lfm2.5-1.2b</code></li>
+  <li><b>Fallback:</b> a secondary model used if the primary fails (optional)</li>
+  <li>Code Gen and Summarization models default to the Agent model if left blank</li>
+</ul>
+
+<h4>Ollama &nbsp;—&nbsp; local inference</h4>
+<ul>
+  <li>Install from <a href="https://ollama.com">ollama.com</a></li>
+  <li>Pull a model: <code>ollama pull llama3.2</code></li>
+  <li><b>API Base URL:</b> <code>http://localhost:11434/v1</code></li>
+  <li><b>Agent Model:</b> e.g.&nbsp;<code>llama3.2</code>, <code>mistral</code>, <code>phi4</code></li>
+</ul>
+
+<h4>OpenRouter &nbsp;—&nbsp; cloud models</h4>
+<ul>
+  <li>Sign up at <a href="https://openrouter.ai">openrouter.ai</a> and create an API key</li>
+  <li><b>API Key:</b> starts with <code>sk-or-v1-…</code></li>
+  <li><b>Agent Model:</b> e.g.&nbsp;<code>openai/gpt-4o-mini</code>,
+      <code>anthropic/claude-3-haiku</code>, <code>google/gemini-flash-1.5</code></li>
+  <li>Browse all models at <a href="https://openrouter.ai/models">openrouter.ai/models</a></li>
+</ul>
+
+<h4>Advanced Mode</h4>
+<p>Assign a <b>different provider and model</b> to each LLM role independently —
+useful for mixing a cheap model for summarization with a smarter one for the agent.</p>
+"""
+
+_HELP_TOOLS = """
+<h4>Tool Settings</h4>
+<p>Each tool has a <b>default</b> (what is used when the agent does not specify) and a
+<b>limit</b> (hard cap regardless of what the agent requests).</p>
+
+<h4>Slides</h4>
+<ul>
+  <li><b>Min / Max slides:</b> controls how many slides the LLM targets when generating a deck</li>
+  <li><b>Image dimensions:</b> width × height in pixels for image-format exports (e.g.&nbsp;<code>1280 × 720</code>)</li>
+  <li><b>LLM role override:</b> pick which model role structures the slide content;
+      leave on default to use the normal summarization chain</li>
+</ul>
+
+<h4>Web Search &amp; News Search &nbsp;(DuckDuckGo)</h4>
+<ul>
+  <li><b>Default results:</b> how many results the agent fetches when it does not specify —
+      lower values are faster; higher values give broader coverage</li>
+  <li><b>Max results limit:</b> ceiling the agent cannot exceed even if it requests more</li>
+  <li>No API key required — DuckDuckGo is used directly</li>
+</ul>
+
+<h4>arXiv</h4>
+<ul>
+  <li>Searches the <a href="https://arxiv.org">arxiv.org</a> preprint server</li>
+  <li>No API key needed</li>
+  <li>Tune default and max result counts to control context size</li>
+</ul>
+
+<h4>YouTube Transcript</h4>
+<ul>
+  <li>Fetches captions/transcripts from YouTube videos</li>
+  <li><b>Default / Max videos:</b> how many videos are processed per request</li>
+  <li><b>Manual transcripts only:</b> skip auto-generated captions — useful when
+      auto-captions are noisy or inaccurate</li>
+  <li>No API key required</li>
+</ul>
+"""
+
+_HELP_GENERAL = """
+<h4>General Settings</h4>
+
+<h4>Documents save path</h4>
+<p>Where CHOTU saves output files (transcripts, slides, exported text, etc.).</p>
+<ul>
+  <li>Default: <code>~/Documents/tinyAgent</code></li>
+  <li>Each workspace gets its own sub-folder; sessions are nested inside</li>
+  <li>Click <b>Browse…</b> to pick a folder, then <b>Apply</b> to save</li>
+</ul>
+
+<h4>Max searches per query</h4>
+<p>Caps the total number of web + wiki searches the agent may plan for a single query.</p>
+<ul>
+  <li>Prevents runaway search loops on models that over-plan</li>
+  <li>Set to <code>0</code> for no limit</li>
+  <li>Recommended starting value: <code>8</code></li>
+</ul>
+
+<h4>Theme</h4>
+<ul>
+  <li><b>Auto:</b> follows the Windows system colour scheme — updates live when you
+      change it in Windows Settings → Personalisation → Colours</li>
+  <li><b>Dark:</b> always uses the dark palette regardless of system setting</li>
+  <li><b>Light:</b> always uses the light palette</li>
+</ul>
+"""
+
+
+class SettingsDialog(QDialog):
+    """
+    Unified settings dialog with three tabs:
+      0 — Connections  (profile CRUD)
+      1 — Tools        (per-tool defaults & limits)
+      2 — General      (save path, search cap, theme)
+    """
+
+    def __init__(
+        self,
+        parent: QWidget | None = None,
+        initial_tab: int = 0,
+    ) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Settings")
+        self.setMinimumSize(620, 560)
         self.setModal(True)
         self._build_ui()
-        self._load()
+        self._refresh()
+        self._load_tools()
+        self._load_general_settings()
+        self._tabs.setCurrentIndex(initial_tab)
 
-    # ── helpers ───────────────────────────────────────────────────────────────
+    # ── shared widget helpers ─────────────────────────────────────────
 
-    def _section_label(self, text: str) -> QLabel:
+    def _section(self, text: str) -> QLabel:
         lbl = QLabel(text)
         lbl.setStyleSheet(
             f"color: {theme.ACCENT_HOVER}; font-size: 12px; font-weight: bold;"
@@ -546,57 +713,167 @@ class ToolSettingsDialog(QDialog):
             sb.setToolTip(tooltip)
         return sb
 
-    # ── UI construction ───────────────────────────────────────────────────────
+    @staticmethod
+    def _q_btn(help_html: str, help_title: str, parent: "SettingsDialog") -> QPushButton:
+        btn = QPushButton("?")
+        btn.setFixedSize(26, 26)
+        btn.setToolTip("Show setup guide")
+        btn.setStyleSheet(
+            f"QPushButton {{ background: transparent; color: {theme.ACCENT_HOVER}; "
+            f"border: 1px solid {theme.BORDER_COLOR}; border-radius: 13px; "
+            f"font-size: 12px; font-weight: bold; padding: 0; }}"
+            f"QPushButton:hover {{ background: {theme.BG_LIGHT}; "
+            f"border-color: {theme.ACCENT_HOVER}; }}"
+        )
+        btn.clicked.connect(lambda: _HelpDialog(help_title, help_html, parent).exec())
+        return btn
+
+    def _tab_header(
+        self,
+        title: str,
+        subtitle: str,
+        help_html: str,
+        help_title: str,
+    ) -> QWidget:
+        """Returns a header bar widget: bold title · muted subtitle · ? button."""
+        w = QWidget()
+        w.setStyleSheet(
+            f"QWidget {{ background: {theme.BG_MEDIUM}; border-radius: 10px; }}"
+        )
+        row = QHBoxLayout(w)
+        row.setContentsMargins(14, 10, 10, 10)
+        row.setSpacing(10)
+
+        text_col = QVBoxLayout()
+        text_col.setSpacing(2)
+        t = QLabel(title)
+        t.setStyleSheet(
+            f"color: {theme.TEXT_PRIMARY}; font-size: 14px; font-weight: 700; background: transparent;"
+        )
+        text_col.addWidget(t)
+        s = QLabel(subtitle)
+        s.setStyleSheet(
+            f"color: {theme.TEXT_MUTED}; font-size: 11px; background: transparent;"
+        )
+        text_col.addWidget(s)
+        row.addLayout(text_col, 1)
+        row.addWidget(self._q_btn(help_html, help_title, self))
+        return w
+
+    # ── overall layout ────────────────────────────────────────────────
 
     def _build_ui(self) -> None:
-        layout = QVBoxLayout(self)
-        layout.setSpacing(10)
-        layout.setContentsMargins(18, 16, 18, 16)
+        root = QVBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
 
-        hdr = QLabel("Tool Settings")
-        hdr.setStyleSheet("font-size: 14px; font-weight: bold;")
-        layout.addWidget(hdr)
+        self._tabs = QTabWidget()
+        self._tabs.setDocumentMode(True)
+        self._tabs.addTab(self._build_connections_tab(), "  Connections  ")
+        self._tabs.addTab(self._build_tools_tab(),       "  Tools  ")
+        self._tabs.addTab(self._build_general_tab(),     "  General  ")
+        root.addWidget(self._tabs, 1)
 
-        hint = self._hint(
-            "Configure default values and limits for each tool. "
-            "Defaults are used when the agent does not specify a value. "
-            "Limits cap whatever the agent requests."
+        foot = QWidget()
+        foot.setStyleSheet(
+            f"background: {theme.BG_MEDIUM}; border-top: 1px solid {theme.BORDER_COLOR};"
         )
-        layout.addWidget(hint)
+        fl = QHBoxLayout(foot)
+        fl.setContentsMargins(16, 8, 16, 8)
+        fl.addStretch()
+        close_btn = QPushButton("Close")
+        close_btn.setFixedWidth(90)
+        close_btn.clicked.connect(self.accept)
+        fl.addWidget(close_btn)
+        root.addWidget(foot)
 
-        tabs = QTabWidget()
-        layout.addWidget(tabs, 1)
+    # ══════════════════════════════════════════════════════════════════
+    # TAB 0 — Connections
+    # ══════════════════════════════════════════════════════════════════
 
-        tabs.addTab(self._build_slides_tab(),   "Slides")
-        tabs.addTab(self._build_search_tab(),   "Web / News")
-        tabs.addTab(self._build_arxiv_tab(),    "arXiv")
-        tabs.addTab(self._build_youtube_tab(),  "YouTube")
+    def _build_connections_tab(self) -> QWidget:
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(16, 14, 16, 14)
+        layout.setSpacing(10)
 
-        sep = QFrame()
-        sep.setFrameShape(QFrame.Shape.HLine)
-        sep.setStyleSheet(f"color: {theme.BORDER_COLOR};")
-        layout.addWidget(sep)
+        layout.addWidget(self._tab_header(
+            "Connection Profiles",
+            "Create profiles for LM Studio, Ollama, or OpenRouter. "
+            "Only the active profile (★) is used when sending messages.",
+            _HELP_CONNECTIONS, "Connection Profiles — Setup Guide",
+        ))
 
-        btns = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
-        btns.accepted.connect(self._save)
-        btns.rejected.connect(self.reject)
-        layout.addWidget(btns)
+        self._profile_list = QListWidget()
+        self._profile_list.setMinimumHeight(160)
+        layout.addWidget(self._profile_list, 1)
 
-    # ── Tab: Slides ───────────────────────────────────────────────────────────
+        btn_row = QHBoxLayout()
+        self._new_btn      = QPushButton("New Profile")
+        self._edit_btn     = QPushButton("Edit")
+        self._activate_btn = QPushButton("Set Active")
+        self._delete_btn   = QPushButton("Delete")
+        for btn in (self._edit_btn, self._activate_btn, self._delete_btn):
+            btn.setObjectName("flat_btn")
+        self._new_btn.clicked.connect(self._new_profile)
+        self._edit_btn.clicked.connect(self._edit_profile)
+        self._activate_btn.clicked.connect(self._set_active)
+        self._delete_btn.clicked.connect(self._delete_profile)
+        for btn in (self._new_btn, self._edit_btn, self._activate_btn, self._delete_btn):
+            btn_row.addWidget(btn)
+        btn_row.addStretch()
+        layout.addLayout(btn_row)
+
+        self._active_label = QLabel()
+        self._active_label.setStyleSheet(
+            f"color: {theme.TEXT_MUTED}; font-size: 11px;"
+        )
+        layout.addWidget(self._active_label)
+        return tab
+
+    # ══════════════════════════════════════════════════════════════════
+    # TAB 1 — Tools
+    # ══════════════════════════════════════════════════════════════════
+
+    def _build_tools_tab(self) -> QWidget:
+        tab = QWidget()
+        outer = QVBoxLayout(tab)
+        outer.setContentsMargins(16, 14, 16, 14)
+        outer.setSpacing(10)
+
+        outer.addWidget(self._tab_header(
+            "Tool Settings",
+            "Configure default values and hard limits for each tool.",
+            _HELP_TOOLS, "Tool Settings — Guide",
+        ))
+
+        inner_tabs = QTabWidget()
+        inner_tabs.addTab(self._build_slides_tab(),  "Slides")
+        inner_tabs.addTab(self._build_search_tab(),  "Web & News")
+        inner_tabs.addTab(self._build_arxiv_tab(),   "arXiv")
+        inner_tabs.addTab(self._build_youtube_tab(), "YouTube")
+        outer.addWidget(inner_tabs, 1)
+
+        save_row = QHBoxLayout()
+        save_row.addStretch()
+        save_btn = QPushButton("Save tool settings")
+        save_btn.clicked.connect(self._save_tools)
+        save_row.addWidget(save_btn)
+        outer.addLayout(save_row)
+        return tab
 
     def _build_slides_tab(self) -> QWidget:
         w = QWidget()
         form = QFormLayout(w)
         form.setSpacing(10)
-        form.setContentsMargins(12, 12, 12, 12)
+        form.setContentsMargins(14, 14, 14, 14)
         form.setLabelAlignment(Qt.AlignRight)
 
-        self._slide_min = self._spin(1, 30, 5, "Minimum number of slides the LLM should produce.")
-        self._slide_max = self._spin(1, 50, 10, "Maximum number of slides the LLM should produce.")
-        self._slide_img_w = self._spin(640, 3840, 1280, "Image width in pixels (images format only).")
-        self._slide_img_h = self._spin(360, 2160, 720, "Image height in pixels (images format only).")
-        self._slide_img_w.setFixedWidth(90)
-        self._slide_img_h.setFixedWidth(90)
+        self._slide_min   = self._spin(1, 30, 5)
+        self._slide_max   = self._spin(1, 60, 10)
+        self._slide_img_w = self._spin(320, 3840, 1280)
+        self._slide_img_h = self._spin(240, 2160, 720)
+
         self._slide_role = QComboBox()
         for label, key in [
             ("(default — summarization chain)", ""),
@@ -609,8 +886,7 @@ class ToolSettingsDialog(QDialog):
         ]:
             self._slide_role.addItem(label, key)
         self._slide_role.setToolTip(
-            "Pick which role's LLM from the active profile is used to structure slides. "
-            "Leave on default to use the normal summarization chain."
+            "Which model role structures the slides. Default uses the summarization chain."
         )
 
         form.addRow("Min slides:", self._slide_min)
@@ -621,33 +897,26 @@ class ToolSettingsDialog(QDialog):
         dim_row.addWidget(self._slide_img_w)
         dim_row.addWidget(QLabel("×"))
         dim_row.addWidget(self._slide_img_h)
-        dim_row.addWidget(self._hint("px  (image output only)"))
+        dim_row.addWidget(self._hint("px — image output only"))
         dim_row.addStretch()
-        form.addRow("Image dimensions:", dim_row)
-
+        form.addRow("Image size:", dim_row)
         form.addRow("LLM role:", self._slide_role)
-        form.addRow("", self._hint(
-            "Min/max control how many slides the LLM aims to produce. "
-            "Image dimensions only affect the 'images' format."
-        ))
         return w
-
-    # ── Tab: Web / News ───────────────────────────────────────────────────────
 
     def _build_search_tab(self) -> QWidget:
         w = QWidget()
         layout = QVBoxLayout(w)
         layout.setSpacing(12)
-        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setContentsMargins(14, 14, 14, 14)
 
-        layout.addWidget(self._section_label("Web Search  (DuckDuckGo)"))
+        layout.addWidget(self._section("Web Search  (DuckDuckGo)"))
         web_form = QFormLayout()
         web_form.setSpacing(8)
         web_form.setLabelAlignment(Qt.AlignRight)
-        self._web_default = self._spin(1, 20, 4, "Default results when the agent doesn't specify.")
+        self._web_default = self._spin(1, 20, 4, "Default results when the agent does not specify.")
         self._web_limit   = self._spin(1, 50, 10, "Hard cap regardless of what the agent requests.")
         web_form.addRow("Default results:", self._web_default)
-        web_form.addRow("Max results limit:", self._web_limit)
+        web_form.addRow("Max limit:", self._web_limit)
         layout.addLayout(web_form)
 
         sep = QFrame()
@@ -655,62 +924,220 @@ class ToolSettingsDialog(QDialog):
         sep.setStyleSheet(f"color: {theme.BORDER_COLOR};")
         layout.addWidget(sep)
 
-        layout.addWidget(self._section_label("News Search  (DuckDuckGo)"))
+        layout.addWidget(self._section("News Search  (DuckDuckGo)"))
         news_form = QFormLayout()
         news_form.setSpacing(8)
         news_form.setLabelAlignment(Qt.AlignRight)
-        self._news_default = self._spin(1, 30, 8, "Default results when the agent doesn't specify.")
+        self._news_default = self._spin(1, 30, 8,  "Default results when the agent does not specify.")
         self._news_limit   = self._spin(1, 50, 15, "Hard cap regardless of what the agent requests.")
         news_form.addRow("Default results:", self._news_default)
-        news_form.addRow("Max results limit:", self._news_limit)
+        news_form.addRow("Max limit:", self._news_limit)
         layout.addLayout(news_form)
-
         layout.addStretch()
         return w
-
-    # ── Tab: arXiv ────────────────────────────────────────────────────────────
 
     def _build_arxiv_tab(self) -> QWidget:
         w = QWidget()
         form = QFormLayout(w)
         form.setSpacing(10)
-        form.setContentsMargins(12, 12, 12, 12)
+        form.setContentsMargins(14, 14, 14, 14)
         form.setLabelAlignment(Qt.AlignRight)
 
-        self._arxiv_default = self._spin(1, 20, 5, "Default papers when the agent doesn't specify.")
+        self._arxiv_default = self._spin(1, 20, 5,  "Default papers when the agent does not specify.")
         self._arxiv_limit   = self._spin(1, 50, 15, "Hard cap regardless of what the agent requests.")
         form.addRow("Default results:", self._arxiv_default)
-        form.addRow("Max results limit:", self._arxiv_limit)
-        form.addRow("", self._hint("arXiv does not use a model for retrieval — no model picker needed."))
+        form.addRow("Max limit:", self._arxiv_limit)
+        form.addRow("", self._hint("arXiv retrieval does not use an LLM — no model picker needed."))
         return w
-
-    # ── Tab: YouTube ──────────────────────────────────────────────────────────
 
     def _build_youtube_tab(self) -> QWidget:
         w = QWidget()
         form = QFormLayout(w)
         form.setSpacing(10)
-        form.setContentsMargins(12, 12, 12, 12)
+        form.setContentsMargins(14, 14, 14, 14)
         form.setLabelAlignment(Qt.AlignRight)
 
-        self._yt_default = self._spin(1, 10, 3, "Default videos when the agent doesn't specify.")
-        self._yt_limit   = self._spin(1, 20, 10, "Hard cap regardless of what the agent requests.")
-        self._yt_skip_auto = QCheckBox("Only use manually submitted transcripts")
+        self._yt_default   = self._spin(1, 10, 3,  "Default videos when the agent does not specify.")
+        self._yt_limit     = self._spin(1, 20, 10, "Hard cap regardless of what the agent requests.")
+        self._yt_skip_auto = QCheckBox("Manual transcripts only")
         self._yt_skip_auto.setToolTip(
-            "When enabled, auto-generated captions are skipped entirely. "
-            "Videos without manual transcripts will be reported as unavailable."
+            "Skip auto-generated captions; report videos without manual transcripts as unavailable."
         )
         form.addRow("Default videos:", self._yt_default)
-        form.addRow("Max videos limit:", self._yt_limit)
+        form.addRow("Max limit:", self._yt_limit)
         form.addRow("", self._yt_skip_auto)
-        form.addRow("", self._hint(
-            "YouTube does not use a model for transcript retrieval — no model picker needed."
-        ))
+        form.addRow("", self._hint("No API key required — transcripts are fetched directly from YouTube."))
         return w
 
-    # ── Load / Save ───────────────────────────────────────────────────────────
+    # ══════════════════════════════════════════════════════════════════
+    # TAB 2 — General
+    # ══════════════════════════════════════════════════════════════════
 
-    def _load(self) -> None:
+    def _build_general_tab(self) -> QWidget:
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.setContentsMargins(16, 14, 16, 14)
+        layout.setSpacing(14)
+
+        layout.addWidget(self._tab_header(
+            "General Settings",
+            "Save location, search caps, and visual theme.",
+            _HELP_GENERAL, "General Settings — Guide",
+        ))
+
+        # ── Save location ─────────────────────────────────────────────
+        save_card = QFrame()
+        save_card.setObjectName("home_card")
+        save_cl = QVBoxLayout(save_card)
+        save_cl.setContentsMargins(14, 12, 14, 12)
+        save_cl.setSpacing(8)
+        save_cl.addWidget(self._section("Documents save path"))
+        save_row = QHBoxLayout()
+        self._save_loc_edit = QLineEdit()
+        self._save_loc_edit.setPlaceholderText("~/Documents/tinyAgent")
+        save_row.addWidget(self._save_loc_edit, 1)
+        browse_btn = QPushButton("Browse…")
+        browse_btn.setObjectName("flat_btn")
+        browse_btn.setFixedHeight(30)
+        browse_btn.clicked.connect(self._browse_save_location)
+        save_row.addWidget(browse_btn)
+        save_apply_btn = QPushButton("Apply")
+        save_apply_btn.setObjectName("flat_btn")
+        save_apply_btn.setFixedHeight(30)
+        save_apply_btn.clicked.connect(self._apply_save_location)
+        save_row.addWidget(save_apply_btn)
+        save_cl.addLayout(save_row)
+        layout.addWidget(save_card)
+
+        # ── Max searches ──────────────────────────────────────────────
+        search_card = QFrame()
+        search_card.setObjectName("home_card")
+        sc_l = QVBoxLayout(search_card)
+        sc_l.setContentsMargins(14, 12, 14, 12)
+        sc_l.setSpacing(8)
+        sc_l.addWidget(self._section("Max searches per query"))
+        srch_row = QHBoxLayout()
+        self._max_searches_edit = QLineEdit()
+        self._max_searches_edit.setPlaceholderText("8")
+        self._max_searches_edit.setFixedWidth(70)
+        self._max_searches_edit.setToolTip(
+            "Maximum combined web + wiki searches per query (0 = unlimited)."
+        )
+        srch_row.addWidget(self._max_searches_edit)
+        srch_row.addWidget(self._hint("web + wiki combined  ·  0 = unlimited"))
+        srch_row.addStretch()
+        srch_apply = QPushButton("Apply")
+        srch_apply.setObjectName("flat_btn")
+        srch_apply.setFixedHeight(30)
+        srch_apply.clicked.connect(self._apply_max_searches)
+        srch_row.addWidget(srch_apply)
+        sc_l.addLayout(srch_row)
+        layout.addWidget(search_card)
+
+        # ── Theme ─────────────────────────────────────────────────────
+        theme_card = QFrame()
+        theme_card.setObjectName("home_card")
+        tc_l = QVBoxLayout(theme_card)
+        tc_l.setContentsMargins(14, 12, 14, 12)
+        tc_l.setSpacing(8)
+        tc_l.addWidget(self._section("Theme"))
+
+        rb_row = QHBoxLayout()
+        rb_row.setSpacing(16)
+        self._theme_auto_rb  = QRadioButton("Auto  (follow Windows)")
+        self._theme_dark_rb  = QRadioButton("Dark")
+        self._theme_light_rb = QRadioButton("Light")
+        self._theme_auto_rb.setToolTip("Follows Windows system colour scheme in real time")
+        self._theme_dark_rb.setToolTip("Always use dark mode")
+        self._theme_light_rb.setToolTip("Always use light mode")
+        _grp = QButtonGroup(self)
+        for rb in (self._theme_auto_rb, self._theme_dark_rb, self._theme_light_rb):
+            _grp.addButton(rb)
+            rb_row.addWidget(rb)
+        rb_row.addStretch()
+        self._theme_auto_rb.toggled.connect(lambda on: on and self._apply_theme_mode("auto"))
+        self._theme_dark_rb.toggled.connect(lambda on: on and self._apply_theme_mode("dark"))
+        self._theme_light_rb.toggled.connect(lambda on: on and self._apply_theme_mode("light"))
+        tc_l.addLayout(rb_row)
+        layout.addWidget(theme_card)
+
+        layout.addStretch()
+        return tab
+
+    # ══════════════════════════════════════════════════════════════════
+    # Connections logic
+    # ══════════════════════════════════════════════════════════════════
+
+    def _refresh(self) -> None:
+        self._profile_list.clear()
+        _PROV = {"lm_studio": "LM Studio", "openrouter": "OpenRouter",
+                 "ollama": "Ollama", "advanced": "Advanced"}
+        for p in db.list_profiles():
+            star = "★  " if p["is_active"] else "      "
+            prov = _PROV.get(p["provider"], p["provider"])
+            item = QListWidgetItem(f"{star}{p['name']}  [{prov}]")
+            item.setData(Qt.UserRole, p)
+            if p["is_active"]:
+                item.setForeground(QColor(theme.ACCENT_HOVER))
+            self._profile_list.addItem(item)
+
+        active = db.get_active_profile()
+        if active:
+            prov = _PROV.get(active["provider"], active["provider"])
+            self._active_label.setText(f"Active: {active['name']}  [{prov}]")
+        else:
+            self._active_label.setText(
+                "No active profile — messages will use fallback env-var settings."
+            )
+
+    def _selected(self) -> dict | None:
+        item = self._profile_list.currentItem()
+        return item.data(Qt.UserRole) if item else None
+
+    def _new_profile(self) -> None:
+        dlg = ProfileEditDialog(self)
+        if dlg.exec() == QDialog.Accepted:
+            data = dlg.result_data()
+            db.create_profile(
+                data["name"], data["provider"], data["settings"],
+                make_active=len(db.list_profiles()) == 0,
+            )
+            self._refresh()
+
+    def _edit_profile(self) -> None:
+        profile = self._selected()
+        if not profile:
+            return
+        dlg = ProfileEditDialog(self, profile=profile)
+        if dlg.exec() == QDialog.Accepted:
+            data = dlg.result_data()
+            db.update_profile(profile["id"], data["name"], data["provider"], data["settings"])
+            self._refresh()
+
+    def _set_active(self) -> None:
+        profile = self._selected()
+        if profile:
+            db.set_active_profile(profile["id"])
+            self._refresh()
+
+    def _delete_profile(self) -> None:
+        profile = self._selected()
+        if not profile:
+            return
+        reply = QMessageBox.question(
+            self, "Delete Profile",
+            f"Delete profile '{profile['name']}'?",
+            QMessageBox.Yes | QMessageBox.No,
+        )
+        if reply == QMessageBox.Yes:
+            db.delete_profile(profile["id"])
+            self._refresh()
+
+    # ══════════════════════════════════════════════════════════════════
+    # Tools logic
+    # ══════════════════════════════════════════════════════════════════
+
+    def _load_tools(self) -> None:
         ts = get_tool_settings()
 
         s = ts.get("slides", {})
@@ -741,37 +1168,21 @@ class ToolSettingsDialog(QDialog):
         self._yt_limit.setValue(int(yt.get("max_videos_limit", 10)))
         self._yt_skip_auto.setChecked(bool(yt.get("skip_auto_generated", False)))
 
-    def _save(self) -> None:
+    def _save_tools(self) -> None:
         if self._slide_min.value() > self._slide_max.value():
-            QMessageBox.warning(
-                self, "Invalid values",
-                "Slides: min slides cannot be greater than max slides."
-            )
+            QMessageBox.warning(self, "Invalid values",
+                "Slides: min slides cannot exceed max slides.")
             return
-        if self._web_default.value() > self._web_limit.value():
-            QMessageBox.warning(
-                self, "Invalid values",
-                "Web Search: default results cannot exceed the max results limit."
-            )
-            return
-        if self._news_default.value() > self._news_limit.value():
-            QMessageBox.warning(
-                self, "Invalid values",
-                "News Search: default results cannot exceed the max results limit."
-            )
-            return
-        if self._arxiv_default.value() > self._arxiv_limit.value():
-            QMessageBox.warning(
-                self, "Invalid values",
-                "arXiv: default results cannot exceed the max results limit."
-            )
-            return
-        if self._yt_default.value() > self._yt_limit.value():
-            QMessageBox.warning(
-                self, "Invalid values",
-                "YouTube: default videos cannot exceed the max videos limit."
-            )
-            return
+        for name, dflt, lim in [
+            ("Web Search",  self._web_default,  self._web_limit),
+            ("News Search", self._news_default, self._news_limit),
+            ("arXiv",       self._arxiv_default, self._arxiv_limit),
+            ("YouTube",     self._yt_default,   self._yt_limit),
+        ]:
+            if dflt.value() > lim.value():
+                QMessageBox.warning(self, "Invalid values",
+                    f"{name}: default cannot exceed the max limit.")
+                return
 
         save_tool_settings({
             "slides": {
@@ -800,232 +1211,28 @@ class ToolSettingsDialog(QDialog):
             },
         })
         QMessageBox.information(self, "Saved", "Tool settings saved.")
-        self.accept()
 
-
-# ── ConnectionProfilesDialog ──────────────────────────────────────────────────
-
-class ConnectionProfilesDialog(QDialog):
-    """Manage connection profiles — create, edit, delete, set active."""
-
-    def __init__(self, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.setWindowTitle("Connection Profiles")
-        self.setMinimumSize(520, 500)
-        self.setModal(True)
-        self._build_ui()
-        self._refresh()
-        self._load_general_settings()
-
-    def _build_ui(self) -> None:
-        layout = QVBoxLayout(self)
-        layout.setSpacing(10)
-        layout.setContentsMargins(20, 20, 20, 20)
-
-        hdr = QLabel("Connection Profiles")
-        hdr.setStyleSheet("font-size: 14px; font-weight: bold;")
-        layout.addWidget(hdr)
-
-        note = QLabel(
-            "Create profiles for LM Studio, Ollama, or OpenRouter. "
-            "Only the active profile (★) is used when sending messages."
-        )
-        note.setWordWrap(True)
-        note.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px;")
-        layout.addWidget(note)
-
-        self._list = QListWidget()
-        self._list.setMinimumHeight(180)
-        layout.addWidget(self._list)
-
-        btn_row = QHBoxLayout()
-        self._new_btn      = QPushButton("New Profile")
-        self._edit_btn     = QPushButton("Edit")
-        self._activate_btn = QPushButton("Set Active")
-        self._delete_btn   = QPushButton("Delete")
-        for btn in (self._edit_btn, self._activate_btn, self._delete_btn):
-            btn.setObjectName("flat_btn")
-        self._new_btn.clicked.connect(self._new_profile)
-        self._edit_btn.clicked.connect(self._edit_profile)
-        self._activate_btn.clicked.connect(self._set_active)
-        self._delete_btn.clicked.connect(self._delete_profile)
-        for btn in (self._new_btn, self._edit_btn, self._activate_btn, self._delete_btn):
-            btn_row.addWidget(btn)
-        btn_row.addStretch()
-        layout.addLayout(btn_row)
-
-        self._active_label = QLabel()
-        self._active_label.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px;")
-        layout.addWidget(self._active_label)
-
-        sep = QFrame()
-        sep.setFrameShape(QFrame.Shape.HLine)
-        sep.setStyleSheet(f"color: {theme.BORDER_COLOR};")
-        layout.addWidget(sep)
-
-        # ── General Settings ──────────────────────────────────────────
-        gen_hdr = QLabel("General Settings")
-        gen_hdr.setStyleSheet("font-weight: bold; font-size: 13px;")
-        layout.addWidget(gen_hdr)
-
-        tool_settings_row = QHBoxLayout()
-        tool_settings_btn = QPushButton("Tool Settings…")
-        tool_settings_btn.setToolTip(
-            "Configure per-tool defaults and limits for slides, search, arXiv, and YouTube."
-        )
-        tool_settings_btn.clicked.connect(self._open_tool_settings)
-        tool_settings_row.addWidget(tool_settings_btn)
-        tool_settings_row.addStretch()
-        layout.addLayout(tool_settings_row)
-
-        save_row = QHBoxLayout()
-        save_lbl = QLabel("Documents save path:")
-        save_lbl.setStyleSheet(f"color: {theme.TEXT_MUTED};")
-        save_row.addWidget(save_lbl)
-        self._save_loc_edit = QLineEdit()
-        self._save_loc_edit.setPlaceholderText("~/Documents/tinyAgent")
-        save_row.addWidget(self._save_loc_edit, 1)
-        browse_btn = QPushButton("Browse…")
-        browse_btn.setObjectName("flat_btn")
-        browse_btn.setFixedHeight(28)
-        browse_btn.clicked.connect(self._browse_save_location)
-        save_row.addWidget(browse_btn)
-        save_apply_btn = QPushButton("Apply")
-        save_apply_btn.setObjectName("flat_btn")
-        save_apply_btn.setFixedHeight(28)
-        save_apply_btn.clicked.connect(self._apply_save_location)
-        save_row.addWidget(save_apply_btn)
-        layout.addLayout(save_row)
-
-        batch_row = QHBoxLayout()
-        batch_lbl = QLabel("Max searches per query:")
-        batch_lbl.setStyleSheet(f"color: {theme.TEXT_MUTED};")
-        batch_row.addWidget(batch_lbl)
-        self._max_searches_edit = QLineEdit()
-        self._max_searches_edit.setPlaceholderText("8")
-        self._max_searches_edit.setFixedWidth(60)
-        self._max_searches_edit.setToolTip(
-            "Maximum combined web + wiki searches the agent may plan per query.\n"
-            "Prevents runaway plans on models that over-search (e.g. cap at 5).\n"
-            "Set to 0 for no limit."
-        )
-        batch_row.addWidget(self._max_searches_edit)
-        batch_hint = QLabel("(web + wiki searches combined; 0 = unlimited)")
-        batch_hint.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px;")
-        batch_row.addWidget(batch_hint)
-        batch_row.addStretch()
-        batch_apply_btn = QPushButton("Apply")
-        batch_apply_btn.setObjectName("flat_btn")
-        batch_apply_btn.setFixedHeight(28)
-        batch_apply_btn.clicked.connect(self._apply_max_searches)
-        batch_row.addWidget(batch_apply_btn)
-        layout.addLayout(batch_row)
-
-        # ── Appearance ─────────────────────────────────────────────────
-        appear_row = QHBoxLayout()
-        appear_lbl = QLabel("Theme:")
-        appear_lbl.setStyleSheet(f"color: {theme.TEXT_MUTED};")
-        appear_row.addWidget(appear_lbl)
-        self._dark_mode_cb = QCheckBox("Dark mode")
-        self._dark_mode_cb.setToolTip("Toggle between dark and light theme")
-        self._dark_mode_cb.setChecked(is_dark_mode())
-        self._dark_mode_cb.stateChanged.connect(
-            lambda state: theme.apply_theme(bool(state))
-        )
-        appear_row.addWidget(self._dark_mode_cb)
-        appear_row.addStretch()
-        layout.addLayout(appear_row)
-
-        sep2 = QFrame()
-        sep2.setFrameShape(QFrame.Shape.HLine)
-        sep2.setStyleSheet(f"color: {theme.BORDER_COLOR};")
-        layout.addWidget(sep2)
-
-        close_box = QDialogButtonBox(QDialogButtonBox.Close)
-        close_box.rejected.connect(self.accept)
-        layout.addWidget(close_box)
-
-    # ── Profile list management ───────────────────────────────────────
-
-    def _refresh(self) -> None:
-        self._list.clear()
-        _PROV_LABEL = {"lm_studio": "LM Studio", "openrouter": "OpenRouter", "ollama": "Ollama", "advanced": "Advanced"}
-        for p in db.list_profiles():
-            star = "★  " if p["is_active"] else "      "
-            prov = _PROV_LABEL.get(p["provider"], p["provider"])
-            item = QListWidgetItem(f"{star}{p['name']}  [{prov}]")
-            item.setData(Qt.UserRole, p)
-            if p["is_active"]:
-                item.setForeground(QColor(theme.ACCENT_HOVER))
-            self._list.addItem(item)
-
-        active = db.get_active_profile()
-        if active:
-            prov = _PROV_LABEL.get(active["provider"], active["provider"])
-            self._active_label.setText(f"Active: {active['name']}  [{prov}]")
-        else:
-            self._active_label.setText(
-                "No active profile — messages will use fallback env-var settings."
-            )
-
-    def _selected(self) -> dict | None:
-        item = self._list.currentItem()
-        return item.data(Qt.UserRole) if item else None
-
-    def _new_profile(self) -> None:
-        dlg = ProfileEditDialog(self)
-        if dlg.exec() == QDialog.Accepted:
-            data = dlg.result_data()
-            make_active = len(db.list_profiles()) == 0
-            db.create_profile(
-                data["name"], data["provider"], data["settings"],
-                make_active=make_active,
-            )
-            self._refresh()
-
-    def _edit_profile(self) -> None:
-        profile = self._selected()
-        if not profile:
-            return
-        dlg = ProfileEditDialog(self, profile=profile)
-        if dlg.exec() == QDialog.Accepted:
-            data = dlg.result_data()
-            db.update_profile(
-                profile["id"], data["name"], data["provider"], data["settings"]
-            )
-            self._refresh()
-
-    def _set_active(self) -> None:
-        profile = self._selected()
-        if not profile:
-            return
-        db.set_active_profile(profile["id"])
-        self._refresh()
-
-    def _delete_profile(self) -> None:
-        profile = self._selected()
-        if not profile:
-            return
-        reply = QMessageBox.question(
-            self, "Delete Profile",
-            f"Delete profile '{profile['name']}'?",
-            QMessageBox.Yes | QMessageBox.No,
-        )
-        if reply == QMessageBox.Yes:
-            db.delete_profile(profile["id"])
-            self._refresh()
-
-    # ── General settings ──────────────────────────────────────────────
-
-    def _open_tool_settings(self) -> None:
-        dlg = ToolSettingsDialog(self)
-        dlg.exec()
+    # ══════════════════════════════════════════════════════════════════
+    # General logic
+    # ══════════════════════════════════════════════════════════════════
 
     def _load_general_settings(self) -> None:
         cfg = load_config()
         self._save_loc_edit.setText(cfg.get("save_location", "~/Documents/tinyAgent"))
         self._max_searches_edit.setText(str(cfg.get("max_batch_searches", 8)))
-        self._dark_mode_cb.setChecked(cfg.get("dark_mode", True))
+        mode = get_theme_mode()
+        if mode == "auto":
+            self._theme_auto_rb.setChecked(True)
+        elif mode == "light":
+            self._theme_light_rb.setChecked(True)
+        else:
+            self._theme_dark_rb.setChecked(True)
+
+    def _apply_theme_mode(self, mode: str) -> None:
+        from app.core.config import set_theme_mode
+        from app.ui.theme import current_is_dark
+        set_theme_mode(mode)
+        theme.apply_theme(current_is_dark())
 
     def _browse_save_location(self) -> None:
         start = str(
@@ -1049,20 +1256,25 @@ class ConnectionProfilesDialog(QDialog):
             if val < 0:
                 raise ValueError
         except ValueError:
-            QMessageBox.warning(
-                self, "Invalid value", "Please enter a whole number ≥ 0."
-            )
+            QMessageBox.warning(self, "Invalid value", "Please enter a whole number ≥ 0.")
             return
         cfg = load_config()
         cfg["max_batch_searches"] = val
         save_config(cfg)
         label = "unlimited" if val == 0 else str(val)
-        QMessageBox.information(
-            self, "Saved", f"Max searches per query set to: {label}"
-        )
+        QMessageBox.information(self, "Saved", f"Max searches per query set to: {label}")
 
 
-# ── NewWorkspaceDialog ────────────────────────────────────────────────────────
+# Backward-compatibility aliases
+ConnectionProfilesDialog = SettingsDialog
+
+
+class ToolSettingsDialog(SettingsDialog):
+    """Legacy shim — opens the Settings dialog on the Tools tab."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent, initial_tab=1)
+
 
 class NewWorkspaceDialog(QDialog):
     """
