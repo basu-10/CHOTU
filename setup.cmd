@@ -12,5 +12,5 @@ echo Installing dependencies...
 pip install -r requirements.txt
 
 echo.
-echo Setup complete. Run start_agent_gui.cmd to launch the app.
+echo Setup complete. Run start_CHOTU.cmd to launch the app.
 pause

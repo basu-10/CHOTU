@@ -35,6 +35,18 @@ class Sidebar(QFrame):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(10)
 
+        # ── Sidebar collapse button ──────────────────────────────────────────
+        collapse_row = QHBoxLayout()
+        collapse_row.setContentsMargins(0, 0, 0, 0)
+        collapse_row.addStretch()
+        self._collapse_btn = QPushButton("◁  Hide")
+        self._collapse_btn.setObjectName("flat_btn")
+        self._collapse_btn.setFixedHeight(26)
+        self._collapse_btn.setToolTip("Collapse the sidebar")
+        self._collapse_btn.clicked.connect(self.toggle_requested)
+        collapse_row.addWidget(self._collapse_btn)
+        layout.addLayout(collapse_row)
+
         # ── Workspace summary ────────────────────────────────────────
         summary = QFrame()
         summary.setObjectName("workspace_summary_card")

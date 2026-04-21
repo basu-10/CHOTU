@@ -2,3 +2,4 @@
 .backup_*
 .github
 __pycache__
+.docs

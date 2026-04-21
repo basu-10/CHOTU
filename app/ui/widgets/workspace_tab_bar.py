@@ -1,29 +1,34 @@
 """
-WorkspaceTabBar — horizontal row of workspace tabs with a "+" new-workspace button.
+WorkspaceTabBar — app header bar with context-sensitive center zone.
 
-Each tab shows the workspace name coloured with the workspace's accent colour.
-A settings (⚙) button on the active tab opens a popover with:
-  • Rename field
-  • Colour picker (palette swatches)
-  • Tool list (read-only)
+The bar has three permanent zones:
+  Left  : CHOTU logo / home button (always visible).
+  Center: Switches between two states —
+    • workspace mode  : a bordered group showing workspace tabs + "+" button.
+    • non-workspace   : a compact workspace pill (click to return) + expanded
+                        view heading with title and subtitle.
+  Right : App-level tool buttons (testspace, dashboard, settings).
+
+The sidebar toggle has been moved to the Sidebar widget itself.
 
 Signals
 -------
 workspace_switched(workspace_id: str)
-    Emitted when the user clicks a different tab.
 workspace_created()
-    Emitted after a new workspace has been successfully created (DB written).
 workspace_renamed(workspace_id: str, name: str)
-    Emitted after a workspace is renamed.
+workspace_view_requested()
+    Emitted when the collapsed workspace pill is clicked.
+app_settings_requested()
 home_requested()
-    Emitted when the user clicks the CHOTU title.
+dashboard_requested()
+testspace_requested()
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QEasingCurve, QPropertyAnimation, Qt, Signal
 from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import (
     QColorDialog, QComboBox, QDialog, QDialogButtonBox, QFrame, QHBoxLayout,
@@ -39,15 +44,22 @@ _PALETTE = [
     "#C0557A", "#20B2AA", "#DAA520", "#708090",
 ]
 
+# Metadata for each non-workspace view: (heading, subtitle)
+_VIEW_META: dict[str, tuple[str, str]] = {
+    "home":      ("HOME",            "Start here — open or create workspaces"),
+    "testspace": ("TEST SPACE",      "Batch-test queries across provider presets"),
+    "dashboard": ("USAGE DASHBOARD", "Tool calls, endpoints and domains at a glance"),
+}
+
 
 class WorkspaceTabBar(QWidget):
-    """Horizontal bar of named workspace tabs."""
+    """App header bar with an animated context-sensitive center zone."""
 
-    workspace_switched = Signal(str)   # workspace_id
-    workspace_created  = Signal()
-    workspace_renamed  = Signal(str, str)  # workspace_id, new_name
+    workspace_switched       = Signal(str)        # workspace_id
+    workspace_created        = Signal()
+    workspace_renamed        = Signal(str, str)   # workspace_id, new_name
+    workspace_view_requested = Signal()           # pill clicked → go back to workspace
     app_settings_requested   = Signal()
-    sidebar_toggle_requested = Signal()
     home_requested           = Signal()
     dashboard_requested      = Signal()
     testspace_requested      = Signal()
@@ -57,8 +69,12 @@ class WorkspaceTabBar(QWidget):
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setFixedHeight(64)
 
-        self._current_id: str | None = None
-        self._tab_widgets: dict[str, _WorkspaceTab] = {}  # ws_id → tab widget
+        self._current_id:      str | None = None
+        self._current_ws_name: str        = "Workspace"
+        self._current_ws_color: str       = theme.ACCENT
+        self._view_mode:       str        = "workspace"   # "workspace"|"home"|"testspace"|"dashboard"
+        self._tab_widgets:     dict[str, _WorkspaceTab] = {}
+        self._anims:           list       = []   # keep animation refs alive
 
         outer = QHBoxLayout(self)
         outer.setContentsMargins(12, 10, 12, 0)
@@ -67,10 +83,11 @@ class WorkspaceTabBar(QWidget):
         surface = QFrame()
         surface.setObjectName("tab_bar_surface")
         surface_layout = QHBoxLayout(surface)
-        surface_layout.setContentsMargins(12, 8, 8, 8)
-        surface_layout.setSpacing(8)
+        surface_layout.setContentsMargins(12, 6, 8, 6)
+        surface_layout.setSpacing(10)
         outer.addWidget(surface, 1)
 
+        # ── Left: CHOTU logo ─────────────────────────────────────────────────
         app_col = QVBoxLayout()
         app_col.setContentsMargins(0, 0, 0, 0)
         app_col.setSpacing(1)
@@ -92,7 +109,21 @@ class WorkspaceTabBar(QWidget):
         app_col.addWidget(app_subtitle)
         surface_layout.addLayout(app_col)
 
-        # Scroll area so tabs don't overflow
+        # ── Center: context-sensitive zone ───────────────────────────────────
+        self._center = QWidget()
+        self._center.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        center_h = QHBoxLayout(self._center)
+        center_h.setContentsMargins(0, 0, 0, 0)
+        center_h.setSpacing(8)
+        surface_layout.addWidget(self._center, 1)
+
+        # -- Workspace group (expanded — visible in workspace mode) -----------
+        self._ws_group = QFrame()
+        self._ws_group.setObjectName("ws_group_frame")
+        ws_g_layout = QHBoxLayout(self._ws_group)
+        ws_g_layout.setContentsMargins(6, 3, 6, 3)
+        ws_g_layout.setSpacing(4)
+
         self._scroll = QScrollArea()
         self._scroll.setWidgetResizable(True)
         self._scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
@@ -107,10 +138,49 @@ class WorkspaceTabBar(QWidget):
         self._tabs_layout.setContentsMargins(4, 0, 0, 0)
         self._tabs_layout.setSpacing(6)
         self._tabs_layout.addStretch()
-
         self._scroll.setWidget(self._tab_container)
-        surface_layout.addWidget(self._scroll, 1)
+        ws_g_layout.addWidget(self._scroll, 1)
 
+        self._add_btn = QPushButton("+")
+        self._add_btn.setObjectName("add_ws_btn")
+        self._add_btn.setFixedSize(32, 32)
+        self._add_btn.setToolTip("Create a new workspace with its own fixed tools")
+        self._add_btn.clicked.connect(self._on_add_clicked)
+        ws_g_layout.addWidget(self._add_btn)
+
+        center_h.addWidget(self._ws_group, 1)
+
+        # -- Workspace pill (collapsed — visible when NOT in workspace mode) --
+        self._ws_pill = QPushButton()
+        self._ws_pill.setObjectName("ws_pill_btn")
+        self._ws_pill.setFixedHeight(36)
+        self._ws_pill.setToolTip("Switch back to workspace view")
+        self._ws_pill.clicked.connect(self.workspace_view_requested)
+        self._ws_pill.hide()
+        center_h.addWidget(self._ws_pill)
+
+        # -- View heading (expanded — visible when NOT in workspace mode) -----
+        self._view_heading = QWidget()
+        self._view_heading.setSizePolicy(
+            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred
+        )
+        vh_layout = QVBoxLayout(self._view_heading)
+        vh_layout.setContentsMargins(16, 0, 0, 0)
+        vh_layout.setSpacing(1)
+        vh_layout.setAlignment(Qt.AlignmentFlag.AlignVCenter)
+
+        self._view_title = QLabel("")
+        self._view_title.setObjectName("view_heading_title")
+        vh_layout.addWidget(self._view_title)
+
+        self._view_subtitle = QLabel("")
+        self._view_subtitle.setObjectName("view_heading_subtitle")
+        vh_layout.addWidget(self._view_subtitle)
+
+        self._view_heading.hide()
+        center_h.addWidget(self._view_heading, 1)
+
+        # ── Right: app-level tools ───────────────────────────────────────────
         self._testspace_btn = QPushButton("🧪")
         self._testspace_btn.setFixedSize(32, 32)
         self._testspace_btn.setToolTip("Open Testspace — batch test queries across provider presets")
@@ -132,30 +202,10 @@ class WorkspaceTabBar(QWidget):
         self._settings_btn.clicked.connect(self.app_settings_requested)
         surface_layout.addWidget(self._settings_btn)
 
-        self._sidebar_btn = QPushButton("◧")
-        self._sidebar_btn.setFixedSize(32, 32)
-        self._sidebar_btn.setToolTip("Show or hide the left sidebar")
-        self._sidebar_btn.setObjectName("flat_btn")
-        self._sidebar_btn.clicked.connect(self.sidebar_toggle_requested)
-        surface_layout.addWidget(self._sidebar_btn)
-
-        # "+" new workspace button
-        self._add_btn = QPushButton("+")
-        self._add_btn.setFixedSize(36, 36)
-        self._add_btn.setToolTip("Create a new workspace with its own fixed tools")
-        self._add_btn.setStyleSheet(
-            f"QPushButton {{ background: {theme.BG_LIGHT}; color: {theme.ACCENT_HOVER};"
-            f" font-size: 20px; border: 1px solid {theme.BORDER_COLOR}; border-radius: 10px; }}"
-            f"QPushButton:hover {{ color: #ffffff; background: {theme.ACCENT}; border-color: {theme.ACCENT}; }}"
-        )
-        self._add_btn.clicked.connect(self._on_add_clicked)
-        surface_layout.addWidget(self._add_btn)
-
     # ── Public API ────────────────────────────────────────────────────────────
 
     def load_workspaces(self, active_id: str | None = None) -> None:
         """Reload all tabs from DB. Selects *active_id* (or first) tab."""
-        # Remove old tab widgets
         for tab in list(self._tab_widgets.values()):
             self._tabs_layout.removeWidget(tab)
             tab.deleteLater()
@@ -183,7 +233,75 @@ class WorkspaceTabBar(QWidget):
         if tab:
             tab.update_from_workspace(ws)
 
+    def set_view_mode(self, mode: str) -> None:
+        """Switch the center zone between workspace group and a view heading.
+
+        mode: "workspace" | "home" | "testspace" | "dashboard"
+        """
+        if mode == self._view_mode:
+            return
+        old_mode   = self._view_mode
+        self._view_mode = mode
+
+        if mode == "workspace":
+            self._animate_workspace_expand(from_collapsed=(old_mode != "workspace"))
+        else:
+            self._animate_to_view(mode)
+
     # ── Internals ─────────────────────────────────────────────────────────────
+
+    def _animate_workspace_expand(self, from_collapsed: bool) -> None:
+        """Show the workspace group; hide the pill and view heading."""
+        self._ws_pill.hide()
+        self._view_heading.hide()
+        self._ws_group.setMaximumWidth(0)
+        self._ws_group.show()
+
+        anim = QPropertyAnimation(self._ws_group, b"maximumWidth", self)
+        anim.setDuration(220)
+        anim.setStartValue(0)
+        anim.setEndValue(16777215)
+        anim.setEasingCurve(QEasingCurve.Type.OutCubic)
+        anim.start()
+        self._anims = [anim]   # replace; old anims are done
+
+    def _animate_to_view(self, mode: str) -> None:
+        """Collapse the workspace group to a pill and expand the view heading."""
+        title, subtitle = _VIEW_META.get(mode, (mode.upper(), ""))
+        self._view_title.setText(title)
+        self._view_subtitle.setText(subtitle)
+
+        # Update pill text and accent border for current workspace
+        ws_name = self._current_ws_name or "Workspace"
+        self._ws_pill.setText(f"  ▣  {ws_name}  ")
+        self._ws_pill.setStyleSheet(
+            f"QPushButton#ws_pill_btn {{ border-color: {self._current_ws_color}; }}"
+        )
+
+        # Collapse workspace group
+        start_w = self._ws_group.width() or 300
+        anim_out = QPropertyAnimation(self._ws_group, b"maximumWidth", self)
+        anim_out.setDuration(180)
+        anim_out.setStartValue(start_w)
+        anim_out.setEndValue(0)
+        anim_out.setEasingCurve(QEasingCurve.Type.InCubic)
+        anim_out.finished.connect(self._ws_group.hide)
+        anim_out.start()
+
+        # Show pill immediately (no animation — it's small)
+        self._ws_pill.show()
+
+        # Expand view heading
+        self._view_heading.setMaximumWidth(0)
+        self._view_heading.show()
+        anim_in = QPropertyAnimation(self._view_heading, b"maximumWidth", self)
+        anim_in.setDuration(250)
+        anim_in.setStartValue(0)
+        anim_in.setEndValue(16777215)
+        anim_in.setEasingCurve(QEasingCurve.Type.OutCubic)
+        anim_in.start()
+
+        self._anims = [anim_out, anim_in]
 
     def _add_tab(self, ws: dict) -> _WorkspaceTab:
         tab = _WorkspaceTab(ws, parent=self._tab_container)
@@ -199,6 +317,11 @@ class WorkspaceTabBar(QWidget):
         for wid, tab in self._tab_widgets.items():
             tab.set_active(wid == workspace_id)
         self._current_id = workspace_id
+        # Keep pill label in sync with the active workspace
+        ws = db.get_workspace(workspace_id)
+        if ws:
+            self._current_ws_name  = ws["name"]
+            self._current_ws_color = ws.get("color") or theme.ACCENT
         if emit:
             self.workspace_switched.emit(workspace_id)
 

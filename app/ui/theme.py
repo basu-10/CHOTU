@@ -258,6 +258,48 @@ QPushButton#flat_btn:hover {{
     background-color: {acc};
     border-color: {acc};
 }}
+QFrame#ws_group_frame {{
+    border: 1px solid {border};
+    border-radius: 12px;
+    background-color: {bg_med};
+}}
+QPushButton#ws_pill_btn {{
+    background-color: {bg_lt};
+    color: {muted};
+    border: 1px solid {border};
+    border-radius: 999px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+}}
+QPushButton#ws_pill_btn:hover {{
+    color: {txt};
+    border-color: {acc_h};
+}}
+QPushButton#add_ws_btn {{
+    background-color: transparent;
+    color: {acc_h};
+    border: 1px solid {border};
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+}}
+QPushButton#add_ws_btn:hover {{
+    color: #ffffff;
+    background-color: {acc};
+    border-color: {acc};
+}}
+QLabel#view_heading_title {{
+    color: {txt};
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}}
+QLabel#view_heading_subtitle {{
+    color: {muted};
+    font-size: 10px;
+}}
 QTextEdit, QLineEdit {{
     background-color: {bg_lt};
     border: 1px solid {border};

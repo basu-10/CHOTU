@@ -113,13 +113,14 @@ class MainWindow(QMainWindow):
         self._ws_tab_bar.workspace_switched.connect(self._on_workspace_switched)
         self._ws_tab_bar.workspace_created.connect(self._on_workspace_created)
         self._ws_tab_bar.app_settings_requested.connect(self._open_settings)
-        self._ws_tab_bar.sidebar_toggle_requested.connect(self._toggle_sidebar)
+        self._ws_tab_bar.workspace_view_requested.connect(self._on_workspace_view_requested)
         self._ws_tab_bar.home_requested.connect(self._show_home_page)
         self._ws_tab_bar.dashboard_requested.connect(self._show_dashboard_page)
         self._ws_tab_bar.testspace_requested.connect(self._show_test_page)
 
         self._sidebar.session_selected.connect(self._on_session_selected)
         self._sidebar.new_session_requested.connect(self._on_new_session)
+        self._sidebar.toggle_requested.connect(self._toggle_sidebar)
 
         self._chat_panel.message_sent.connect(self._on_message_sent)
         self._chat_panel.fork_requested.connect(self._on_fork_requested)
@@ -157,14 +158,23 @@ class MainWindow(QMainWindow):
 
     def _show_home_page(self) -> None:
         self._content_stack.setCurrentWidget(self._home_page)
+        self._ws_tab_bar.set_view_mode("home")
 
     def _show_dashboard_page(self) -> None:
         self._dashboard_page.refresh()
         self._content_stack.setCurrentWidget(self._dashboard_page)
+        self._ws_tab_bar.set_view_mode("dashboard")
 
     def _show_test_page(self) -> None:
         self._test_page._config.reload_providers()
         self._content_stack.setCurrentWidget(self._test_page)
+        self._ws_tab_bar.set_view_mode("testspace")
+
+    def _on_workspace_view_requested(self) -> None:
+        """Pill clicked — return to the active workspace."""
+        ws_id = self._ws_tab_bar.current_workspace_id()
+        if ws_id:
+            self._switch_to_workspace(ws_id)
 
     # -- Utilities ---------------------------------------------------------
 
@@ -256,6 +266,7 @@ class MainWindow(QMainWindow):
     def _switch_to_workspace(self, workspace_id: str) -> None:
         self._current_workspace_id = workspace_id
         self._content_stack.setCurrentWidget(self._main_splitter)
+        self._ws_tab_bar.set_view_mode("workspace")
         self._sidebar.refresh(workspace_id)
         sessions = db.list_sessions(workspace_id)
         self._chat_panel.set_workspace_context(db.get_workspace(workspace_id), len(sessions))
