@@ -4,6 +4,7 @@ Dialogs used by the CHOTU UI.
 MetadataDialog          — compact popup showing LLM metadata for a message or step.
 _RoleConfigWidget       — per-role provider+model selector (used in advanced profile mode).
 ProfileEditDialog       — create or edit a single connection profile (basic or advanced mode).
+ToolSettingsDialog      — configure per-tool defaults and limits (slides, search, etc.).
 ConnectionProfilesDialog — manage all profiles; also houses general settings.
 NewWorkspaceDialog      — create a workspace with tool selection and profile assignment.
 ForkDialog              — fork a conversation to another workspace.
@@ -19,11 +20,11 @@ from PySide6.QtWidgets import (
     QButtonGroup, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog,
     QFormLayout, QFrame, QHBoxLayout, QLabel, QLineEdit, QListWidget,
     QListWidgetItem, QMessageBox, QPushButton, QRadioButton, QScrollArea,
-    QStackedWidget, QVBoxLayout, QWidget,
+    QSpinBox, QStackedWidget, QTabWidget, QVBoxLayout, QWidget,
 )
 
 import app.core.database as db
-from app.core.config import is_dark_mode, load_config, save_config
+from app.core.config import is_dark_mode, load_config, save_config, get_tool_settings, save_tool_settings
 from app.ui import theme
 from app.ui.widgets.auto_text_browser import AutoTextBrowser
 
@@ -559,6 +560,288 @@ class ProfileEditDialog(QDialog):
         return self._result
 
 
+# ── ToolSettingsDialog ────────────────────────────────────────────────────────
+
+class ToolSettingsDialog(QDialog):
+    """Configure per-tool defaults and limits (slides, search tools, YouTube)."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Tool Settings")
+        self.setMinimumSize(520, 540)
+        self.setModal(True)
+        self._build_ui()
+        self._load()
+
+    # ── helpers ───────────────────────────────────────────────────────────────
+
+    def _section_label(self, text: str) -> QLabel:
+        lbl = QLabel(text)
+        lbl.setStyleSheet(
+            f"color: {theme.ACCENT_HOVER}; font-size: 12px; font-weight: bold;"
+        )
+        return lbl
+
+    def _hint(self, text: str) -> QLabel:
+        lbl = QLabel(text)
+        lbl.setWordWrap(True)
+        lbl.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px;")
+        return lbl
+
+    def _spin(self, lo: int, hi: int, default: int, tooltip: str = "") -> QSpinBox:
+        sb = QSpinBox()
+        sb.setRange(lo, hi)
+        sb.setValue(default)
+        sb.setFixedWidth(80)
+        if tooltip:
+            sb.setToolTip(tooltip)
+        return sb
+
+    # ── UI construction ───────────────────────────────────────────────────────
+
+    def _build_ui(self) -> None:
+        layout = QVBoxLayout(self)
+        layout.setSpacing(10)
+        layout.setContentsMargins(18, 16, 18, 16)
+
+        hdr = QLabel("Tool Settings")
+        hdr.setStyleSheet("font-size: 14px; font-weight: bold;")
+        layout.addWidget(hdr)
+
+        hint = self._hint(
+            "Configure default values and limits for each tool. "
+            "Defaults are used when the agent does not specify a value. "
+            "Limits cap whatever the agent requests."
+        )
+        layout.addWidget(hint)
+
+        tabs = QTabWidget()
+        layout.addWidget(tabs, 1)
+
+        tabs.addTab(self._build_slides_tab(),   "Slides")
+        tabs.addTab(self._build_search_tab(),   "Web / News")
+        tabs.addTab(self._build_arxiv_tab(),    "arXiv")
+        tabs.addTab(self._build_youtube_tab(),  "YouTube")
+
+        sep = QFrame()
+        sep.setFrameShape(QFrame.Shape.HLine)
+        sep.setStyleSheet(f"color: {theme.BORDER_COLOR};")
+        layout.addWidget(sep)
+
+        btns = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
+        btns.accepted.connect(self._save)
+        btns.rejected.connect(self.reject)
+        layout.addWidget(btns)
+
+    # ── Tab: Slides ───────────────────────────────────────────────────────────
+
+    def _build_slides_tab(self) -> QWidget:
+        w = QWidget()
+        form = QFormLayout(w)
+        form.setSpacing(10)
+        form.setContentsMargins(12, 12, 12, 12)
+        form.setLabelAlignment(Qt.AlignRight)
+
+        self._slide_min = self._spin(1, 30, 5, "Minimum number of slides the LLM should produce.")
+        self._slide_max = self._spin(1, 50, 10, "Maximum number of slides the LLM should produce.")
+        self._slide_img_w = self._spin(640, 3840, 1280, "Image width in pixels (images format only).")
+        self._slide_img_h = self._spin(360, 2160, 720, "Image height in pixels (images format only).")
+        self._slide_img_w.setFixedWidth(90)
+        self._slide_img_h.setFixedWidth(90)
+        self._slide_model = QLineEdit()
+        self._slide_model.setPlaceholderText("leave blank to use the summarization model chain")
+        self._slide_model.setToolTip(
+            "Override the model used to structure slides. "
+            "Uses the active profile's provider. "
+            "Leave blank to fall back to the normal summarization model chain."
+        )
+
+        form.addRow("Min slides:", self._slide_min)
+        form.addRow("Max slides:", self._slide_max)
+
+        dim_row = QHBoxLayout()
+        dim_row.setSpacing(6)
+        dim_row.addWidget(self._slide_img_w)
+        dim_row.addWidget(QLabel("×"))
+        dim_row.addWidget(self._slide_img_h)
+        dim_row.addWidget(self._hint("px  (image output only)"))
+        dim_row.addStretch()
+        form.addRow("Image dimensions:", dim_row)
+
+        form.addRow("Model override:", self._slide_model)
+        form.addRow("", self._hint(
+            "Min/max control how many slides the LLM aims to produce. "
+            "Image dimensions only affect the 'images' format."
+        ))
+        return w
+
+    # ── Tab: Web / News ───────────────────────────────────────────────────────
+
+    def _build_search_tab(self) -> QWidget:
+        w = QWidget()
+        layout = QVBoxLayout(w)
+        layout.setSpacing(12)
+        layout.setContentsMargins(12, 12, 12, 12)
+
+        layout.addWidget(self._section_label("Web Search  (DuckDuckGo)"))
+        web_form = QFormLayout()
+        web_form.setSpacing(8)
+        web_form.setLabelAlignment(Qt.AlignRight)
+        self._web_default = self._spin(1, 20, 4, "Default results when the agent doesn't specify.")
+        self._web_limit   = self._spin(1, 50, 10, "Hard cap regardless of what the agent requests.")
+        web_form.addRow("Default results:", self._web_default)
+        web_form.addRow("Max results limit:", self._web_limit)
+        layout.addLayout(web_form)
+
+        sep = QFrame()
+        sep.setFrameShape(QFrame.Shape.HLine)
+        sep.setStyleSheet(f"color: {theme.BORDER_COLOR};")
+        layout.addWidget(sep)
+
+        layout.addWidget(self._section_label("News Search  (DuckDuckGo)"))
+        news_form = QFormLayout()
+        news_form.setSpacing(8)
+        news_form.setLabelAlignment(Qt.AlignRight)
+        self._news_default = self._spin(1, 30, 8, "Default results when the agent doesn't specify.")
+        self._news_limit   = self._spin(1, 50, 15, "Hard cap regardless of what the agent requests.")
+        news_form.addRow("Default results:", self._news_default)
+        news_form.addRow("Max results limit:", self._news_limit)
+        layout.addLayout(news_form)
+
+        layout.addStretch()
+        return w
+
+    # ── Tab: arXiv ────────────────────────────────────────────────────────────
+
+    def _build_arxiv_tab(self) -> QWidget:
+        w = QWidget()
+        form = QFormLayout(w)
+        form.setSpacing(10)
+        form.setContentsMargins(12, 12, 12, 12)
+        form.setLabelAlignment(Qt.AlignRight)
+
+        self._arxiv_default = self._spin(1, 20, 5, "Default papers when the agent doesn't specify.")
+        self._arxiv_limit   = self._spin(1, 50, 15, "Hard cap regardless of what the agent requests.")
+        form.addRow("Default results:", self._arxiv_default)
+        form.addRow("Max results limit:", self._arxiv_limit)
+        form.addRow("", self._hint("arXiv does not use a model for retrieval — no model picker needed."))
+        return w
+
+    # ── Tab: YouTube ──────────────────────────────────────────────────────────
+
+    def _build_youtube_tab(self) -> QWidget:
+        w = QWidget()
+        form = QFormLayout(w)
+        form.setSpacing(10)
+        form.setContentsMargins(12, 12, 12, 12)
+        form.setLabelAlignment(Qt.AlignRight)
+
+        self._yt_default = self._spin(1, 10, 3, "Default videos when the agent doesn't specify.")
+        self._yt_limit   = self._spin(1, 20, 10, "Hard cap regardless of what the agent requests.")
+        self._yt_skip_auto = QCheckBox("Only use manually submitted transcripts")
+        self._yt_skip_auto.setToolTip(
+            "When enabled, auto-generated captions are skipped entirely. "
+            "Videos without manual transcripts will be reported as unavailable."
+        )
+        form.addRow("Default videos:", self._yt_default)
+        form.addRow("Max videos limit:", self._yt_limit)
+        form.addRow("", self._yt_skip_auto)
+        form.addRow("", self._hint(
+            "YouTube does not use a model for transcript retrieval — no model picker needed."
+        ))
+        return w
+
+    # ── Load / Save ───────────────────────────────────────────────────────────
+
+    def _load(self) -> None:
+        ts = get_tool_settings()
+
+        s = ts.get("slides", {})
+        self._slide_min.setValue(int(s.get("min_slides", 5)))
+        self._slide_max.setValue(int(s.get("max_slides", 10)))
+        self._slide_img_w.setValue(int(s.get("img_width", 1280)))
+        self._slide_img_h.setValue(int(s.get("img_height", 720)))
+        self._slide_model.setText(str(s.get("model_override", "") or ""))
+
+        w = ts.get("web_search", {})
+        self._web_default.setValue(int(w.get("default_max_results", 4)))
+        self._web_limit.setValue(int(w.get("max_results_limit", 10)))
+
+        n = ts.get("news_search", {})
+        self._news_default.setValue(int(n.get("default_max_results", 8)))
+        self._news_limit.setValue(int(n.get("max_results_limit", 15)))
+
+        a = ts.get("arxiv", {})
+        self._arxiv_default.setValue(int(a.get("default_max_results", 5)))
+        self._arxiv_limit.setValue(int(a.get("max_results_limit", 15)))
+
+        yt = ts.get("youtube_transcript", {})
+        self._yt_default.setValue(int(yt.get("default_max_videos", 3)))
+        self._yt_limit.setValue(int(yt.get("max_videos_limit", 10)))
+        self._yt_skip_auto.setChecked(bool(yt.get("skip_auto_generated", False)))
+
+    def _save(self) -> None:
+        if self._slide_min.value() > self._slide_max.value():
+            QMessageBox.warning(
+                self, "Invalid values",
+                "Slides: min slides cannot be greater than max slides."
+            )
+            return
+        if self._web_default.value() > self._web_limit.value():
+            QMessageBox.warning(
+                self, "Invalid values",
+                "Web Search: default results cannot exceed the max results limit."
+            )
+            return
+        if self._news_default.value() > self._news_limit.value():
+            QMessageBox.warning(
+                self, "Invalid values",
+                "News Search: default results cannot exceed the max results limit."
+            )
+            return
+        if self._arxiv_default.value() > self._arxiv_limit.value():
+            QMessageBox.warning(
+                self, "Invalid values",
+                "arXiv: default results cannot exceed the max results limit."
+            )
+            return
+        if self._yt_default.value() > self._yt_limit.value():
+            QMessageBox.warning(
+                self, "Invalid values",
+                "YouTube: default videos cannot exceed the max videos limit."
+            )
+            return
+
+        save_tool_settings({
+            "slides": {
+                "min_slides":     self._slide_min.value(),
+                "max_slides":     self._slide_max.value(),
+                "img_width":      self._slide_img_w.value(),
+                "img_height":     self._slide_img_h.value(),
+                "model_override": self._slide_model.text().strip(),
+            },
+            "web_search": {
+                "default_max_results": self._web_default.value(),
+                "max_results_limit":   self._web_limit.value(),
+            },
+            "news_search": {
+                "default_max_results": self._news_default.value(),
+                "max_results_limit":   self._news_limit.value(),
+            },
+            "arxiv": {
+                "default_max_results": self._arxiv_default.value(),
+                "max_results_limit":   self._arxiv_limit.value(),
+            },
+            "youtube_transcript": {
+                "default_max_videos":  self._yt_default.value(),
+                "max_videos_limit":    self._yt_limit.value(),
+                "skip_auto_generated": self._yt_skip_auto.isChecked(),
+            },
+        })
+        QMessageBox.information(self, "Saved", "Tool settings saved.")
+        self.accept()
+
+
 # ── ConnectionProfilesDialog ──────────────────────────────────────────────────
 
 class ConnectionProfilesDialog(QDialog):
@@ -623,6 +906,16 @@ class ConnectionProfilesDialog(QDialog):
         gen_hdr = QLabel("General Settings")
         gen_hdr.setStyleSheet("font-weight: bold; font-size: 13px;")
         layout.addWidget(gen_hdr)
+
+        tool_settings_row = QHBoxLayout()
+        tool_settings_btn = QPushButton("Tool Settings…")
+        tool_settings_btn.setToolTip(
+            "Configure per-tool defaults and limits for slides, search, arXiv, and YouTube."
+        )
+        tool_settings_btn.clicked.connect(self._open_tool_settings)
+        tool_settings_row.addWidget(tool_settings_btn)
+        tool_settings_row.addStretch()
+        layout.addLayout(tool_settings_row)
 
         save_row = QHBoxLayout()
         save_lbl = QLabel("Documents save path:")
@@ -762,6 +1055,10 @@ class ConnectionProfilesDialog(QDialog):
             self._refresh()
 
     # ── General settings ──────────────────────────────────────────────
+
+    def _open_tool_settings(self) -> None:
+        dlg = ToolSettingsDialog(self)
+        dlg.exec()
 
     def _load_general_settings(self) -> None:
         cfg = load_config()

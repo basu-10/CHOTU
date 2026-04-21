@@ -34,44 +34,56 @@ from langchain_community.utilities import WikipediaAPIWrapper
 from langchain_core.tools import tool
 from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled, NoTranscriptFound
 
-from app.core.config import get_save_dir
+from app.core.config import get_save_dir, get_tool_settings
 from app.core.logger import log as _log
 from app.core.notifications import WARNING, notify as _notify
 
-# ── Slide-structuring prompt ──────────────────────────────────────────────────
-_SLIDE_SCHEMA_PROMPT = (
-    "You are a presentation designer. Your ONLY job is to reorganise and reformat the "
-    "provided research text into slides. "
-    "DO NOT add any facts, figures, statistics, claims, or content that is not explicitly "
-    "present in the research text below. If something was not discussed, leave it out. "
-    "Return ONLY a valid JSON object (no markdown fences, no extra commentary) "
-    "using this exact structure:\n\n"
-    '{"slides": [\n'
-    '  {"layout": "title", "title": "Deck Title", "subtitle": "Short tagline"},\n'
-    '  {"layout": "content", "title": "Slide Title", "blocks": [\n'
-    '    {"kind": "heading",  "text": "Sub-section label"},\n'
-    '    {"kind": "bullet",   "text": "Main point",  "level": 1, "bold": false, "italic": false},\n'
-    '    {"kind": "bullet",   "text": "Sub-point",   "level": 2, "bold": false, "italic": false},\n'
-    '    {"kind": "text",     "text": "Prose sentence or short paragraph."},\n'
-    '    {"kind": "code",     "text": "example_function()  # code goes here"},\n'
-    '    {"kind": "table",    "headers": ["Col A", "Col B"], "rows": [["v1", "v2"]]}\n'
-    '  ]}\n'
-    ']}\n\n'
-    "Guidelines:\n"
-    "  • First slide MUST be layout 'title' (no blocks field); include a subtitle.\n"
-    "  • Aim for 5–8 slides total (1 title + 4–7 content).\n"
-    "  • 'heading' blocks label sub-sections within a slide — displayed without a bullet.\n"
-    "  • 'bullet' blocks: level 1 = main point, level 2 = indented sub-point (≤ 15 words).\n"
-    "  • Each bullet MUST be a separate block object — never embed multiple items in one text string.\n"
-    "  • Lists of items (e.g. 'item1 - item2 - item3') MUST be split into individual bullet blocks.\n"
-    "  • 'text' blocks for prose explanations that don't fit as bullets.\n"
-    "  • 'code' blocks for any shell commands, code snippets, or technical syntax — strip backtick fences.\n"
-    "  • 'table' blocks for comparative data, stats, or feature/attribute lists; keep cell text ≤ 25 chars.\n"
-    "  • Set bold/italic flags on bullet or text blocks where appropriate for emphasis.\n"
-    "  • Do NOT force everything into bullets — choose the best block type for each idea.\n"
-    "  • Slide titles ≤ 8 words.\n\n"
-    "Research text:\n"
-)
+
+# ── Slide-structuring prompt (dynamic) ────────────────────────────────────────
+
+def _get_slide_schema_prompt(min_slides: int = 5, max_slides: int = 10) -> str:
+    content_min = max(1, min_slides - 1)
+    content_max = max(1, max_slides - 1)
+    return (
+        "You are a presentation designer. Your ONLY job is to reorganise and reformat the "
+        "provided research text into slides. "
+        "DO NOT add any facts, figures, statistics, claims, or content that is not explicitly "
+        "present in the research text below. If something was not discussed, leave it out.\n\n"
+        "CRITICAL — COMPLETENESS OVER BREVITY:\n"
+        "  • Your primary goal is to PRESERVE EVERY data point, fact, example, finding, "
+        "statistic, comparison, and discussion point from the research text.\n"
+        "  • Never discard information to reduce slide count. Use MORE slides if needed.\n"
+        "  • If the content is large, produce more slides — the min/max range is a FLOOR, not a ceiling to rush towards.\n"
+        "  • Each slide should be DENSE and DETAILED, not sparse.\n"
+        "  • Each bullet may be as long as needed to preserve meaning — do NOT truncate.\n\n"
+        "Return ONLY a valid JSON object (no markdown fences, no extra commentary) "
+        "using this exact structure:\n\n"
+        '{"slides": [\n'
+        '  {"layout": "title", "title": "Deck Title", "subtitle": "Short tagline"},\n'
+        '  {"layout": "content", "title": "Slide Title", "blocks": [\n'
+        '    {"kind": "heading",  "text": "Sub-section label"},\n'
+        '    {"kind": "bullet",   "text": "Full detailed point — include all relevant specifics", "level": 1, "bold": false, "italic": false},\n'
+        '    {"kind": "bullet",   "text": "Sub-point with full detail preserved", "level": 2, "bold": false, "italic": false},\n'
+        '    {"kind": "text",     "text": "Prose sentence or paragraph that preserves full context."},\n'
+        '    {"kind": "code",     "text": "example_function()  # code goes here"},\n'
+        '    {"kind": "table",    "headers": ["Col A", "Col B"], "rows": [["v1", "v2"]]}\n'
+        '  ]}\n'
+        ']}\n\n'
+        "Layout guidelines:\n"
+        "  • First slide MUST be layout 'title' (no blocks field); include a subtitle.\n"
+        f"  • Produce at least {min_slides} and ideally up to {max_slides} slides; "
+        f"use MORE if the content demands it — {content_min}–{content_max} content slides minimum.\n"
+        "  • Group related points onto one slide under a clear title; split when a topic has many sub-points.\n"
+        "  • 'heading' blocks label sub-sections within a slide — displayed without a bullet.\n"
+        "  • 'bullet' level 1 = main point, level 2 = sub-point. Both may be multi-clause — do NOT strip detail.\n"
+        "  • Every distinct data point, metric, example, or finding MUST appear as its own bullet block.\n"
+        "  • 'text' blocks for prose context that doesn't naturally list.\n"
+        "  • 'code' blocks for commands, code snippets, or technical syntax.\n"
+        "  • 'table' blocks for comparisons, feature matrices, or tabular data.\n"
+        "  • Set bold/italic where appropriate for emphasis.\n"
+        "  • Slide titles ≤ 8 words.\n\n"
+        "Research text:\n"
+    )
 
 # ── visit_url constants ───────────────────────────────────────────────────────
 _URL_FETCH_TIMEOUT = 15
@@ -278,7 +290,8 @@ def _detect_code_fences(blocks: list[dict]) -> list[dict]:
     return out
 
 
-def _reformat_for_slides(raw_text: str) -> str:
+def _reformat_for_slides(raw_text: str, slide_prompt: str | None = None,
+                         model_override: str = "") -> str:
     """
     Pass *raw_text* through the summarizer model to produce a JSON slide schema.
 
@@ -286,10 +299,30 @@ def _reformat_for_slides(raw_text: str) -> str:
     fallback → agent model).  Only returns raw text if every model fails, so
     the Markdown fallback path still works as a last resort.
     """
+    prompt = slide_prompt or _get_slide_schema_prompt()
     try:
-        from app.agent.llm_factory import build_summary_llms
         from langchain_core.messages import HumanMessage, SystemMessage
-        sum_llms = build_summary_llms()
+        from app.agent.llm_factory import build_summary_llms, _resolve_profile, _local_llm, _openrouter_llm
+        if model_override:
+            # Build a one-entry chain using the override model with the active profile's provider
+            profile = _resolve_profile()
+            override_llms: list[tuple] = []
+            if profile:
+                s        = profile.get("settings", {})
+                provider = profile.get("provider", "lm_studio")
+                if provider == "openrouter":
+                    api_key = s.get("api_key", "")
+                    override_llms = [(_openrouter_llm(api_key, model_override), model_override)]
+                elif provider in ("lm_studio", "ollama"):
+                    default_base = (
+                        "http://localhost:11434/v1" if provider == "ollama"
+                        else "http://localhost:1234/v1"
+                    )
+                    api_base = s.get("api_base", default_base) or default_base
+                    override_llms = [(_local_llm(api_base, model_override), model_override)]
+            sum_llms = override_llms or build_summary_llms()
+        else:
+            sum_llms = build_summary_llms()
     except Exception as init_exc:
         _log.warning("create_slides: could not build summarizer list (%s), using raw text", init_exc)
         _notify(
@@ -308,7 +341,7 @@ def _reformat_for_slides(raw_text: str) -> str:
         try:
             _log.info("create_slides: structuring via summarizer model '%s'", model_name)
             response = llm.invoke([
-                SystemMessage(content=_SLIDE_SCHEMA_PROMPT),
+                SystemMessage(content=prompt),
                 HumanMessage(content=raw_text),
             ])
             result = response.content if hasattr(response, "content") else str(response)
@@ -746,10 +779,11 @@ def _make_pptx(slides_data: list[dict], fpath: Path) -> None:
     prs.save(str(fpath))
 
 
-def _make_images(slides_data: list[dict], out_dir: Path) -> int:
+def _make_images(slides_data: list[dict], out_dir: Path,
+                 img_width: int = 1280, img_height: int = 720) -> int:
     from PIL import Image, ImageDraw, ImageFont
 
-    W, H       = 1280, 720
+    W, H       = img_width, img_height
     C_BG       = (30,  42,  58)
     C_DARK     = (18,  28,  42)
     C_TITLE    = (255, 255, 255)
@@ -960,7 +994,12 @@ def _make_images(slides_data: list[dict], out_dir: Path) -> int:
 @tool("web_search", description="Search the web for information using DuckDuckGo.")
 def web_search(query: str, max_results: int = 4, source: str = "text") -> str:
     """Search the web for information and return expanded metadata."""
-    results = _search.api_wrapper.results(query, max_results=max_results, source=source)
+    ts = get_tool_settings()
+    cfg = ts.get("web_search", {})
+    default_max = int(cfg.get("default_max_results", 4))
+    limit       = int(cfg.get("max_results_limit", 10))
+    effective   = min(max_results if max_results != 4 else default_max, limit)
+    results = _search.api_wrapper.results(query, max_results=effective, source=source)
     return _format_search_results(query, results)
 
 
@@ -1106,7 +1145,16 @@ def create_slides(
     format   : Output format — 'ppt' (default, .pptx) or 'images' (PNG folder).
     filename : Base filename / folder name (extension added automatically).
     """
-    data = _reformat_for_slides(data)
+    ts = get_tool_settings()
+    slide_cfg = ts.get("slides", {})
+    min_s  = int(slide_cfg.get("min_slides", 5))
+    max_s  = int(slide_cfg.get("max_slides", 10))
+    img_w  = int(slide_cfg.get("img_width", 1280))
+    img_h  = int(slide_cfg.get("img_height", 720))
+    model_override = str(slide_cfg.get("model_override", "") or "")
+
+    slide_prompt = _get_slide_schema_prompt(min_s, max_s)
+    data = _reformat_for_slides(data, slide_prompt=slide_prompt, model_override=model_override)
     slides_data = _parse_slides(data)
     fmt = format.lower().strip()
 
@@ -1115,7 +1163,7 @@ def create_slides(
         out_dir = _get_output_folder() / folder_name
         out_dir.mkdir(parents=True, exist_ok=True)
         try:
-            count = _make_images(slides_data, out_dir)
+            count = _make_images(slides_data, out_dir, img_width=img_w, img_height=img_h)
         except ImportError:
             return "Error: Pillow is not installed. Run: pip install Pillow"
         except Exception as exc:
@@ -1180,8 +1228,13 @@ def _fetch_single_transcript(video_id: str, title: str) -> tuple[str, bool]:
 )
 def news_search(query: str, max_results: int = 8) -> str:
     """Fetch recent news articles matching the query."""
+    ts = get_tool_settings()
+    cfg = ts.get("news_search", {})
+    default_max = int(cfg.get("default_max_results", 8))
+    limit       = int(cfg.get("max_results_limit", 15))
+    effective   = min(max_results if max_results != 8 else default_max, limit)
     try:
-        results = list(DDGS().news(query, max_results=max_results))
+        results = list(DDGS().news(query, max_results=effective))
     except Exception as exc:
         return f"Error fetching news for '{query}': {exc}"
 
@@ -1222,6 +1275,12 @@ def youtube_transcript(query_or_url: str, max_videos: int = 3) -> str:
     Search YouTube via DuckDuckGo (or use a direct URL) and fetch transcripts.
     Tries manual captions first; falls back to auto-generated with a warning.
     """
+    ts = get_tool_settings()
+    yt_cfg = ts.get("youtube_transcript", {})
+    default_max        = int(yt_cfg.get("default_max_videos", 3))
+    limit              = int(yt_cfg.get("max_videos_limit", 10))
+    skip_auto          = bool(yt_cfg.get("skip_auto_generated", False))
+    effective_max      = min(max_videos if max_videos != 3 else default_max, limit)
     # Determine video IDs
     video_id_direct = _extract_video_id(query_or_url)
     if video_id_direct:
@@ -1231,7 +1290,7 @@ def youtube_transcript(query_or_url: str, max_videos: int = 3) -> str:
         try:
             hits = list(DDGS().videos(
                 f"{query_or_url} site:youtube.com",
-                max_results=max_videos * 3,  # fetch extra to filter non-YT
+                max_results=effective_max * 3,  # fetch extra to filter non-YT
             ))
         except Exception as exc:
             return f"Error searching YouTube videos for '{query_or_url}': {exc}"
@@ -1242,7 +1301,7 @@ def youtube_transcript(query_or_url: str, max_videos: int = 3) -> str:
             vid = _extract_video_id(url)
             if vid:
                 candidates.append({"id": vid, "title": h.get("title", url), "url": url})
-            if len(candidates) >= max_videos:
+            if len(candidates) >= effective_max:
                 break
 
     if not candidates:
@@ -1263,6 +1322,17 @@ def youtube_transcript(query_or_url: str, max_videos: int = 3) -> str:
             continue
         except Exception as exc:
             parts.append(f"[Video: {title}]\nURL: {url}\nError fetching transcript: {exc}\n")
+            continue
+
+        if used_auto and skip_auto:
+            _log.info(
+                "youtube_transcript: skipping auto-generated captions for '%s' (%s) per settings",
+                title, vid_id,
+            )
+            parts.append(
+                f"[Video: {title}]\nURL: {url}\n"
+                "Skipped — only manually submitted transcripts are enabled in settings.\n"
+            )
             continue
 
         if used_auto:
@@ -1299,11 +1369,16 @@ def youtube_transcript(query_or_url: str, max_videos: int = 3) -> str:
 )
 def arxiv_search(query: str, max_results: int = 5) -> str:
     """Search arXiv and return structured paper summaries."""
+    ts = get_tool_settings()
+    cfg = ts.get("arxiv", {})
+    default_max = int(cfg.get("default_max_results", 5))
+    limit       = int(cfg.get("max_results_limit", 15))
+    effective   = min(max_results if max_results != 5 else default_max, limit)
     try:
         client = arxiv.Client()
         search = arxiv.Search(
             query=query,
-            max_results=max_results,
+            max_results=effective,
             sort_by=arxiv.SortCriterion.Relevance,
         )
         results = list(client.results(search))

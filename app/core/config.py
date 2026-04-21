@@ -72,3 +72,52 @@ def seed_env_from_config() -> None:
         lm_cfg.get("api_base", "http://localhost:1234/v1"),
     )
     os.environ.setdefault("LM_STUDIO_MODEL", lm_cfg.get("model", ""))
+
+
+# ── Tool settings ─────────────────────────────────────────────────────────────
+
+TOOL_SETTINGS_DEFAULTS: dict = {
+    "slides": {
+        "min_slides": 5,
+        "max_slides": 10,
+        "img_width": 1280,
+        "img_height": 720,
+        "model_override": "",   # empty = use normal summarization chain
+    },
+    "web_search": {
+        "default_max_results": 4,
+        "max_results_limit": 10,
+    },
+    "news_search": {
+        "default_max_results": 8,
+        "max_results_limit": 15,
+    },
+    "arxiv": {
+        "default_max_results": 5,
+        "max_results_limit": 15,
+    },
+    "youtube_transcript": {
+        "default_max_videos": 3,
+        "max_videos_limit": 10,
+        "skip_auto_generated": False,
+    },
+}
+
+
+def get_tool_settings() -> dict:
+    """Return merged tool settings (config.yaml values layered over defaults)."""
+    import copy
+    cfg = load_config()
+    saved = cfg.get("tool_settings", {})
+    result = copy.deepcopy(TOOL_SETTINGS_DEFAULTS)
+    for tool_key, defaults in result.items():
+        overrides = saved.get(tool_key, {})
+        defaults.update({k: v for k, v in overrides.items() if k in defaults})
+    return result
+
+
+def save_tool_settings(tool_settings: dict) -> None:
+    """Persist tool settings to config.yaml."""
+    cfg = load_config()
+    cfg["tool_settings"] = tool_settings
+    save_config(cfg)

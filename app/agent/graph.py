@@ -168,6 +168,69 @@ def planner_node(state: ResearchState) -> dict:
         [tc.tool_name for tc in valid_calls],
     )
 
+    # ── Safety net: if the planner returned 0 tool calls but its own reasoning
+    # implies the user wanted slides or a file save, inject the right call.
+    #
+    # KEY DESIGN CHOICE: we scan the planner's *reasoning* text, NOT the raw
+    # user message.  Reasons:
+    #   • The planner has already normalised the user's language through an LLM
+    #     pass — misspellings ("imagees"), synonyms ("flashcards", "deck",
+    #     "infographic", "poster") are resolved before the reasoning is written.
+    #   • Implied intent ("make me client-ready visuals for tomorrow's meeting")
+    #     is captured: the planner will write "presentation" in its reasoning
+    #     even though the user never said "slide".
+    #   • False-positive risk drops sharply: a planner reasoning about a
+    #     slippery physical deck will NOT write "presentation" or "pptx".
+    if not valid_calls:
+        reasoning_lower = plan.reasoning.lower()
+
+        # Signals the planner writes when it understood a presentation was wanted
+        _SLIDE_SIGNALS = (
+            "slide", "presentation", "ppt", "pptx", "powerpoint",
+            "flashcard", "flashcards", "poster", "infographic", "visual aid",
+            "deck",  # safe here because planner uses "deck" only for presentations
+        )
+        # Signals for image-format vs ppt
+        _IMAGE_SIGNALS = ("image", "img", "photo", "picture", "png", "jpg", "jpeg", "visual")
+
+        # Signals the planner writes when it understood a file-save was wanted
+        _SAVE_SIGNALS = (
+            "save", "export", "write to file", "save to file",
+            "save notes", "save research", "save text",
+        )
+
+        wants_slides = any(sig in reasoning_lower for sig in _SLIDE_SIGNALS) and "create_slides" in available
+        wants_save   = any(sig in reasoning_lower for sig in _SAVE_SIGNALS)   and "save_text"     in available
+
+        if wants_slides:
+            wants_images = any(sig in reasoning_lower for sig in _IMAGE_SIGNALS)
+            _log.warning(
+                "planner_node: planner returned 0 tool calls but reasoning implies slides — "
+                "force-injecting create_slides (format=%s)",
+                "images" if wants_images else "ppt",
+            )
+            valid_calls = [ToolCallSpec(
+                tool_name="create_slides",
+                args={"data": "__conversation__", "format": "images" if wants_images else "ppt"},
+            )]
+            plan = SearchPlan(
+                reasoning=plan.reasoning + " [create_slides injected by safety net]",
+                tool_calls=valid_calls,
+            )
+        elif wants_save:
+            _log.warning(
+                "planner_node: planner returned 0 tool calls but reasoning implies save — "
+                "force-injecting save_text"
+            )
+            valid_calls = [ToolCallSpec(
+                tool_name="save_text",
+                args={"data": "__conversation__"},
+            )]
+            plan = SearchPlan(
+                reasoning=plan.reasoning + " [save_text injected by safety net]",
+                tool_calls=valid_calls,
+            )
+
     if not valid_calls:
         return {"search_plan": plan, "final_answer": None, "context_stats": context_stats, "used_model": used_model}
 
@@ -187,40 +250,42 @@ def planner_node(state: ResearchState) -> dict:
 
 def _extract_conversation_text(messages: list) -> str:
     """
-    Build the authoritative source text for slide generation from LangGraph state.
+    Build the authoritative source text for slide/text-dump generation from
+    LangGraph state.
 
-    Priority order:
-      1. Assistant (AIMessage) responses — these are the synthesized, human-readable
-         answers that reflect what was actually discussed in the conversation.
-      2. Raw tool results (ToolMessage) — included as supplementary context, but
-         only non-error results (web search snippets, visited pages, etc.).
+    Both raw tool results AND synthesized assistant answers are treated as
+    primary content — the structuring model should preserve ALL of it.
 
-    Assistant messages are labelled so the structuring LLM knows they are the
-    primary content. Raw tool results are labelled as supporting data.
-    This makes the data origin explicit and discourages the LLM from mixing in
-    outside knowledge.
+    Ordering:
+      1. Raw tool results (ToolMessage) — the unfiltered research data; richest
+         and most detailed source of facts, figures, and findings.
+      2. Assistant (AIMessage) synthesized responses — human-readable summaries
+         that capture what was actually discussed.  Included so the model can
+         use the assistant's framing and organisation as a guide.
+
+    Both sections are labelled clearly so the structuring model knows that
+    EVERYTHING here should be preserved in the output, not condensed.
     """
-    assistant_parts: list[str] = []
     tool_parts: list[str] = []
+    assistant_parts: list[str] = []
 
     for m in messages:
-        if isinstance(m, AIMessage) and m.content and not m.tool_calls:
-            # Synthesized assistant answer — primary content
-            assistant_parts.append(str(m.content).strip())
-        elif isinstance(m, ToolMessage) and m.content:
+        if isinstance(m, ToolMessage) and m.content:
             if not m.content.startswith("[TOOL ERROR]"):
                 tool_parts.append(str(m.content).strip())
+        elif isinstance(m, AIMessage) and m.content and not m.tool_calls:
+            assistant_parts.append(str(m.content).strip())
 
     sections: list[str] = []
-    if assistant_parts:
-        sections.append(
-            "=== CONVERSATION RESPONSES (primary content for slides) ===\n\n"
-            + "\n\n---\n\n".join(assistant_parts)
-        )
     if tool_parts:
         sections.append(
-            "=== RAW RESEARCH DATA (supporting context) ===\n\n"
+            "=== RAW RESEARCH DATA — preserve EVERY fact, figure, and finding ===\n\n"
             + "\n\n---\n\n".join(tool_parts)
+        )
+    if assistant_parts:
+        sections.append(
+            "=== CONVERSATION SUMMARIES — use for organisation and framing ===\n\n"
+            + "\n\n---\n\n".join(assistant_parts)
         )
     return "\n\n".join(sections)
 
@@ -249,19 +314,23 @@ def route_after_plan(state: ResearchState) -> list:
     sends = []
     for tc in last_ai.tool_calls:
         args = dict(tc["args"])
-        # For create_slides: ALWAYS replace data with the real conversation history.
-        # Never trust the planner LLM to supply data — it may hallucinate or omit content.
-        # The conversation state is the single source of truth.
-        if tc["name"] == "create_slides":
+        # For create_slides and save_text: ALWAYS replace data with the real
+        # conversation history.  Never trust the planner LLM to supply data —
+        # it may summarise or omit content.  The conversation state is the
+        # single source of truth.
+        if tc["name"] in ("create_slides", "save_text"):
             context_text = _extract_conversation_text(all_messages)
             if context_text:
                 args["data"] = context_text
                 _log.info(
-                    "route_after_plan: injected conversation history into create_slides data (%d chars)",
-                    len(context_text),
+                    "route_after_plan: injected conversation history into %s data (%d chars)",
+                    tc["name"], len(context_text),
                 )
             else:
-                _log.warning("route_after_plan: create_slides requested but conversation history is empty")
+                _log.warning(
+                    "route_after_plan: %s requested but conversation history is empty",
+                    tc["name"],
+                )
         sends.append(Send("tool_executor", {
             "tool_call_id":    tc["id"],
             "tool_name":       tc["name"],
