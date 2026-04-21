@@ -158,7 +158,21 @@ def _node_to_steps(node_name: str, node_update: dict[str, Any]) -> list[AgentSte
             meta["llm_model"] = used_model
         if context_stats:
             meta["context_stats"] = context_stats
-        steps = [AgentStep(kind="thinking", label=label, detail=reasoning, meta=meta or None)]
+
+        # Build a detail string that is always non-empty so expanding the card
+        # is useful even when the model omits its reasoning field.
+        detail_parts: list[str] = []
+        if reasoning:
+            detail_parts.append(reasoning)
+        if tool_calls_spec:
+            plan_lines = ["Planned tools:"]
+            for tc in tool_calls_spec:
+                args_text = _json.dumps(tc.args, ensure_ascii=False) if tc.args else "{}"
+                plan_lines.append(f"  • {tc.tool_name}  {args_text}")
+            detail_parts.append("\n".join(plan_lines))
+        detail = "\n\n".join(detail_parts) if detail_parts else "(no plan detail returned by model)"
+
+        steps = [AgentStep(kind="thinking", label=label, detail=detail, meta=meta or None)]
 
         # Emit one tool_call step per planned tool so the UI shows call inputs
         for tc in tool_calls_spec:

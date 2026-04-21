@@ -112,6 +112,7 @@ class ChatPanel(QWidget):
                     msg["role"], msg["content"],
                     msg.get("metadata"), msg.get("id"),
                 )
+        QTimer.singleShot(80, self._scroll_to_last_user)
 
     def set_workspace_context(self, workspace: dict | None, session_count: int) -> None:
         return
@@ -174,6 +175,22 @@ class ChatPanel(QWidget):
     def _scroll_to_bottom(self) -> None:
         sb = self._scroll.verticalScrollBar()
         sb.setValue(sb.maximum())
+
+    def _scroll_to_last_user(self) -> None:
+        """Scroll the view so the last user bubble is visible at the top of the viewport."""
+        last_user_widget = None
+        for i in range(self._bubble_layout.count()):
+            item = self._bubble_layout.itemAt(i)
+            widget = item.widget() if item else None
+            if widget and getattr(widget, "role", None) == "user":
+                last_user_widget = widget
+        if last_user_widget is None:
+            self._scroll_to_bottom()
+            return
+        # Ensure geometry is finalised before scrolling
+        self._bubble_container.updateGeometry()
+        pos_y = last_user_widget.mapTo(self._bubble_container, last_user_widget.rect().topLeft()).y()
+        self._scroll.verticalScrollBar().setValue(max(0, pos_y - 12))
 
     def _on_fork_clicked(self) -> None:
         self.fork_requested.emit("")

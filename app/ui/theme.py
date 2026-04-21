@@ -201,12 +201,12 @@ QSplitter::handle:hover {{
 }}
 QScrollBar:vertical {{
     background: {bg};
-    width: 5px;
+    width: 10px;
     margin: 0;
 }}
 QScrollBar::handle:vertical {{
     background: {scr_hdl};
-    border-radius: 2px;
+    border-radius: 4px;
     min-height: 20px;
 }}
 QScrollBar::handle:vertical:hover {{
@@ -217,11 +217,11 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
 }}
 QScrollBar:horizontal {{
     background: {bg};
-    height: 5px;
+    height: 10px;
 }}
 QScrollBar::handle:horizontal {{
     background: {scr_hdl};
-    border-radius: 2px;
+    border-radius: 4px;
 }}
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
     width: 0;
