@@ -148,11 +148,22 @@ class MainWindow(QMainWindow):
         log.debug("HEARTBEAT  main-thread alive")
 
     def _get_profile_info(self) -> dict:
-        profile = db.get_active_profile()
+        profile = db.get_profile_for_workspace(self._current_workspace_id) if self._current_workspace_id else db.get_active_profile()
         if profile:
             s    = profile["settings"]
             info = {"provider": profile["provider"], "profile_name": profile["name"]}
-            if profile["provider"] == "openrouter":
+            if profile["provider"] == "advanced":
+                # Flatten per-role model names so the display layer doesn't need to know the structure
+                for attr, role_key in [
+                    ("agent_model",                   "agent"),
+                    ("agent_fallback_model",          "agent_fallback"),
+                    ("code_model",                    "code"),
+                    ("code_fallback_model",           "code_fallback"),
+                    ("summarization_model",           "summarization"),
+                    ("summarization_fallback_model",  "summarization_fallback"),
+                ]:
+                    info[attr] = (s.get(role_key) or {}).get("model", "")
+            elif profile["provider"] == "openrouter":
                 info["agent_model"]                  = s.get("agent_model") or s.get("default_model") or ""
                 info["code_model"]                   = s.get("code_model", "")
                 info["summarization_model"]          = s.get("summarization_model", "")
@@ -172,9 +183,13 @@ class MainWindow(QMainWindow):
         }
 
     def _get_model_names(self) -> tuple[str, str]:
-        profile = db.get_active_profile()
+        profile = db.get_profile_for_workspace(self._current_workspace_id) if self._current_workspace_id else db.get_active_profile()
         if profile:
             s = profile["settings"]
+            if profile["provider"] == "advanced":
+                agent = (s.get("agent") or {}).get("model", "") or "unknown"
+                summ  = (s.get("summarization") or {}).get("model", "") or agent
+                return agent, summ
             if profile["provider"] == "openrouter":
                 agent = s.get("agent_model") or s.get("default_model") or "openrouter/unknown"
                 summ  = s.get("summarization_model") or agent

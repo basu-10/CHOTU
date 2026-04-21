@@ -223,6 +223,8 @@ class StepsPanel(QFrame):
             prov_label   = (
                 "OpenRouter" if provider == "openrouter"
                 else "LM Studio" if provider == "lm_studio"
+                else "Ollama" if provider == "ollama"
+                else "Advanced" if provider == "advanced"
                 else "Env Variables"
             )
             model_html = (
@@ -230,13 +232,32 @@ class StepsPanel(QFrame):
                 f'<span style="color:{theme.TEXT_MUTED};">{_html.escape(profile_name)}'
                 f' ({_html.escape(prov_label)})</span><br>'
             )
-            if provider == "openrouter":
+            if provider == "advanced":
+                # Show per-role model names from the flattened profile_info keys
                 role_keys = [
-                    ("Agent Model",                  "agent_model"),
-                    ("Code Model",                   "code_model"),
-                    ("Summarization Model",          "summarization_model"),
-                    ("Summarization Fallback Model", "summarization_model_fallback"),
-                    ("Chat Model",                   "chat_model"),
+                    ("Agent",                   "agent_model"),
+                    ("Agent Fallback",          "agent_fallback_model"),
+                    ("Code Gen",                "code_model"),
+                    ("Code Gen Fallback",       "code_fallback_model"),
+                    ("Summarization",           "summarization_model"),
+                    ("Summarization Fallback",  "summarization_fallback_model"),
+                ]
+                for role_label, key in role_keys:
+                    val = profile_info.get(key, "")
+                    if val:
+                        model_html += (
+                            f'<span style="color:{theme.ACCENT_HOVER}; font-weight:bold;">'
+                            f'{_html.escape(role_label)}&nbsp;</span>'
+                            f'<span style="color:{theme.TEXT_MUTED};">'
+                            f'{_html.escape(val)}</span><br>'
+                        )
+            elif provider == "openrouter":
+                role_keys = [
+                    ("Agent",                   "agent_model"),
+                    ("Code Gen",                "code_model"),
+                    ("Summarization",           "summarization_model"),
+                    ("Summarization Fallback",  "summarization_model_fallback"),
+                    ("Chat",                    "chat_model"),
                 ]
                 for role_label, key in role_keys:
                     val = profile_info.get(key, "")
@@ -250,9 +271,9 @@ class StepsPanel(QFrame):
             else:
                 api_base = profile_info.get("api_base", "")
                 for role_label, key in [
-                    ("Agent Model",          "agent_model"),
-                    ("Code Gen Model",       "code_model"),
-                    ("Summarization Model",  "summarization_model"),
+                    ("Agent",           "agent_model"),
+                    ("Code Gen",        "code_model"),
+                    ("Summarization",   "summarization_model"),
                 ]:
                     mdl = profile_info.get(key, "")
                     if mdl:
