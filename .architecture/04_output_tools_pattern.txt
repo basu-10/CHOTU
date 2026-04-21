@@ -1,0 +1,48 @@
+OUTPUT TOOLS PATTERN
+====================
+
+Problem this solves
+-------------------
+The first implementation of slide generation registered create_slides_ppt as a
+regular LangChain tool and passed it to the LLM alongside the research tools.
+The result was unpredictable:
+
+  - The LLM called the tool 5 times in one run (once per research section it found).
+  - On other runs it called it 0 times (considered it unnecessary).
+  - The order of the call relative to synthesis was inconsistent.
+
+Two band-aids were tried before the architectural fix:
+  1. A thread-local "slides_called" flag that returned early on repeat calls.
+  2. Prompt engineering (5 lines of rules in SYSTEM_PROMPT telling the LLM when
+     and how to call the tool).
+Both were discarded as non-standard and fragile.
+
+The fix
+-------
+Output tools are categorised separately from agent tools.
+
+  1. OUTPUT_TOOL_NAMES frozenset in tools.py declares which tool names are output
+     post-processors.
+
+  2. planner_node in graph.py filters out any name in OUTPUT_TOOL_NAMES before
+     building the available tools list shown to the planner LLM.  The LLM never
+     sees these tools and can never plan a call to them.
+
+  3. stream_agent() in worker.py checks the workspace tool_ids for any output
+     tool names after the graph run completes, and calls each one directly with
+     the final answer as the "data" argument.
+
+Invariants this guarantees
+--------------------------
+  - Exactly one call per run, regardless of LLM behaviour.
+  - Always called after the final answer is produced.
+  - No prompt engineering required; SYSTEM_PROMPT is clean.
+  - Adding a new output post-processor only requires adding its name to
+    OUTPUT_TOOL_NAMES — no other code changes needed.
+
+Analogy
+-------
+This is the same pattern that compilers use for "passes" — the final code
+generation pass always runs after all analysis passes, regardless of what the
+analysis found.  The agent's reasoning loop is the analysis; the output tools
+are the final code generation step.

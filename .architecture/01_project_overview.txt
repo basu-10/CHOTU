@@ -1,0 +1,59 @@
+PROJECT OVERVIEW
+================
+
+Purpose
+-------
+CHOTU is a modular desktop multi-workflow system built on PySide6.  The user
+organises work into separate workspaces, each with its own fixed tool set and
+chat session history.  Within a workspace, the user types queries; the agent
+plans tool calls, executes them in parallel, synthesises an answer, and
+optionally exports results to files or slide decks.  Everything runs locally
+(LM Studio / Ollama) or via a cloud provider (OpenRouter); no external backend
+service is required.
+
+Tech stack
+----------
+  UI               PySide6 (Qt for Python)
+  Agent            LangChain + LangGraph (planner → executor → synthesiser graph)
+  LLM access       langchain-openai (OpenAI-compatible REST — LM Studio, Ollama, OpenRouter)
+  Search           DuckDuckGo via duckduckgo_search + langchain-community wrappers
+  Wikipedia        langchain-community WikipediaQueryRun
+  Web fetching     requests + BeautifulSoup4
+  YouTube          youtube-transcript-api
+  arXiv            arxiv Python library
+  Persistence      SQLite — chat_history.db (UI read-model) + checkpoints.db (LangGraph)
+  Config           YAML (config.yaml at project root)
+  Slides           python-pptx (PPT output), Pillow (PNG image output)
+  Notifications    Qt signal bus (PySide6 QObject) with debouncing; toasts rendered in UI
+  Async            qasync merges asyncio event loop with Qt main thread
+
+Entry points
+------------
+  main.py              Starts the PySide6 application
+  start_CHOTU.cmd      Convenience launcher (activates venv, runs main.py)
+  setup.cmd            First-run setup (creates venv, installs requirements.txt)
+
+Top-level folders
+-----------------
+  app/agent/           LangGraph graph, tools, prompts, LLM factory, queue, worker, models
+  app/core/            Config loader, SQLite database layer, logger, notification service
+  app/ui/              MainWindow + all widget components + theme
+  .architecture/       This folder — living documentation of design decisions
+  assets/              Static assets (icons, etc.)
+
+Key modules
+-----------
+  app/agent/graph.py        LangGraph compiled graph, checkpoint management, fork/reset helpers
+  app/agent/worker.py       stream_agent() async generator that drives the graph
+  app/agent/queue.py        WorkQueue — async FIFO serialiser for all agent runs
+  app/agent/tools.py        All LangChain tools including slide generation
+  app/agent/llm_factory.py  Builds ChatOpenAI instances from the active connection profile
+  app/core/database.py      All SQLite read/write operations (workspaces, sessions, messages)
+  app/core/config.py        Config loading, save-dir logic, session folder paths
+  app/ui/main_window.py     Top-level wiring of all panels and signal handlers
+  app/ui/widgets/chat_panel.py    Scrollable bubble area + composer
+  app/ui/widgets/bubble.py        Individual message bubbles with action buttons
+  app/ui/widgets/sidebar.py       Workspace summary + tool badges + session list
+  app/ui/widgets/steps_panel.py   Steps inspector with Steps / Log mode switcher
+  app/ui/widgets/dialogs.py       All modal dialogs (profiles, workspace, fork, etc.)
+  app/ui/widgets/workspace_tab_bar.py  Top workspace tab row + settings trigger

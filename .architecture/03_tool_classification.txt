@@ -1,0 +1,52 @@
+TOOL CLASSIFICATION
+===================
+
+Tools are divided into three classes based on who calls them and when.
+
+Class 1 — Batch / planner tools
+---------------------------------
+The planner_node LLM produces a SearchPlan listing which of these tools to call
+and with what args.  tool_executor_node then calls them directly (no further LLM
+involvement) and returns ToolMessage results for the synthesizer to read.
+Registered in:  app/agent/prompts.py  BATCH_TOOL_NAMES  (frozenset)
+
+  web_search            DuckDuckGo full-text search
+  wiki_search           Wikipedia single-article lookup
+  visit_url             Fetches and parses a web page (text / markdown / html / json)
+  news_search           DuckDuckGo news search for time-sensitive topics
+  youtube_transcript    Finds YouTube videos and fetches their transcripts
+  arxiv_search          Searches arXiv for scientific papers (abstracts + links)
+
+The planner can also include save_text in its plan if the user explicitly asks to
+save output, in which case tool_executor calls it the same way.
+
+Class 2 — Sequential / side-effect tools
+------------------------------------------
+Can be included by the planner but are not pure information-gathering tools.
+The LLM decides if and how to call them based on the user's explicit request.
+
+  save_text       Writes research output to a .txt file in the session folder.
+
+Class 3 — Output post-processors
+---------------------------------
+Never passed to the LLM.  stream_agent calls them deterministically exactly once,
+after synthesizer_node produces the final answer.
+Registered in:  app/agent/tools.py  OUTPUT_TOOL_NAMES  (frozenset)
+
+  create_slides_ppt      Builds a themed .pptx slide deck via python-pptx
+  create_slides_images   Builds a folder of PNG slide images via Pillow
+
+The OUTPUT_TOOL_NAMES set is consulted in two places:
+  - graph.py planner_node    filters them out of the available tools list shown to the
+                              planner LLM so they never appear in any SearchPlan
+  - worker.py stream_agent   calls them directly after the graph run completes
+
+This means a user can have create_slides in their workspace tool set and the LLM
+will never know the tool exists — it has no influence on the agent's reasoning.
+
+Tool availability is workspace-scoped
+--------------------------------------
+Which tools are active is determined at workspace creation and stored in the
+workspace record (tool_ids list in SQLite).  There are no per-message tool
+checkboxes.  The full tool set for the workspace is passed to the planner at
+the start of every run.

@@ -1,0 +1,62 @@
+SESSION FOLDER SYSTEM
+=====================
+
+Purpose
+-------
+Every agent session gets its own output folder so that files from different
+conversations never overwrite each other.  This folder holds:
+  - runtime.log          Debug log attached to this session during its active run.
+  - research_output.txt  Written by the save_text tool if it is in the workspace.
+  - slides.pptx          Written by create_slides_ppt if it is in the workspace.
+  - slides/              Folder of slide_01.png … written by create_slides_images.
+
+Root directory
+--------------
+The user picks a save location in Settings.  Regardless of what they type, the
+app ensures the leaf folder is always named "tinyAgent".  If the path they enter
+does not end in "tinyAgent", the app appends it automatically.
+
+  Example: user enters  C:\Users\Asesh\Documents
+           actual root  C:\Users\Asesh\Documents\tinyAgent
+
+This is enforced in app/core/config.py  get_save_dir().
+
+Folder hierarchy
+----------------
+The hierarchy is workspace-first:
+
+  <tinyAgent root>/workspaces/<workspace_id[:8]>/sessions/<session_id[:8]>/
+
+Created by app/core/config.py  get_session_folder(workspace_id, session_id).
+The intermediate workspace folder is also addressable via get_workspace_folder().
+All folders are created with mkdir(parents=True, exist_ok=True) on first use.
+
+When the folder is assigned
+---------------------------
+At the start of each worker run, stream_agent() calls tools.set_session_folder()
+with the resolved path.  This writes the path into thread-local storage so every
+output tool running on that thread automatically writes to the correct folder
+without needing the session ID passed through the call chain.
+
+Session log export
+------------------
+After every successful completion, MainWindow._export_session_log() calls
+db.export_session_log(session_id, folder).  This writes a human-readable text
+file containing session metadata, all messages, and tool step summaries.  The
+file is overwritten (not appended) on each export so it always reflects the
+complete, up-to-date conversation.
+
+Relationship to SQLite
+----------------------
+SQLite (chat_history.db) remains the primary store of structured data —
+sessions, messages, tool steps, and connection profiles.  The session folder
+is a secondary, human-readable export that exists alongside the database.  If
+the folder is deleted, the data is not lost; the log can be re-exported from
+the database at any time.
+
+Relationship to checkpoints.db
+-------------------------------
+checkpoints.db stores the raw LangGraph state (serialised Python objects).  It
+is separate from both chat_history.db and the session folders.  The thread_id
+used as the LangGraph key is the session_id, so the checkpoint store and the
+UI read-model are always correlated by the same UUID.

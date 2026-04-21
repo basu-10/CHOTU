@@ -1,0 +1,60 @@
+THREAD-LOCAL CONTEXT
+====================
+
+Overview
+--------
+Two separate thread-local stores are used in CHOTU, one in tools.py for session
+folder resolution and one in llm_factory.py for workspace-profile resolution.
+Both address the same fundamental constraint: LangChain tool signatures are fixed
+at decoration time and cannot accept extra context parameters.
+
+Context 1 — Session folder (app/agent/tools.py)
+-------------------------------------------------
+Output tools and save_text need to know which session folder to write to.
+Agent graph nodes run on thread-pool executor threads, not the Qt main thread.
+
+app/agent/tools.py maintains a module-level threading.local() instance (_tls).
+
+  set_session_folder(folder)      Writes folder to _tls.session_folder for the
+                                   calling thread.
+
+  _get_output_folder()            Reads _tls.session_folder.  Falls back to
+                                   get_save_dir() if nothing has been set.
+
+stream_agent() calls set_session_folder() at the start of its thread-pool run,
+before invoking graph.stream().  Because _tls is thread-local, this write only
+affects the current executor thread.  Any tool invoked on that thread
+automatically reads the correct folder, regardless of what other sessions are
+doing on other threads.
+
+Fallback: if set_session_folder() was never called on a thread (e.g. a tool
+called outside a normal run for testing), files land in the tinyAgent root
+rather than a session subfolder.  Nothing crashes.
+
+Context 2 — Workspace / profile context (app/agent/llm_factory.py)
+--------------------------------------------------------------------
+The LLM factory must resolve which connection profile to use for each run.
+Different workspaces may have different profiles assigned.  The factory is
+called from inside the thread-pool executor when graph nodes invoke build_llm().
+
+app/agent/llm_factory.py maintains a module-level threading.local() instance
+(_thread_local).
+
+  set_workspace_context(workspace_id)   Writes workspace_id to
+                                         _thread_local.workspace_id.
+
+  _resolve_profile()                    Reads _thread_local.workspace_id and
+                                         calls db.get_profile_for_workspace(),
+                                         falling back to the global active profile.
+
+stream_agent() calls set_workspace_context(workspace_id) immediately before
+entering the thread-pool executor.  Any LLM construction on that thread
+automatically uses the profile pinned to that workspace.
+
+What lives in thread-local storage
+-----------------------------------
+tools.py:       session folder path (Path)
+llm_factory.py: workspace_id (str)
+
+No LLM state, no message history, no tool results.  Those all flow through
+the LangGraph state dict and local variables on the worker's call stack.
