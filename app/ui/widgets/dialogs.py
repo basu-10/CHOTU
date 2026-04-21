@@ -211,169 +211,120 @@ class ProfileEditDialog(QDialog):
         name_form.addRow("Name:", self._name_edit)
         layout.addLayout(name_form)
 
-        # Mode toggle
-        mode_frame = QFrame()
-        mode_row   = QHBoxLayout(mode_frame)
-        mode_row.setContentsMargins(0, 0, 0, 2)
-        mode_row.setSpacing(16)
-        mode_lbl = QLabel("Mode:")
-        mode_lbl.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 12px;")
-        mode_row.addWidget(mode_lbl)
-        self._radio_basic = QRadioButton("Basic")
-        self._radio_basic.setChecked(True)
-        self._radio_basic.setToolTip(
-            "One provider for all LLM roles. Simplest setup."
-        )
-        self._radio_adv   = QRadioButton("Advanced")
-        self._radio_adv.setToolTip(
-            "Choose a different provider and model for each LLM role independently."
-        )
-        self._mode_group = QButtonGroup(self)
-        self._mode_group.addButton(self._radio_basic, 0)
-        self._mode_group.addButton(self._radio_adv,   1)
-        mode_row.addWidget(self._radio_basic)
-        mode_row.addWidget(self._radio_adv)
-        mode_row.addStretch()
-        layout.addWidget(mode_frame)
-
-        # Outer stack: 0=basic, 1=advanced
-        self._mode_stack = QStackedWidget()
+        # Outer mode tabs: Basic | Advanced
+        self._mode_tabs = QTabWidget()
 
         # ════════════════════════════════════════════════════════════════
-        # BASIC PAGE
+        # BASIC TAB — single provider, shared model settings
         # ════════════════════════════════════════════════════════════════
         basic_w = QWidget()
         basic_layout = QVBoxLayout(basic_w)
-        basic_layout.setContentsMargins(0, 0, 0, 0)
-        basic_layout.setSpacing(8)
+        basic_layout.setContentsMargins(4, 8, 4, 4)
+        basic_layout.setSpacing(4)
 
-        prov_lbl = QLabel("Provider:")
-        prov_lbl.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 12px;")
-        basic_layout.addWidget(prov_lbl)
+        # Inner provider tabs: LM Studio | OpenRouter | Ollama
+        self._prov_tabs = QTabWidget()
 
-        prov_frame = QFrame()
-        prov_row   = QHBoxLayout(prov_frame)
-        prov_row.setContentsMargins(0, 0, 0, 4)
-        prov_row.setSpacing(20)
-        self._radio_lms    = QRadioButton("LM Studio")
-        self._radio_lms.setChecked(True)
-        self._radio_or     = QRadioButton("OpenRouter")
-        self._radio_ollama = QRadioButton("Ollama")
-        self._prov_group = QButtonGroup(self)
-        self._prov_group.addButton(self._radio_lms,    0)
-        self._prov_group.addButton(self._radio_or,     1)
-        self._prov_group.addButton(self._radio_ollama, 2)
-        prov_row.addWidget(self._radio_lms)
-        prov_row.addWidget(self._radio_or)
-        prov_row.addWidget(self._radio_ollama)
-        prov_row.addStretch()
-        basic_layout.addWidget(prov_frame)
-
-        self._stack = QStackedWidget()
-
-        # Page 0 — LM Studio
+        # Tab 0 — LM Studio
         lms_w    = QWidget()
         lms_form = QFormLayout(lms_w)
         lms_form.setSpacing(8)
         lms_form.setLabelAlignment(Qt.AlignRight)
-        lms_form.setContentsMargins(0, 0, 0, 0)
+        lms_form.setContentsMargins(8, 10, 8, 8)
         self._lms_url            = QLineEdit()
         self._lms_url.setPlaceholderText("http://localhost:1234/v1")
         self._lms_model          = QLineEdit()
         self._lms_model.setPlaceholderText("e.g. lfm2.5-1.2b")
         self._lms_model_fallback = QLineEdit()
-        self._lms_model_fallback.setPlaceholderText("fallback if agent model fails (optional)")
+        self._lms_model_fallback.setPlaceholderText("optional")
         self._lms_code_model     = QLineEdit()
         self._lms_code_model.setPlaceholderText("optional — defaults to agent model")
         self._lms_code_fallback  = QLineEdit()
-        self._lms_code_fallback.setPlaceholderText("fallback if code gen model fails (optional)")
+        self._lms_code_fallback.setPlaceholderText("optional")
         self._lms_sum_model      = QLineEdit()
         self._lms_sum_model.setPlaceholderText("optional — defaults to agent model")
         self._lms_sum_fallback   = QLineEdit()
-        self._lms_sum_fallback.setPlaceholderText("fallback if summarization model fails (optional)")
-        lms_form.addRow("API Base URL:",               self._lms_url)
-        lms_form.addRow("Agent Model:",                self._lms_model)
-        lms_form.addRow("Agent Fallback Model:",       self._lms_model_fallback)
-        lms_form.addRow("Code Gen Model:",             self._lms_code_model)
-        lms_form.addRow("Code Gen Fallback:",          self._lms_code_fallback)
-        lms_form.addRow("Summarization Model:",        self._lms_sum_model)
-        lms_form.addRow("Summarization Fallback:",     self._lms_sum_fallback)
-        self._stack.addWidget(lms_w)
+        self._lms_sum_fallback.setPlaceholderText("optional")
+        lms_form.addRow("API Base URL:",           self._lms_url)
+        lms_form.addRow("Agent Model:",            self._lms_model)
+        lms_form.addRow("Agent Fallback:",         self._lms_model_fallback)
+        lms_form.addRow("Code Gen Model:",         self._lms_code_model)
+        lms_form.addRow("Code Gen Fallback:",      self._lms_code_fallback)
+        lms_form.addRow("Summarization Model:",    self._lms_sum_model)
+        lms_form.addRow("Summarization Fallback:", self._lms_sum_fallback)
+        self._prov_tabs.addTab(lms_w, "LM Studio")
 
-        # Page 1 — OpenRouter
+        # Tab 1 — OpenRouter
         or_w    = QWidget()
         or_form = QFormLayout(or_w)
         or_form.setSpacing(8)
         or_form.setLabelAlignment(Qt.AlignRight)
-        or_form.setContentsMargins(0, 0, 0, 0)
+        or_form.setContentsMargins(8, 10, 8, 8)
         self._or_key              = QLineEdit()
         self._or_key.setPlaceholderText("sk-or-...")
         self._or_key.setEchoMode(QLineEdit.EchoMode.Password)
         self._or_agent_model      = QLineEdit()
         self._or_agent_model.setPlaceholderText("e.g. openai/gpt-4o-mini")
         self._or_agent_fallback   = QLineEdit()
-        self._or_agent_fallback.setPlaceholderText("fallback if agent model fails (optional)")
+        self._or_agent_fallback.setPlaceholderText("optional")
         self._or_code_model       = QLineEdit()
-        self._or_code_model.setPlaceholderText("e.g. anthropic/claude-3-5-sonnet (optional)")
+        self._or_code_model.setPlaceholderText("optional")
         self._or_code_fallback    = QLineEdit()
-        self._or_code_fallback.setPlaceholderText("fallback if code gen model fails (optional)")
+        self._or_code_fallback.setPlaceholderText("optional")
         self._or_sum_model        = QLineEdit()
-        self._or_sum_model.setPlaceholderText("e.g. google/gemini-flash-1.5 (optional)")
+        self._or_sum_model.setPlaceholderText("optional")
         self._or_sum_fallback     = QLineEdit()
-        self._or_sum_fallback.setPlaceholderText("fallback if summarization model fails (optional)")
+        self._or_sum_fallback.setPlaceholderText("optional")
         self._or_chat_model       = QLineEdit()
-        self._or_chat_model.setPlaceholderText("e.g. meta-llama/llama-3-8b-instruct (optional)")
-        or_form.addRow("API Key:",                    self._or_key)
-        or_form.addRow("Agent Model:",                self._or_agent_model)
-        or_form.addRow("Agent Fallback Model:",       self._or_agent_fallback)
-        or_form.addRow("Code Gen Model:",             self._or_code_model)
-        or_form.addRow("Code Gen Fallback:",          self._or_code_fallback)
-        or_form.addRow("Summarization Model:",        self._or_sum_model)
-        or_form.addRow("Summarization Fallback:",     self._or_sum_fallback)
-        or_form.addRow("General Chat Model:",         self._or_chat_model)
-        self._stack.addWidget(or_w)
+        self._or_chat_model.setPlaceholderText("optional")
+        or_form.addRow("API Key:",                 self._or_key)
+        or_form.addRow("Agent Model:",             self._or_agent_model)
+        or_form.addRow("Agent Fallback:",          self._or_agent_fallback)
+        or_form.addRow("Code Gen Model:",          self._or_code_model)
+        or_form.addRow("Code Gen Fallback:",       self._or_code_fallback)
+        or_form.addRow("Summarization Model:",     self._or_sum_model)
+        or_form.addRow("Summarization Fallback:",  self._or_sum_fallback)
+        or_form.addRow("General Chat Model:",      self._or_chat_model)
+        self._prov_tabs.addTab(or_w, "OpenRouter")
 
-        # Page 2 — Ollama
+        # Tab 2 — Ollama
         oll_w    = QWidget()
         oll_form = QFormLayout(oll_w)
         oll_form.setSpacing(8)
         oll_form.setLabelAlignment(Qt.AlignRight)
-        oll_form.setContentsMargins(0, 0, 0, 0)
+        oll_form.setContentsMargins(8, 10, 8, 8)
         self._oll_url            = QLineEdit()
         self._oll_url.setPlaceholderText("http://localhost:11434/v1")
         self._oll_model          = QLineEdit()
         self._oll_model.setPlaceholderText("e.g. llama3.2")
         self._oll_model_fallback = QLineEdit()
-        self._oll_model_fallback.setPlaceholderText("fallback if agent model fails (optional)")
+        self._oll_model_fallback.setPlaceholderText("optional")
         self._oll_code_model     = QLineEdit()
         self._oll_code_model.setPlaceholderText("optional — defaults to agent model")
         self._oll_code_fallback  = QLineEdit()
-        self._oll_code_fallback.setPlaceholderText("fallback if code gen model fails (optional)")
+        self._oll_code_fallback.setPlaceholderText("optional")
         self._oll_sum_model      = QLineEdit()
         self._oll_sum_model.setPlaceholderText("optional — defaults to agent model")
         self._oll_sum_fallback   = QLineEdit()
-        self._oll_sum_fallback.setPlaceholderText("fallback if summarization model fails (optional)")
-        oll_form.addRow("API Base URL:",               self._oll_url)
-        oll_form.addRow("Agent Model:",                self._oll_model)
-        oll_form.addRow("Agent Fallback Model:",       self._oll_model_fallback)
-        oll_form.addRow("Code Gen Model:",             self._oll_code_model)
-        oll_form.addRow("Code Gen Fallback:",          self._oll_code_fallback)
-        oll_form.addRow("Summarization Model:",        self._oll_sum_model)
-        oll_form.addRow("Summarization Fallback:",     self._oll_sum_fallback)
-        self._stack.addWidget(oll_w)
+        self._oll_sum_fallback.setPlaceholderText("optional")
+        oll_form.addRow("API Base URL:",           self._oll_url)
+        oll_form.addRow("Agent Model:",            self._oll_model)
+        oll_form.addRow("Agent Fallback:",         self._oll_model_fallback)
+        oll_form.addRow("Code Gen Model:",         self._oll_code_model)
+        oll_form.addRow("Code Gen Fallback:",      self._oll_code_fallback)
+        oll_form.addRow("Summarization Model:",    self._oll_sum_model)
+        oll_form.addRow("Summarization Fallback:", self._oll_sum_fallback)
+        self._prov_tabs.addTab(oll_w, "Ollama")
 
-        basic_layout.addWidget(self._stack)
-        self._prov_group.idToggled.connect(
-            lambda idx, checked: self._stack.setCurrentIndex(idx) if checked else None
-        )
-        self._mode_stack.addWidget(basic_w)
+        basic_layout.addWidget(self._prov_tabs)
+        self._mode_tabs.addTab(basic_w, "Basic")
 
         # ════════════════════════════════════════════════════════════════
-        # ADVANCED PAGE — per-role provider+model
+        # ADVANCED TAB — per-role provider+model
         # ════════════════════════════════════════════════════════════════
         adv_outer = QWidget()
         adv_layout = QVBoxLayout(adv_outer)
-        adv_layout.setContentsMargins(0, 0, 0, 0)
+        adv_layout.setContentsMargins(8, 10, 8, 8)
         adv_layout.setSpacing(8)
 
         adv_info = QLabel(
@@ -395,7 +346,7 @@ class ProfileEditDialog(QDialog):
         or_key_row.addWidget(self._adv_or_key, 1)
         adv_layout.addLayout(or_key_row)
 
-        # Divider + column headers
+        # Column headers
         col_hdr = QHBoxLayout()
         for text, width in [("Role", 140), ("Provider", 100), ("API Base URL", 190), ("Model", 0)]:
             lbl = QLabel(text)
@@ -412,7 +363,6 @@ class ProfileEditDialog(QDialog):
         sep_adv.setStyleSheet(f"color: {theme.BORDER_COLOR};")
         adv_layout.addWidget(sep_adv)
 
-        # Four role rows
         self._role_agent    = _RoleConfigWidget("Agent Model")
         self._role_agent_fb = _RoleConfigWidget("Agent Fallback")
         self._role_code     = _RoleConfigWidget("Code Gen Model")
@@ -427,13 +377,9 @@ class ProfileEditDialog(QDialog):
             adv_layout.addWidget(r)
 
         adv_layout.addStretch()
-        self._mode_stack.addWidget(adv_outer)
+        self._mode_tabs.addTab(adv_outer, "Advanced")
 
-        layout.addWidget(self._mode_stack)
-
-        self._mode_group.idToggled.connect(
-            lambda idx, checked: self._mode_stack.setCurrentIndex(idx) if checked else None
-        )
+        layout.addWidget(self._mode_tabs)
 
         sep = QFrame()
         sep.setFrameShape(QFrame.Shape.HLine)
@@ -445,14 +391,21 @@ class ProfileEditDialog(QDialog):
         btns.rejected.connect(self.reject)
         layout.addWidget(btns)
 
+        # Pre-populate sensible defaults for new profiles
+        if not self._profile:
+            self._lms_url.setText("http://localhost:1234/v1")
+            self._lms_model.setText("lfm2.5-1.2b")
+            self._oll_url.setText("http://localhost:11434/v1")
+            self._oll_model.setText("llama3.2")
+            self._or_agent_model.setText("openai/gpt-4o-mini")
+
     def _populate(self, profile: dict) -> None:
         self._name_edit.setText(profile.get("name", ""))
         settings = profile.get("settings", {})
         provider = profile.get("provider", "lm_studio")
 
         if provider == "advanced":
-            self._radio_adv.setChecked(True)
-            self._mode_stack.setCurrentIndex(1)
+            self._mode_tabs.setCurrentIndex(1)
             self._adv_or_key.setText(settings.get("or_api_key", ""))
             for attr, key in [
                 ("_role_agent",    "agent"),
@@ -467,11 +420,9 @@ class ProfileEditDialog(QDialog):
                     getattr(self, attr).set_config(cfg)
             return
 
-        self._radio_basic.setChecked(True)
-        self._mode_stack.setCurrentIndex(0)
+        self._mode_tabs.setCurrentIndex(0)
         if provider == "openrouter":
-            self._radio_or.setChecked(True)
-            self._stack.setCurrentIndex(1)
+            self._prov_tabs.setCurrentIndex(1)
             self._or_key.setText(settings.get("api_key",                      ""))
             self._or_agent_model.setText(settings.get("agent_model",           ""))
             self._or_agent_fallback.setText(settings.get("agent_model_fallback", ""))
@@ -481,8 +432,7 @@ class ProfileEditDialog(QDialog):
             self._or_sum_fallback.setText(settings.get("summarization_model_fallback", ""))
             self._or_chat_model.setText(settings.get("chat_model",             ""))
         elif provider == "ollama":
-            self._radio_ollama.setChecked(True)
-            self._stack.setCurrentIndex(2)
+            self._prov_tabs.setCurrentIndex(2)
             self._oll_url.setText(settings.get("api_base",                     ""))
             self._oll_model.setText(settings.get("model",                      ""))
             self._oll_model_fallback.setText(settings.get("model_fallback",    ""))
@@ -491,8 +441,7 @@ class ProfileEditDialog(QDialog):
             self._oll_sum_model.setText(settings.get("summarization_model",    ""))
             self._oll_sum_fallback.setText(settings.get("summarization_model_fallback", ""))
         else:
-            self._radio_lms.setChecked(True)
-            self._stack.setCurrentIndex(0)
+            self._prov_tabs.setCurrentIndex(0)
             self._lms_url.setText(settings.get("api_base",                     ""))
             self._lms_model.setText(settings.get("model",                      ""))
             self._lms_model_fallback.setText(settings.get("model_fallback",    ""))
@@ -507,7 +456,7 @@ class ProfileEditDialog(QDialog):
             QMessageBox.warning(self, "Validation", "Profile name is required.")
             return
 
-        if self._radio_adv.isChecked():
+        if self._mode_tabs.currentIndex() == 1:
             provider = "advanced"
             shared_key = self._adv_or_key.text().strip()
             settings = {
@@ -519,7 +468,7 @@ class ProfileEditDialog(QDialog):
                 "summarization":          self._role_sum.get_config(shared_key),
                 "summarization_fallback": self._role_sum_fb.get_config(shared_key),
             }
-        elif self._radio_or.isChecked():
+        elif self._prov_tabs.currentIndex() == 1:
             provider = "openrouter"
             settings = {
                 "api_key":                          self._or_key.text().strip(),
@@ -531,7 +480,7 @@ class ProfileEditDialog(QDialog):
                 "summarization_model_fallback":     self._or_sum_fallback.text().strip(),
                 "chat_model":                       self._or_chat_model.text().strip(),
             }
-        elif self._radio_ollama.isChecked():
+        elif self._prov_tabs.currentIndex() == 2:
             provider = "ollama"
             settings = {
                 "api_base":                         self._oll_url.text().strip() or "http://localhost:11434/v1",
@@ -648,12 +597,20 @@ class ToolSettingsDialog(QDialog):
         self._slide_img_h = self._spin(360, 2160, 720, "Image height in pixels (images format only).")
         self._slide_img_w.setFixedWidth(90)
         self._slide_img_h.setFixedWidth(90)
-        self._slide_model = QLineEdit()
-        self._slide_model.setPlaceholderText("leave blank to use the summarization model chain")
-        self._slide_model.setToolTip(
-            "Override the model used to structure slides. "
-            "Uses the active profile's provider. "
-            "Leave blank to fall back to the normal summarization model chain."
+        self._slide_role = QComboBox()
+        for label, key in [
+            ("(default — summarization chain)", ""),
+            ("Agent",                  "agent"),
+            ("Agent Fallback",         "agent_fallback"),
+            ("Code Gen",               "code"),
+            ("Code Gen Fallback",      "code_fallback"),
+            ("Summarization",          "summarization"),
+            ("Summarization Fallback", "summarization_fallback"),
+        ]:
+            self._slide_role.addItem(label, key)
+        self._slide_role.setToolTip(
+            "Pick which role's LLM from the active profile is used to structure slides. "
+            "Leave on default to use the normal summarization chain."
         )
 
         form.addRow("Min slides:", self._slide_min)
@@ -668,7 +625,7 @@ class ToolSettingsDialog(QDialog):
         dim_row.addStretch()
         form.addRow("Image dimensions:", dim_row)
 
-        form.addRow("Model override:", self._slide_model)
+        form.addRow("LLM role:", self._slide_role)
         form.addRow("", self._hint(
             "Min/max control how many slides the LLM aims to produce. "
             "Image dimensions only affect the 'images' format."
@@ -761,7 +718,11 @@ class ToolSettingsDialog(QDialog):
         self._slide_max.setValue(int(s.get("max_slides", 10)))
         self._slide_img_w.setValue(int(s.get("img_width", 1280)))
         self._slide_img_h.setValue(int(s.get("img_height", 720)))
-        self._slide_model.setText(str(s.get("model_override", "") or ""))
+        saved_role = str(s.get("model_override", "") or "")
+        for i in range(self._slide_role.count()):
+            if self._slide_role.itemData(i) == saved_role:
+                self._slide_role.setCurrentIndex(i)
+                break
 
         w = ts.get("web_search", {})
         self._web_default.setValue(int(w.get("default_max_results", 4)))
@@ -818,7 +779,7 @@ class ToolSettingsDialog(QDialog):
                 "max_slides":     self._slide_max.value(),
                 "img_width":      self._slide_img_w.value(),
                 "img_height":     self._slide_img_h.value(),
-                "model_override": self._slide_model.text().strip(),
+                "model_override": self._slide_role.currentData() or "",
             },
             "web_search": {
                 "default_max_results": self._web_default.value(),

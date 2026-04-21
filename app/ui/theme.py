@@ -458,6 +458,94 @@ QMenu::item:selected {{
 QDialog {{
     background-color: {bg};
 }}
+QRadioButton {{
+    spacing: 6px;
+    color: {muted};
+}}
+QRadioButton:checked {{
+    color: {txt};
+}}
+QRadioButton::indicator {{
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    border: 2px solid {cb_bord};
+    background: {bg_lt};
+}}
+QRadioButton::indicator:checked {{
+    background: {acc};
+    border-color: {acc_h};
+}}
+QRadioButton::indicator:hover {{
+    border-color: {acc_h};
+}}
+QTabWidget::pane {{
+    border: 1px solid {border};
+    border-top: none;
+    background: {bg_med};
+    border-radius: 0 0 8px 8px;
+}}
+QTabBar::tab {{
+    background: {bg_lt};
+    color: {muted};
+    border: 1px solid {border};
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    padding: 6px 16px;
+    margin-right: 2px;
+    font-size: 12px;
+}}
+QTabBar::tab:selected {{
+    background: {bg_med};
+    color: {txt};
+    border-color: {acc};
+    font-weight: 600;
+}}
+QTabBar::tab:hover:!selected {{
+    color: {txt};
+    background: {bg_med};
+}}
+QSpinBox {{
+    background: {bg_lt};
+    border: 1px solid {border};
+    border-radius: 6px;
+    color: {txt};
+    padding: 4px 4px;
+}}
+QSpinBox:focus {{
+    border-color: {acc};
+}}
+QSpinBox::up-button, QSpinBox::down-button {{
+    background: {bg_med};
+    border: none;
+    width: 18px;
+    border-radius: 0;
+}}
+QSpinBox::up-button:hover, QSpinBox::down-button:hover {{
+    background: {acc};
+}}
+QComboBox {{
+    background: {bg_lt};
+    border: 1px solid {border};
+    border-radius: 6px;
+    color: {txt};
+    padding: 4px 8px;
+}}
+QComboBox:focus {{
+    border-color: {acc};
+}}
+QComboBox::drop-down {{
+    border: none;
+    width: 20px;
+}}
+QComboBox QAbstractItemView {{
+    background: {bg_med};
+    border: 1px solid {border};
+    color: {txt};
+    selection-background-color: {acc};
+    selection-color: #ffffff;
+    outline: none;
+}}
 """
 
 
