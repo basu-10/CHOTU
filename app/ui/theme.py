@@ -290,6 +290,19 @@ QPushButton#add_ws_btn:hover {{
     background-color: {acc};
     border-color: {acc};
 }}
+QPushButton#panel_expand_btn {{
+    background-color: {bg_lt};
+    color: {muted};
+    border: 1px solid {border};
+    border-radius: 4px;
+    font-size: 10px;
+    padding: 0;
+}}
+QPushButton#panel_expand_btn:hover {{
+    color: {txt};
+    background-color: {bg_med};
+    border-color: {acc};
+}}
 QLabel#view_heading_title {{
     color: {txt};
     font-size: 15px;

@@ -11,7 +11,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QTimer, Slot
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
-    QDialog, QHBoxLayout, QMainWindow, QSplitter, QStackedWidget, QVBoxLayout, QWidget,
+    QDialog, QHBoxLayout, QMainWindow, QPushButton, QSplitter, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 import app.core.database as db
@@ -61,9 +61,9 @@ class MainWindow(QMainWindow):
     # -- UI construction --------------------------------------------------
 
     def _build_ui(self) -> None:
-        central = QWidget()
-        self.setCentralWidget(central)
-        root = QVBoxLayout(central)
+        self._central = QWidget()
+        self.setCentralWidget(self._central)
+        root = QVBoxLayout(self._central)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
@@ -100,14 +100,31 @@ class MainWindow(QMainWindow):
         self._main_splitter.setStretchFactor(2, 1)
         self._main_splitter.setSizes([230, 860, 340])
         self._main_splitter.setCollapsible(0, True)
+        self._main_splitter.setCollapsible(2, True)
 
         self._sidebar_width = 230
+        self._steps_width   = 340
 
         self._content_stack.addWidget(self._main_splitter)
         self._content_stack.setCurrentWidget(self._main_splitter)
 
+        # Floating expand buttons — parented to the splitter so they stay inside it
+        self._sidebar_expand_btn = QPushButton("▶", self._main_splitter)
+        self._sidebar_expand_btn.setObjectName("panel_expand_btn")
+        self._sidebar_expand_btn.setFixedSize(18, 52)
+        self._sidebar_expand_btn.setToolTip("Show sidebar")
+        self._sidebar_expand_btn.clicked.connect(self._toggle_sidebar)
+        self._sidebar_expand_btn.hide()
+
+        self._steps_expand_btn = QPushButton("◀", self._main_splitter)
+        self._steps_expand_btn.setObjectName("panel_expand_btn")
+        self._steps_expand_btn.setFixedSize(18, 52)
+        self._steps_expand_btn.setToolTip("Show run details panel")
+        self._steps_expand_btn.clicked.connect(self._toggle_steps_panel)
+        self._steps_expand_btn.hide()
+
         # Notification overlay
-        self._notif_manager = NotificationManager(central)
+        self._notif_manager = NotificationManager(self._central)
 
     def _wire_signals(self) -> None:
         self._ws_tab_bar.workspace_switched.connect(self._on_workspace_switched)
@@ -121,6 +138,9 @@ class MainWindow(QMainWindow):
         self._sidebar.session_selected.connect(self._on_session_selected)
         self._sidebar.new_session_requested.connect(self._on_new_session)
         self._sidebar.toggle_requested.connect(self._toggle_sidebar)
+
+        self._steps_panel.toggle_requested.connect(self._toggle_steps_panel)
+        self._main_splitter.splitterMoved.connect(self._on_splitter_moved)
 
         self._chat_panel.message_sent.connect(self._on_message_sent)
         self._chat_panel.fork_requested.connect(self._on_fork_requested)
@@ -138,7 +158,7 @@ class MainWindow(QMainWindow):
         q.session_finished.connect(self._on_queue_finished)
         q.session_error.connect(self._on_queue_error)
 
-    # -- Sidebar helpers ---------------------------------------------------
+    # -- Sidebar / steps panel helpers ------------------------------------
 
     def _toggle_sidebar(self) -> None:
         sizes = self._main_splitter.sizes()
@@ -149,6 +169,44 @@ class MainWindow(QMainWindow):
             w = self._sidebar_width or 230
             total = sizes[1]
             self._main_splitter.setSizes([w, max(200, total - w), sizes[2]])
+
+    def _toggle_steps_panel(self) -> None:
+        sizes = self._main_splitter.sizes()
+        if sizes[2] > 0:
+            self._steps_width = sizes[2]
+            self._main_splitter.setSizes([sizes[0], sizes[1] + sizes[2], 0])
+        else:
+            w = self._steps_width or 340
+            total = sizes[1]
+            self._main_splitter.setSizes([sizes[0], max(200, total - w), w])
+
+    def _on_splitter_moved(self, _pos: int, _index: int) -> None:
+        self._update_expand_btns()
+
+    def _update_expand_btns(self) -> None:
+        """Reposition and show/hide the floating expand buttons."""
+        # Only relevant when the main splitter is visible
+        if self._content_stack.currentWidget() is not self._main_splitter:
+            self._sidebar_expand_btn.hide()
+            self._steps_expand_btn.hide()
+            return
+        sizes = self._main_splitter.sizes()
+        sp_h  = self._main_splitter.height()
+        mid_y = max(0, sp_h // 2 - 26)
+
+        if sizes[0] == 0:
+            self._sidebar_expand_btn.move(2, mid_y)
+            self._sidebar_expand_btn.show()
+            self._sidebar_expand_btn.raise_()
+        else:
+            self._sidebar_expand_btn.hide()
+
+        if sizes[2] == 0:
+            self._steps_expand_btn.move(self._main_splitter.width() - 20, mid_y)
+            self._steps_expand_btn.show()
+            self._steps_expand_btn.raise_()
+        else:
+            self._steps_expand_btn.hide()
 
     def _open_settings(self) -> None:
         from app.ui.widgets.dialogs import ConnectionProfilesDialog
@@ -177,6 +235,10 @@ class MainWindow(QMainWindow):
             self._switch_to_workspace(ws_id)
 
     # -- Utilities ---------------------------------------------------------
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._update_expand_btns()
 
     def _heartbeat(self) -> None:
         log.debug("HEARTBEAT  main-thread alive")

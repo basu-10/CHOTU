@@ -9,7 +9,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPixmap
 from PySide6.QtWidgets import (
-    QFrame, QInputDialog, QLabel, QListWidget, QListWidgetItem,
+    QFrame, QHBoxLayout, QInputDialog, QLabel, QListWidget, QListWidgetItem,
     QMenu, QMessageBox, QPushButton, QSizePolicy, QVBoxLayout, QWidget,
 )
 

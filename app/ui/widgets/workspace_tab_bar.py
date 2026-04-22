@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QEasingCurve, QPropertyAnimation, Qt, Signal
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import (
     QColorDialog, QComboBox, QDialog, QDialogButtonBox, QFrame, QHBoxLayout,
@@ -44,11 +44,11 @@ _PALETTE = [
     "#C0557A", "#20B2AA", "#DAA520", "#708090",
 ]
 
-# Metadata for each non-workspace view: (heading, subtitle)
-_VIEW_META: dict[str, tuple[str, str]] = {
-    "home":      ("HOME",            "Start here — open or create workspaces"),
-    "testspace": ("TEST SPACE",      "Batch-test queries across provider presets"),
-    "dashboard": ("USAGE DASHBOARD", "Tool calls, endpoints and domains at a glance"),
+# Metadata for each non-workspace view: (heading_with_icon, subtitle, toolbar_btn_key)
+_VIEW_META: dict[str, tuple[str, str, str]] = {
+    "home":      ("HOME",               "Start here — open or create workspaces",       ""),
+    "testspace": ("🧪  TEST SPACE",     "Batch-test queries across provider presets",   "testspace"),
+    "dashboard": ("📊  USAGE DASHBOARD","Tool calls, endpoints and domains at a glance","dashboard"),
 }
 
 
@@ -72,19 +72,18 @@ class WorkspaceTabBar(QWidget):
         self._current_id:      str | None = None
         self._current_ws_name: str        = "Workspace"
         self._current_ws_color: str       = theme.ACCENT
-        self._view_mode:       str        = "workspace"   # "workspace"|"home"|"testspace"|"dashboard"
+        self._view_mode:       str        = "workspace"
         self._tab_widgets:     dict[str, _WorkspaceTab] = {}
-        self._anims:           list       = []   # keep animation refs alive
 
         outer = QHBoxLayout(self)
-        outer.setContentsMargins(12, 10, 12, 0)
+        outer.setContentsMargins(12, 5, 12, 0)
         outer.setSpacing(8)
 
         surface = QFrame()
         surface.setObjectName("tab_bar_surface")
         surface_layout = QHBoxLayout(surface)
-        surface_layout.setContentsMargins(12, 6, 8, 6)
-        surface_layout.setSpacing(10)
+        surface_layout.setContentsMargins(10, 5, 8, 5)
+        surface_layout.setSpacing(8)
         outer.addWidget(surface, 1)
 
         # ── Left: CHOTU logo ─────────────────────────────────────────────────
@@ -121,7 +120,7 @@ class WorkspaceTabBar(QWidget):
         self._ws_group = QFrame()
         self._ws_group.setObjectName("ws_group_frame")
         ws_g_layout = QHBoxLayout(self._ws_group)
-        ws_g_layout.setContentsMargins(6, 3, 6, 3)
+        ws_g_layout.setContentsMargins(4, 2, 4, 2)
         ws_g_layout.setSpacing(4)
 
         self._scroll = QScrollArea()
@@ -240,34 +239,26 @@ class WorkspaceTabBar(QWidget):
         """
         if mode == self._view_mode:
             return
-        old_mode   = self._view_mode
         self._view_mode = mode
 
         if mode == "workspace":
-            self._animate_workspace_expand(from_collapsed=(old_mode != "workspace"))
+            self._show_workspace_group()
         else:
-            self._animate_to_view(mode)
+            self._show_view_heading(mode)
 
     # ── Internals ─────────────────────────────────────────────────────────────
 
-    def _animate_workspace_expand(self, from_collapsed: bool) -> None:
-        """Show the workspace group; hide the pill and view heading."""
+    def _show_workspace_group(self) -> None:
+        """Restore workspace tabs; hide pill/heading; show all toolbar icons."""
         self._ws_pill.hide()
         self._view_heading.hide()
-        self._ws_group.setMaximumWidth(0)
         self._ws_group.show()
+        self._testspace_btn.show()
+        self._dashboard_btn.show()
 
-        anim = QPropertyAnimation(self._ws_group, b"maximumWidth", self)
-        anim.setDuration(220)
-        anim.setStartValue(0)
-        anim.setEndValue(16777215)
-        anim.setEasingCurve(QEasingCurve.Type.OutCubic)
-        anim.start()
-        self._anims = [anim]   # replace; old anims are done
-
-    def _animate_to_view(self, mode: str) -> None:
-        """Collapse the workspace group to a pill and expand the view heading."""
-        title, subtitle = _VIEW_META.get(mode, (mode.upper(), ""))
+    def _show_view_heading(self, mode: str) -> None:
+        """Collapse workspace group to pill; show view heading; hide matching toolbar icon."""
+        title, subtitle, hide_btn = _VIEW_META.get(mode, (mode.upper(), "", ""))
         self._view_title.setText(title)
         self._view_subtitle.setText(subtitle)
 
@@ -278,30 +269,13 @@ class WorkspaceTabBar(QWidget):
             f"QPushButton#ws_pill_btn {{ border-color: {self._current_ws_color}; }}"
         )
 
-        # Collapse workspace group
-        start_w = self._ws_group.width() or 300
-        anim_out = QPropertyAnimation(self._ws_group, b"maximumWidth", self)
-        anim_out.setDuration(180)
-        anim_out.setStartValue(start_w)
-        anim_out.setEndValue(0)
-        anim_out.setEasingCurve(QEasingCurve.Type.InCubic)
-        anim_out.finished.connect(self._ws_group.hide)
-        anim_out.start()
-
-        # Show pill immediately (no animation — it's small)
+        self._ws_group.hide()
         self._ws_pill.show()
-
-        # Expand view heading
-        self._view_heading.setMaximumWidth(0)
         self._view_heading.show()
-        anim_in = QPropertyAnimation(self._view_heading, b"maximumWidth", self)
-        anim_in.setDuration(250)
-        anim_in.setStartValue(0)
-        anim_in.setEndValue(16777215)
-        anim_in.setEasingCurve(QEasingCurve.Type.OutCubic)
-        anim_in.start()
 
-        self._anims = [anim_out, anim_in]
+        # Show/hide toolbar icons — the active view's icon moves into the heading
+        self._testspace_btn.setVisible(hide_btn != "testspace")
+        self._dashboard_btn.setVisible(hide_btn != "dashboard")
 
     def _add_tab(self, ws: dict) -> _WorkspaceTab:
         tab = _WorkspaceTab(ws, parent=self._tab_container)

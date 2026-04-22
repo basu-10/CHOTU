@@ -14,7 +14,7 @@ import html as _html
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtCore import Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication, QFrame, QHBoxLayout, QLabel,
@@ -33,6 +33,8 @@ _STEP_KIND_PAD = 12   # column width for the [KIND] tag in the log view
 class StepsPanel(QFrame):
     """Right-side panel that streams agent steps in real time."""
 
+    toggle_requested = Signal()
+
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("inspector_panel")
@@ -45,7 +47,19 @@ class StepsPanel(QFrame):
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(8)
 
-        # ── Header ────────────────────────────────────────────────────
+        # Collapse button — mirrors sidebar "◁ Hide"
+        collapse_row = QHBoxLayout()
+        collapse_row.setContentsMargins(0, 0, 0, 0)
+        self._collapse_btn = QPushButton("▷  Hide")
+        self._collapse_btn.setObjectName("flat_btn")
+        self._collapse_btn.setFixedHeight(26)
+        self._collapse_btn.setToolTip("Collapse the run details panel")
+        self._collapse_btn.clicked.connect(self.toggle_requested)
+        collapse_row.addStretch()
+        collapse_row.addWidget(self._collapse_btn)
+        layout.addLayout(collapse_row)
+
+        # Header
         title_col = QVBoxLayout()
         title_col.setContentsMargins(0, 0, 0, 0)
         title_col.setSpacing(2)
