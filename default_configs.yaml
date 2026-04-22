@@ -5,6 +5,18 @@ lm_studio:
   api_base: http://localhost:1234/v1
   model: ""
 
+ollama:
+  api_base: http://localhost:11434/v1
+  model: ""
+
+openrouter:
+  api_base: https://openrouter.ai/api/v1
+  default_model: ""
+  agent_model: ""
+  code_model: ""
+  summarization_model: ""
+  chat_model: ""
+
 theme_mode: dark
 save_location: ~/Documents/tinyAgent
 max_batch_searches: 4
