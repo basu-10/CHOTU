@@ -31,6 +31,7 @@ _APP_PREF_DEFAULTS: dict[str, object] = {
     "max_batch_searches": 4,
     "tool_settings": get_default_tool_settings(),
     "testspace.last_state": {},
+    "react_agent": {"max_steps": 5},
 }
 
 
@@ -241,6 +242,12 @@ def init_db() -> None:
         """)
         _migrate_legacy_preferences(conn)
         conn.commit()
+        # Migration: add workspace_type column
+        try:
+            conn.execute("ALTER TABLE workspaces ADD COLUMN workspace_type TEXT NOT NULL DEFAULT 'standard'")
+            conn.commit()
+        except sqlite3.OperationalError:
+            pass  # already exists
         # Migration: add archived columns
         for migration_sql in (
             "ALTER TABLE workspaces ADD COLUMN archived INTEGER NOT NULL DEFAULT 0",
@@ -269,14 +276,16 @@ def create_workspace(
     tool_ids: list[str],
     color: str | None = None,
     profile_id: str | None = None,
+    workspace_type: str = "standard",
 ) -> str:
     ws_id = str(uuid.uuid4())
     now = _now()
     chosen_color = color or _next_workspace_color()
+    ws_type = workspace_type if workspace_type in ("standard", "react") else "standard"
     with _connect() as conn:
         conn.execute(
-            "INSERT INTO workspaces (id, name, color, tool_ids, profile_id, created_at) VALUES (?,?,?,?,?,?)",
-            (ws_id, name, chosen_color, json.dumps(tool_ids), profile_id, now),
+            "INSERT INTO workspaces (id, name, color, tool_ids, profile_id, workspace_type, created_at) VALUES (?,?,?,?,?,?,?)",
+            (ws_id, name, chosen_color, json.dumps(tool_ids), profile_id, ws_type, now),
         )
         conn.commit()
     return ws_id
@@ -286,7 +295,7 @@ def list_workspaces(include_archived: bool = False) -> list[dict]:
     clause = "" if include_archived else "WHERE archived=0"
     with _connect() as conn:
         rows = conn.execute(
-            f"SELECT id, name, color, tool_ids, profile_id, created_at, archived FROM workspaces {clause} ORDER BY created_at"
+            f"SELECT id, name, color, tool_ids, profile_id, workspace_type, created_at, archived FROM workspaces {clause} ORDER BY created_at"
         ).fetchall()
     result = []
     for r in rows:
@@ -299,7 +308,7 @@ def list_workspaces(include_archived: bool = False) -> list[dict]:
 def get_workspace(workspace_id: str) -> dict | None:
     with _connect() as conn:
         row = conn.execute(
-            "SELECT id, name, color, tool_ids, profile_id, created_at, archived FROM workspaces WHERE id=?",
+            "SELECT id, name, color, tool_ids, profile_id, workspace_type, created_at, archived FROM workspaces WHERE id=?",
             (workspace_id,),
         ).fetchone()
     if not row:

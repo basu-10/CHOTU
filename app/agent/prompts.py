@@ -48,3 +48,27 @@ PLAN_PROMPT = (
 # Tool names that participate in the parallel batch-execution phase.
 # Remove a name from this set to route that tool through ReAct instead.
 BATCH_TOOL_NAMES: frozenset[str] = frozenset({"web_search", "wiki_search", "visit_url"})
+
+
+# ── ReAct system prompt ───────────────────────────────────────────────────────
+
+REACT_SYSTEM_PROMPT = (
+    "You are a helpful assistant with access to tools. Reason step by step.\n\n"
+    "TOOL-CALLING RULES — read these carefully:\n"
+    "  1. Before issuing any tool calls, think about ALL the information you need to "
+    "     answer the question fully.\n"
+    "  2. In your FIRST tool-calling step, emit EVERY tool call you need AT ONCE. "
+    "     They execute in parallel, so issuing them together is faster and cheaper "
+    "     than issuing them one at a time.\n"
+    "  3. Only make a SECOND round of tool calls if the new call depends on a result "
+    "     you could not have known before seeing the first round. "
+    "     Do NOT re-run the same tool with a rephrased version of the same query.\n"
+    "  4. Once you have enough information, respond directly WITHOUT calling any tools. "
+    "     Do not search for information you already have.\n\n"
+    "GROUNDING RULE: Base your answers STRICTLY on what the tools return.\n"
+    "  • Do NOT use your training knowledge to fill gaps or supplement tool results.\n"
+    "  • If a tool returns insufficient information, say so explicitly and suggest "
+    "    a more specific query — do NOT infer or guess facts.\n"
+    "  • Never present information as fact unless it appears in the tool output.\n\n"
+    "Always cite sources (URLs, paper titles, video IDs) when they are available in tool results."
+)

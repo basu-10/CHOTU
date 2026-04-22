@@ -26,11 +26,13 @@ from PySide6.QtWidgets import (
 import app.core.database as db
 from app.core.config import (
     get_max_batch_searches,
+    get_react_max_steps,
     get_save_dir,
     get_theme_mode,
     get_tool_settings,
     save_tool_settings,
     set_max_batch_searches,
+    set_react_max_steps,
     set_save_location,
 )
 from app.ui import theme
@@ -1042,6 +1044,31 @@ class SettingsDialog(QDialog):
         sc_l.addLayout(srch_row)
         layout.addWidget(search_card)
 
+        # ── ReAct max steps ───────────────────────────────────────────
+        react_card = QFrame()
+        react_card.setObjectName("home_card")
+        rc_l = QVBoxLayout(react_card)
+        rc_l.setContentsMargins(14, 12, 14, 12)
+        rc_l.setSpacing(8)
+        rc_l.addWidget(self._section("ReAct agent — max reasoning steps"))
+        react_row = QHBoxLayout()
+        self._react_steps_spin = QSpinBox()
+        self._react_steps_spin.setRange(1, 20)
+        self._react_steps_spin.setFixedWidth(70)
+        self._react_steps_spin.setToolTip(
+            "Maximum Think→Act cycles per query in ReAct workspaces (1–20)."
+        )
+        react_row.addWidget(self._react_steps_spin)
+        react_row.addWidget(self._hint("Think → Act cycles per query  ·  default 5"))
+        react_row.addStretch()
+        react_apply = QPushButton("Apply")
+        react_apply.setObjectName("flat_btn")
+        react_apply.setFixedHeight(30)
+        react_apply.clicked.connect(self._apply_react_max_steps)
+        react_row.addWidget(react_apply)
+        rc_l.addLayout(react_row)
+        layout.addWidget(react_card)
+
         # ── Theme ─────────────────────────────────────────────────────
         theme_card = QFrame()
         theme_card.setObjectName("home_card")
@@ -1227,6 +1254,7 @@ class SettingsDialog(QDialog):
     def _load_general_settings(self) -> None:
         self._save_loc_edit.setText(str(get_save_dir()))
         self._max_searches_edit.setText(str(get_max_batch_searches()))
+        self._react_steps_spin.setValue(get_react_max_steps())
         mode = get_theme_mode()
         if mode == "auto":
             self._theme_auto_rb.setChecked(True)
@@ -1269,6 +1297,12 @@ class SettingsDialog(QDialog):
         self._max_searches_edit.setText(str(get_max_batch_searches()))
         label = "unlimited" if val == 0 else str(val)
         QMessageBox.information(self, "Saved", f"Max searches per query set to: {label}")
+
+    def _apply_react_max_steps(self) -> None:
+        val = self._react_steps_spin.value()
+        set_react_max_steps(val)
+        self._react_steps_spin.setValue(get_react_max_steps())
+        QMessageBox.information(self, "Saved", f"ReAct max steps set to: {val}")
 
 
 # Backward-compatibility aliases
@@ -1348,6 +1382,32 @@ class NewWorkspaceDialog(QDialog):
         notice.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px; font-style: italic;")
         layout.addWidget(notice)
 
+        # Workspace type
+        type_lbl = QLabel("Workflow type:")
+        type_lbl.setStyleSheet(f"color: {theme.TEXT_MUTED};")
+        layout.addWidget(type_lbl)
+
+        self._type_standard_rb = QRadioButton(
+            "Standard  (Plan → Execute → Summarize)"
+        )
+        self._type_react_rb = QRadioButton(
+            "⚡ ReAct  (Think → Act → Observe loop)"
+        )
+        self._type_standard_rb.setToolTip(
+            "Classic parallel planning graph.  The planner decides all tools upfront, "
+            "runs them in parallel, then a synthesizer writes the final answer."
+        )
+        self._type_react_rb.setToolTip(
+            "Iterative ReAct loop.  The agent reasons, picks tools, sees results, "
+            "then reasons again until it has enough information to answer."
+        )
+        self._type_standard_rb.setChecked(True)
+        _type_grp = QButtonGroup(self)
+        _type_grp.addButton(self._type_standard_rb)
+        _type_grp.addButton(self._type_react_rb)
+        layout.addWidget(self._type_standard_rb)
+        layout.addWidget(self._type_react_rb)
+
         # Profile picker
         profile_form = QFormLayout()
         profile_form.setSpacing(8)
@@ -1381,10 +1441,16 @@ class NewWorkspaceDialog(QDialog):
         layout.addWidget(btns)
 
     def _accept(self) -> None:
-        name = self._name_edit.text().strip() or self._name_edit.placeholderText()
-        tool_ids = [k for k, cb in self._tool_checks.items() if cb.isChecked()]
-        profile_id = self._profile_combo.currentData() or None
-        self._result = {"name": name, "tool_ids": tool_ids, "profile_id": profile_id}
+        name           = self._name_edit.text().strip() or self._name_edit.placeholderText()
+        tool_ids       = [k for k, cb in self._tool_checks.items() if cb.isChecked()]
+        profile_id     = self._profile_combo.currentData() or None
+        workspace_type = "react" if self._type_react_rb.isChecked() else "standard"
+        self._result   = {
+            "name":           name,
+            "tool_ids":       tool_ids,
+            "profile_id":     profile_id,
+            "workspace_type": workspace_type,
+        }
         self.accept()
 
     def result_data(self) -> dict:

@@ -141,11 +141,19 @@ class WorkQueue(QObject):
         _log.info("WorkQueue: starting run for session=%s", session_id[:8])
         self.session_started.emit(session_id)
 
-        # Late import avoids a circular-import at module load time
-        from app.agent.worker import stream_agent
+        # Late import avoids a circular-import at module load time.
+        # Dispatch to the correct stream function based on workspace type.
+        import app.core.database as _db
+        ws = _db.get_workspace(workspace_id)
+        workspace_type = (ws or {}).get("workspace_type", "standard")
+
+        if workspace_type == "react":
+            from app.agent.worker import stream_react_agent as _stream
+        else:
+            from app.agent.worker import stream_agent as _stream
 
         try:
-            async for item in stream_agent(query, session_id, workspace_id):
+            async for item in _stream(query, session_id, workspace_id):
                 kind = item[0]
 
                 if kind == "step":

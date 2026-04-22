@@ -198,3 +198,27 @@ def set_save_location(path: str) -> None:
     import app.core.database as db
 
     db.set_app_preference("save_location", normalize_save_dir(path))
+
+
+# ── ReAct agent settings ──────────────────────────────────────────────────────
+
+def get_react_max_steps() -> int:
+    """Return the max reasoning steps for the ReAct agent (DB-backed, YAML default)."""
+    import app.core.database as db
+
+    cfg = load_default_config()
+    default = int(cfg.get("react_agent", {}).get("max_steps", 5))
+    saved = db.get_app_preference("react_agent", {})
+    try:
+        return max(1, int((saved or {}).get("max_steps", default)))
+    except (TypeError, ValueError):
+        return default
+
+
+def set_react_max_steps(value: int) -> None:
+    """Persist the ReAct max steps to the database."""
+    import app.core.database as db
+
+    saved = db.get_app_preference("react_agent", {}) or {}
+    saved["max_steps"] = max(1, int(value))
+    db.set_app_preference("react_agent", saved)

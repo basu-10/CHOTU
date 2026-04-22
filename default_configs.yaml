@@ -29,3 +29,6 @@ tool_settings:
     default_max_videos: 3
     max_videos_limit: 10
     skip_auto_generated: false
+
+react_agent:
+  max_steps: 5

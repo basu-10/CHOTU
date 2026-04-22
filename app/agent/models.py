@@ -66,3 +66,21 @@ class ResearchState(TypedDict):
     context_stats: dict | None
     # Ephemeral: name of the model used in the most recent LLM call
     used_model: str
+
+
+# ── ReAct graph state ─────────────────────────────────────────────────────────
+
+class ReactState(TypedDict):
+    """State carried through the ReAct loop graph for one session (thread)."""
+    # Full conversation history — add_messages reducer appends new messages
+    messages: Annotated[list[BaseMessage], add_messages]
+    # Tool IDs available in this session's workspace
+    available_tools: list[str]
+    # Number of agent_node invocations so far this turn
+    step_count: int
+    # Hard loop limit (set from settings at run start)
+    max_steps: int
+    # Final text answer for the current turn (set when agent emits no tool calls)
+    final_answer: str | None
+    # Name of the model used in the most recent LLM call
+    used_model: str

@@ -309,6 +309,7 @@ class WorkspaceTabBar(QWidget):
             ws_id = db.create_workspace(
                 data["name"], data["tool_ids"],
                 profile_id=data.get("profile_id"),
+                workspace_type=data.get("workspace_type", "standard"),
             )
             ws = db.get_workspace(ws_id)
             if ws:
@@ -425,15 +426,31 @@ class _WorkspaceTab(QWidget):
         self._label = QLabel(ws["name"])
         self._label.setStyleSheet(f"color: {ws['color']}; font-weight: 600; font-size: 12px;")
         self._label.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
-        self._label.setToolTip(f"{ws['name']}  —  right-click for settings")
         layout.addWidget(self._label, 1)
 
+        self._react_badge = QLabel("⚡")
+        self._react_badge.setStyleSheet(
+            "color: #FFD700; font-size: 10px; padding: 0 2px;"
+        )
+        self._react_badge.setToolTip("ReAct workspace — Think → Act → Observe loop")
+        layout.addWidget(self._react_badge)
+
+        self._update_from(ws)
         self._update_style()
 
-    def update_from_workspace(self, ws: dict) -> None:
+    def _update_from(self, ws: dict) -> None:
+        """Refresh label text, colour, badge visibility, and tooltip from a workspace dict."""
+        is_react = ws.get("workspace_type", "standard") == "react"
         self._label.setText(ws["name"])
         self._label.setStyleSheet(f"color: {ws['color']}; font-weight: 600; font-size: 12px;")
-        self._label.setToolTip(f"{ws['name']}  —  right-click for settings")
+        tip = f"{ws['name']}  [⚡ ReAct]  —  right-click for settings" if is_react \
+            else f"{ws['name']}  —  right-click for settings"
+        self._label.setToolTip(tip)
+        self.setToolTip(tip)
+        self._react_badge.setVisible(is_react)
+
+    def update_from_workspace(self, ws: dict) -> None:
+        self._update_from(ws)
 
     def set_active(self, active: bool) -> None:
         self._active = active
