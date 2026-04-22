@@ -88,21 +88,27 @@ def react_agent_node(state: ReactState) -> dict:
     step_count    = state.get("step_count", 0)
 
     tools = [TOOL_MAP[name] for name in available if name in TOOL_MAP]
+    max_steps = state.get("max_steps", 5)
+
+    # On the final allowed step, force a text synthesis by not binding tools.
+    # This prevents hitting the limit mid-tool-call and getting "(no answer)".
+    is_last_step = (step_count + 1) >= max_steps
 
     # Build the prompt: system + full history (including prior ToolMessages)
     lc_messages: list = [SystemMessage(content=REACT_SYSTEM_PROMPT)] + list(messages)
 
     _log.info(
-        "react_agent_node: step=%d/%d  available_tools=%s",
+        "react_agent_node: step=%d/%d  available_tools=%s%s",
         step_count + 1,
-        state.get("max_steps", 5),
+        max_steps,
         available,
+        "  [FINAL — tools suppressed for synthesis]" if is_last_step else "",
     )
 
     last_exc: Exception | None = None
     for llm, model_name in build_agent_llms():
         try:
-            bound = llm.bind_tools(tools) if tools else llm
+            bound = llm if (is_last_step or not tools) else llm.bind_tools(tools)
             response: AIMessage = bound.invoke(lc_messages)
 
             # Determine if this is the terminal response
