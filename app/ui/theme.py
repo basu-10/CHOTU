@@ -259,6 +259,24 @@ QPushButton#flat_btn:hover {{
     background-color: {acc};
     border-color: {acc};
 }}
+QPushButton#icon_btn {{
+    background-color: transparent;
+    color: {muted};
+    border: 1px solid {border};
+    border-radius: 4px;
+    padding: 0px;
+    font-size: 13px;
+}}
+QPushButton#icon_btn:hover {{
+    color: {txt};
+    background-color: {bg_lt};
+    border-color: {acc};
+}}
+QPushButton#icon_btn_danger:hover {{
+    color: #ef4444;
+    background-color: rgba(239,68,68,0.12);
+    border-color: #ef4444;
+}}
 QFrame#ws_group_frame {{
     border: 1px solid {border};
     border-radius: 12px;

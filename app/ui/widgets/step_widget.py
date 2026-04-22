@@ -6,6 +6,8 @@ Click the widget header to expand / collapse the detail text.
 
 from __future__ import annotations
 
+import weakref
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication, QFrame, QHBoxLayout, QLabel,
@@ -27,7 +29,16 @@ class StepWidget(QFrame):
         self._step_kind = step.kind
         self.setToolTip("Click to expand or collapse this run detail")
         self._build(step)
-        theme.emitter.theme_changed.connect(lambda _: self.refresh_theme())
+        weak_self = weakref.ref(self)
+
+        def _on_theme_changed(_):
+            obj = weak_self()
+            if obj is not None:
+                obj.refresh_theme()
+
+        self._theme_slot = _on_theme_changed
+        theme.emitter.theme_changed.connect(self._theme_slot)
+        self.destroyed.connect(lambda: theme.emitter.theme_changed.disconnect(self._theme_slot))
 
     def refresh_theme(self) -> None:
         """Re-apply inline styles after a theme switch."""

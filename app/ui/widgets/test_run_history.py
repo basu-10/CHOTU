@@ -350,16 +350,23 @@ class _RunCard(QFrame):
         hdr_row.addWidget(date_lbl)
 
         exp_btn = QPushButton("↗")
-        exp_btn.setObjectName("flat_btn")
-        exp_btn.setFixedSize(24, 24)
+        exp_btn.setObjectName("icon_btn")
+        exp_btn.setFixedSize(26, 26)
         exp_btn.setToolTip("Export this run")
         exp_btn.clicked.connect(self._export)
         hdr_row.addWidget(exp_btn)
 
         del_btn = QPushButton("🗑")
-        del_btn.setObjectName("flat_btn")
-        del_btn.setFixedSize(24, 24)
+        del_btn.setFixedSize(26, 26)
         del_btn.setToolTip("Delete this run")
+        del_btn.setStyleSheet(
+            "QPushButton { background: transparent; border: 1px solid "
+            + theme.BORDER_COLOR
+            + "; border-radius: 4px; font-size: 13px; padding: 0; color: "
+            + theme.TEXT_MUTED
+            + "; } QPushButton:hover { color: #ef4444; background: rgba(239,68,68,0.12);"
+            " border-color: #ef4444; }"
+        )
         del_btn.clicked.connect(self._delete)
         hdr_row.addWidget(del_btn)
 

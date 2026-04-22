@@ -261,6 +261,7 @@ class _ProviderRow(QWidget):
 
         # right clickable area (expand/collapse)
         right_area = QWidget()
+        right_area.setStyleSheet("background: transparent;")
         right_area.setCursor(Qt.CursorShape.PointingHandCursor)
         right_row = QHBoxLayout(right_area)
         right_row.setContentsMargins(0, 0, 0, 0)
@@ -273,7 +274,7 @@ class _ProviderRow(QWidget):
         badge = QLabel(profile["provider"])
         badge.setStyleSheet(
             f"color: {theme.TEXT_MUTED}; font-size: 10px;"
-            f" background: {theme.BG_DARK}; border-radius: 3px; padding: 1px 5px;"
+            f" border-radius: 3px; padding: 1px 5px;"
         )
         right_row.addWidget(badge)
 
@@ -281,14 +282,10 @@ class _ProviderRow(QWidget):
         self._arrow.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px;")
         right_row.addWidget(self._arrow)
 
-        # Build hover tooltip — skip secret keys
+        # Build hover tooltip — show provider + model(s) only, no keys
         settings  = profile.get("settings", {})
-        tip_parts = [f"Provider: {profile['provider']}"]
-        for k, v in settings.items():
-            if any(s in k.lower() for s in ("key", "secret", "token", "password")):
-                continue
-            tip_parts.append(f"{k}: {v}")
-        right_area.setToolTip("\n".join(tip_parts))
+        tip_lines = self._build_display_rows(settings)
+        right_area.setToolTip("\n".join(tip_lines) if tip_lines else profile["name"])
         right_area.mousePressEvent = lambda _: self._toggle()
 
         hdr_row = QHBoxLayout()
@@ -309,25 +306,46 @@ class _ProviderRow(QWidget):
         body_layout.setSpacing(3)
 
         if settings:
-            for k, v in settings.items():
-                is_secret = any(s in k.lower() for s in ("key", "secret", "token", "password"))
-                if is_secret:
-                    display_v = "••••••••"
-                else:
-                    raw = str(v)
-                    # Truncate very long values so they don't force horizontal scroll
-                    display_v = (raw[:60] + "…") if len(raw) > 60 else raw
-                row_lbl = QLabel(
-                    f"<span style='color:{theme.TEXT_MUTED}'>{k}:</span>  {display_v}"
-                )
-                row_lbl.setStyleSheet(f"font-size: 11px; color: {theme.TEXT_PRIMARY};")
-                row_lbl.setWordWrap(True)
-                row_lbl.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
-                body_layout.addWidget(row_lbl)
+            display_rows = self._build_display_rows(settings)
+            if display_rows:
+                for row_text in display_rows:
+                    row_lbl = QLabel(row_text)
+                    row_lbl.setStyleSheet(f"font-size: 11px; color: {theme.TEXT_PRIMARY};")
+                    row_lbl.setWordWrap(True)
+                    row_lbl.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+                    body_layout.addWidget(row_lbl)
+            else:
+                body_layout.addWidget(QLabel("No display settings."))
         else:
             body_layout.addWidget(QLabel("No settings configured."))
 
         outer.addWidget(self._body)
+
+    @staticmethod
+    def _build_display_rows(settings: dict) -> list[str]:
+        """Extract provider + model info from settings for display/tooltip.
+        Handles both simple flat settings and advanced per-role dicts.
+        Skips API keys and other secrets.
+        """
+        rows: list[str] = []
+        for k, v in settings.items():
+            # Skip any plain secret keys at the top level
+            if any(s in k.lower() for s in ("key", "secret", "token", "password")):
+                continue
+            if isinstance(v, dict):
+                # Advanced profile: v is a role config dict with provider/model/api_key
+                sub_provider = v.get("provider", "")
+                sub_model    = v.get("model", "")
+                if sub_provider or sub_model:
+                    parts = [p for p in (sub_provider, sub_model) if p]
+                    rows.append(f"{k}:  {' · '.join(parts)}")
+            else:
+                # Simple key: show as-is (already filtered secrets above)
+                display_v = str(v)
+                if len(display_v) > 60:
+                    display_v = display_v[:60] + "…"
+                rows.append(f"{k}:  {display_v}")
+        return rows
 
     def _toggle(self) -> None:
         self._expanded = not self._expanded
