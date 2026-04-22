@@ -7,12 +7,13 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QFrame, QHBoxLayout, QPushButton, QScrollArea,
+    QFrame, QHBoxLayout, QMenu, QPushButton, QScrollArea,
     QTextEdit, QVBoxLayout, QLabel, QWidget,
 )
 
 from app.ui import theme
 from app.ui.widgets.bubble import ErrorRetryBubble, MessageBubble
+from app.ui.widgets.prompt_pills import PromptPillsBar
 
 
 class ChatPanel(QWidget):
@@ -24,6 +25,8 @@ class ChatPanel(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._is_busy = False
+        self._fork_enabled = False   # set by show_fork_button()
+        self._pills_user_hidden = False  # user toggled bar off via ⋮ menu
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(10)
@@ -42,6 +45,11 @@ class ChatPanel(QWidget):
 
         self._scroll.setWidget(self._bubble_container)
         layout.addWidget(self._scroll, 1)
+
+        # ── Prompt pills bar ──────────────────────────────────────────
+        self._pills = PromptPillsBar()
+        self._pills.prompt_selected.connect(self._on_pill_selected)
+        layout.addWidget(self._pills)
 
         # ── Typing indicator ──────────────────────────────────────────
         self._typing = QLabel("Agent is thinking…")
@@ -114,6 +122,11 @@ class ChatPanel(QWidget):
                 )
         QTimer.singleShot(80, self._scroll_to_last_user)
 
+    def load_prompts(self, workspace_id: str) -> None:
+        """Reload quick-prompt pills for the given workspace."""
+        self._pills_user_hidden = False   # reset per-workspace
+        self._pills.load(workspace_id)
+
     def set_workspace_context(self, workspace: dict | None, session_count: int) -> None:
         return
 
@@ -158,10 +171,58 @@ class ChatPanel(QWidget):
         self._input.setReadOnly(busy)
 
     def show_fork_button(self, visible: bool) -> None:
-        """Show/hide the fork button (visible when a session with messages is active)."""
-        self._fork_btn.setVisible(visible)
+        """Track whether the Copy to workspace action should be enabled."""
+        self._fork_enabled = visible
 
-    # ── Internals ─────────────────────────────────────────────────────
+    # ── Internals ───────────────────────────────────────────────────
+
+    def _show_kebab_menu(self) -> None:
+        menu = QMenu(self)
+
+        # ── Prompt actions ──────────────────────────────────────────
+        add_act = menu.addAction("✚  Add quick-prompt…")
+        if self._pills.has_prompts():
+            if self._pills_user_hidden:
+                toggle_act = menu.addAction("📌  Show prompt bar")
+            else:
+                toggle_act = menu.addAction("✕  Hide prompt bar")
+        else:
+            toggle_act = None
+
+        # ── Session actions ──────────────────────────────────────────
+        if self._fork_enabled:
+            menu.addSeparator()
+            fork_act = menu.addAction("③  Copy to workspace…")
+        else:
+            fork_act = None
+
+        chosen = menu.exec(self._kebab_btn.mapToGlobal(
+            self._kebab_btn.rect().bottomLeft()
+        ))
+
+        if chosen == add_act:
+            self._pills.open_add_dialog()
+        elif toggle_act and chosen == toggle_act:
+            self._pills_user_hidden = not self._pills_user_hidden
+            if not self._pills_user_hidden:
+                self._pills.setVisible(self._pills.has_prompts())
+            else:
+                self._pills.hide()
+        elif fork_act and chosen == fork_act:
+            self.fork_requested.emit("")
+
+    def _on_pill_selected(self, text: str) -> None:
+        """Insert pill text into the composer (append if composer already has content)."""
+        current = self._input.toPlainText()
+        if current.strip():
+            self._input.setPlainText(current.rstrip() + "\n" + text)
+        else:
+            self._input.setPlainText(text)
+        self._input.setFocus()
+        # Move cursor to end
+        cursor = self._input.textCursor()
+        cursor.movePosition(cursor.MoveOperation.End)
+        self._input.setTextCursor(cursor)
 
     def _send(self) -> None:
         if self._is_busy:
@@ -192,5 +253,4 @@ class ChatPanel(QWidget):
         pos_y = last_user_widget.mapTo(self._bubble_container, last_user_widget.rect().topLeft()).y()
         self._scroll.verticalScrollBar().setValue(max(0, pos_y - 12))
 
-    def _on_fork_clicked(self) -> None:
-        self.fork_requested.emit("")
+    # _on_fork_clicked removed — fork is now triggered from _show_kebab_menu

@@ -148,6 +148,20 @@ def init_db() -> None:
             conn.execute("ALTER TABLE workspaces ADD COLUMN profile_id TEXT")
         except sqlite3.OperationalError:
             pass  # already exists
+        # Prompt templates (per-workspace or global when workspace_id IS NULL)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS prompt_templates (
+                id           TEXT PRIMARY KEY,
+                workspace_id TEXT,
+                text         TEXT NOT NULL,
+                sort_order   INTEGER NOT NULL DEFAULT 0,
+                created_at   TEXT NOT NULL
+            )
+        """)
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_prompt_templates_workspace
+            ON prompt_templates(workspace_id, sort_order)
+        """)
         conn.commit()
 
 
@@ -602,6 +616,54 @@ def get_usage_stats() -> dict:
         "per_workspace": per_workspace,
         "total_runs":    total_runs,
     }
+
+
+# ── Prompt templates ──────────────────────────────────────────────────────────
+
+def list_prompts(workspace_id: str) -> list[dict]:
+    """Return prompts for *workspace_id* plus global (workspace_id IS NULL) prompts."""
+    with _connect() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, workspace_id, text, sort_order, created_at
+            FROM prompt_templates
+            WHERE workspace_id=? OR workspace_id IS NULL
+            ORDER BY workspace_id NULLS LAST, sort_order, created_at
+            """,
+            (workspace_id,),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def create_prompt(text: str, workspace_id: str | None = None) -> str:
+    """Insert a new prompt template. Pass *workspace_id=None* for a global prompt."""
+    prompt_id = str(uuid.uuid4())
+    with _connect() as conn:
+        max_row = conn.execute(
+            "SELECT COALESCE(MAX(sort_order),0) FROM prompt_templates WHERE workspace_id IS ?",
+            (workspace_id,),
+        ).fetchone()[0]
+        conn.execute(
+            "INSERT INTO prompt_templates (id, workspace_id, text, sort_order, created_at) VALUES (?,?,?,?,?)",
+            (prompt_id, workspace_id, text.strip(), max_row + 1, _now()),
+        )
+        conn.commit()
+    return prompt_id
+
+
+def delete_prompt(prompt_id: str) -> None:
+    with _connect() as conn:
+        conn.execute("DELETE FROM prompt_templates WHERE id=?", (prompt_id,))
+        conn.commit()
+
+
+def update_prompt(prompt_id: str, text: str) -> None:
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE prompt_templates SET text=? WHERE id=?",
+            (text.strip(), prompt_id),
+        )
+        conn.commit()
 
 
 def create_test_run(name: str, config: dict) -> str:

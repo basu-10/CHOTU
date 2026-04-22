@@ -330,6 +330,7 @@ class MainWindow(QMainWindow):
         self._content_stack.setCurrentWidget(self._main_splitter)
         self._ws_tab_bar.set_view_mode("workspace")
         self._sidebar.refresh(workspace_id)
+        self._chat_panel.load_prompts(workspace_id)
         sessions = db.list_sessions(workspace_id)
         self._chat_panel.set_workspace_context(db.get_workspace(workspace_id), len(sessions))
         if sessions:

@@ -522,6 +522,57 @@ QPushButton#send_btn:disabled {{
     background-color: {btn_dis};
     color: {muted};
 }}
+QPushButton#prompt_pill {{
+    background-color: {bg_lt};
+    border: 1px solid {border};
+    border-radius: 12px;
+    color: {txt};
+    font-size: 11px;
+    padding: 3px 10px;
+}}
+QPushButton#prompt_pill:hover {{
+    background-color: {acc};
+    border-color: {acc};
+    color: #ffffff;
+}}
+QPushButton#prompt_pill_global {{
+    background-color: {bg_lt};
+    border: 1px solid {acc};
+    border-radius: 12px;
+    color: {muted};
+    font-size: 11px;
+    padding: 3px 10px;
+}}
+QPushButton#prompt_pill_global:hover {{
+    background-color: {acc};
+    border-color: {acc};
+    color: #ffffff;
+}}
+QPushButton#prompt_pill_add {{
+    background-color: transparent;
+    border: 1px dashed {border};
+    border-radius: 14px;
+    color: {muted};
+    font-size: 14px;
+    font-weight: 600;
+}}
+QPushButton#prompt_pill_add:hover {{
+    border-color: {acc};
+    color: {acc};
+}}
+QPushButton#kebab_btn {{
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    color: {muted};
+    font-size: 18px;
+    font-weight: 700;
+    padding: 0;
+}}
+QPushButton#kebab_btn:hover {{
+    background-color: {bg_lt};
+    color: {txt};
+}}
 QLabel#section_label {{
     color: {sec_lbl};
     font-size: 10px;
