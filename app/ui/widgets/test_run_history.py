@@ -23,6 +23,8 @@ import app.core.database as db
 from app.core.config import get_save_dir
 from app.ui import theme
 from app.ui.widgets.auto_text_browser import AutoTextBrowser
+from app.ui.widgets.step_widget import StepWidget
+from app.agent.models import AgentStep
 
 
 _STATUS_COLORS = {
@@ -275,19 +277,31 @@ class _CellRow(QFrame):
         body_layout.setContentsMargins(16, 4, 8, 8)
         body_layout.setSpacing(4)
 
+        steps = cell.get("steps") or []
+        if steps:
+            for s in steps:
+                step = AgentStep(
+                    kind=s.get("kind", "thinking"),
+                    label=s.get("label", ""),
+                    detail=s.get("detail", ""),
+                    meta=s.get("meta"),
+                )
+                body_layout.addWidget(StepWidget(step))
+
         answer = cell.get("final_answer") or ""
         error  = cell.get("error") or ""
         if answer.strip():
+            import re
+            normalised = re.sub(r'<br\s*/?>', '\n', answer, flags=re.IGNORECASE)
             ans_box = AutoTextBrowser()
-            ans_box.setMaximumHeight(180)
-            ans_box.setMarkdown(answer)
+            ans_box.setMarkdown(normalised)
             body_layout.addWidget(ans_box)
         if error:
             err_lbl = QLabel(f"Error: {error}")
             err_lbl.setWordWrap(True)
             err_lbl.setStyleSheet("color: #ef4444; font-size: 11px;")
             body_layout.addWidget(err_lbl)
-        if not answer.strip() and not error:
+        if not steps and not answer.strip() and not error:
             body_layout.addWidget(QLabel("No output recorded."))
 
         outer.addWidget(self._body)

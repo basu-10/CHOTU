@@ -58536,3 +58536,1773 @@ During task with name 'planner_node' and id '0e97e793-258a-99a5-228c-94fd2959d5c
 2026-04-22 17:17:55.805  [MainThread/1832]  DEBUG    HEARTBEAT  main-thread alive
 2026-04-22 17:17:57.820  [MainThread/1832]  DEBUG    HEARTBEAT  main-thread alive
 2026-04-22 17:17:59.812  [MainThread/1832]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:31.024  [MainThread/37256]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:18:31.024  [MainThread/37256]  INFO       MainWindow.__init__ complete
+2026-04-22 17:18:31.024  [MainThread/37256]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:18:33.024  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:35.017  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:37.017  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:39.015  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:41.030  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:43.032  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:45.033  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:47.033  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:49.035  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:51.037  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:53.035  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:55.034  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:57.043  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:18:59.037  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:01.038  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:03.038  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:05.033  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:07.041  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:09.039  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:11.042  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:13.032  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:14.231  [MainThread/37256]  INFO     TestPage: starting run 'Test Run 3 - afer subscription taken' — 4 provider(s), 1 quer(ies)
+2026-04-22 17:19:14.259  [MainThread/37256]  INFO     TestRunner: starting run 'Test Run 3 - afer subscription taken' — 4 provider(s), 1 quer(ies), 8 tool(s), max_rpm=10
+2026-04-22 17:19:14.259  [MainThread/37256]  DEBUG    TestRunner: profile_ids=['32686609-537d-4032-8ba6-b909daae83a9', '8cbaddaa-a61f-497e-8e0f-46dd030c50cd', '2e5b9414-9660-4233-8e18-70a5f275a1b1', '3ba9fbd0-5003-486d-9a91-8028527c727e']
+2026-04-22 17:19:14.260  [MainThread/37256]  DEBUG    TestRunner: tool_ids=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:19:14.260  [MainThread/37256]  DEBUG    TestRunner: queries=[{'text': 'ywhat is the nearest railway station? im in nagerbazar, kolkata', 'kind': 'standalone'}]
+2026-04-22 17:19:14.261  [MainThread/37256]  INFO     TestRunner: db run_id=b7da9ed7-f186-4976-a32f-da84211f4796
+2026-04-22 17:19:14.270  [MainThread/37256]  INFO     TestRunner: provider 'test nvidia(works)' (32686609-537d-4032-8ba6-b909daae83a9) — 1 cell(s) to run
+2026-04-22 17:19:14.271  [MainThread/37256]  DEBUG    TestRunner: shadow workspace_id=6834ae79-1344-49c1-a367-255ff419e49c for provider=32686609-537d-4032-8ba6-b909daae83a9
+2026-04-22 17:19:14.271  [MainThread/37256]  INFO     TestRunner: cell ac6f9890-d27b-4f5f-8362-75145051fa28 — provider='test nvidia(works)' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:19:14.273  [MainThread/37256]  DEBUG    TestRunner: cell ac6f9890-d27b-4f5f-8362-75145051fa28 new session_id=76f3eeb8-3166-4655-ac70-866dc3959858
+2026-04-22 17:19:14.311  [Dummy-1/32228]  INFO     Research graph compiled and checkpointer initialised
+2026-04-22 17:19:14.317  [Dummy-1/32228]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:19:14.317  [Dummy-1/32228]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:19:15.038  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:15.153  [Dummy-1/32228]  INFO     planner_node: trying model 'nvidia/nemotron-3-super-120b-a12b:free'
+2026-04-22 17:19:17.060  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:19.048  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:21.052  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:23.053  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:25.060  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:27.046  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:29.060  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:30.705  [Dummy-1/32228]  INFO     planner_node: plan obtained from model 'nvidia/nemotron-3-super-120b-a12b:free'
+2026-04-22 17:19:30.705  [Dummy-1/32228]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:19:30.709  [Dummy-1/32228]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station Nagerbazar Kolkata'}
+2026-04-22 17:19:30.710  [MainThread/37256]  DEBUG    TestRunner: cell ac6f9890-d27b-4f5f-8362-75145051fa28 step [thinking] Planning: web_search
+2026-04-22 17:19:30.724  [MainThread/37256]  DEBUG    TestRunner: cell ac6f9890-d27b-4f5f-8362-75145051fa28 step [tool_call] Calling: web_search
+2026-04-22 17:19:31.049  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:33.047  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:34.840  [Dummy-1/32228]  INFO     tool_executor: web_search returned 1834 chars
+2026-04-22 17:19:34.841  [Dummy-1/32228]  INFO     synthesizer_node: context ~572 tokens  (system_prompt=70, conv_history=15, tool_results=487)
+2026-04-22 17:19:34.841  [MainThread/37256]  DEBUG    TestRunner: cell ac6f9890-d27b-4f5f-8362-75145051fa28 step [tool_result] Tool result
+2026-04-22 17:19:34.841  [Dummy-1/32228]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:19:35.056  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:37.051  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:39.047  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:40.454  [Dummy-1/32228]  INFO     synthesizer_node: got answer (36 chars) from nvidia/nemotron-3-super-120b-a12b:free
+2026-04-22 17:19:40.463  [MainThread/37256]  DEBUG    TestRunner: cell ac6f9890-d27b-4f5f-8362-75145051fa28 step [answer] Answer
+2026-04-22 17:19:40.470  [Dummy-1/32228]  INFO     stream_agent: session=76f3eeb8 done in 26.1s, 4 steps
+2026-04-22 17:19:40.475  [MainThread/37256]  INFO     TestRunner: cell ac6f9890-d27b-4f5f-8362-75145051fa28 DONE — latency=26.15s steps=4 answer_len=36
+2026-04-22 17:19:40.479  [MainThread/37256]  INFO     TestRunner: provider '🔧 Multi-Tool — Best' (8cbaddaa-a61f-497e-8e0f-46dd030c50cd) — 1 cell(s) to run
+2026-04-22 17:19:40.481  [MainThread/37256]  DEBUG    TestRunner: shadow workspace_id=3015e57b-60f1-44f3-b90b-93681991cf46 for provider=8cbaddaa-a61f-497e-8e0f-46dd030c50cd
+2026-04-22 17:19:40.481  [MainThread/37256]  INFO     TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba — provider='🔧 Multi-Tool — Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:19:40.483  [MainThread/37256]  DEBUG    TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba new session_id=fea2539a-2f94-403e-a4ff-7ec0156d6156
+2026-04-22 17:19:40.499  [Dummy-2/38808]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:19:40.499  [Dummy-2/38808]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:19:40.507  [Dummy-2/38808]  INFO     planner_node: trying model 'nousresearch/hermes-3-llama-3.1-405b'
+2026-04-22 17:19:41.052  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:43.054  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:45.072  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:46.470  [Dummy-2/38808]  INFO     planner_node: plan obtained from model 'nousresearch/hermes-3-llama-3.1-405b'
+2026-04-22 17:19:46.470  [Dummy-2/38808]  INFO     planner_node: plan has 2 tool calls: ['web_search', 'wiki_search']
+2026-04-22 17:19:46.474  [ThreadPoolExecutor-4_0/30292]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar, Kolkata'}
+2026-04-22 17:19:46.475  [ThreadPoolExecutor-4_3/36780]  INFO     tool_executor: running wiki_search with args={'query': 'Kolkata railway stations'}
+2026-04-22 17:19:46.475  [MainThread/37256]  DEBUG    TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba step [thinking] Planning: web_search, wiki_search
+2026-04-22 17:19:46.487  [MainThread/37256]  DEBUG    TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba step [tool_call] Calling: web_search
+2026-04-22 17:19:46.493  [MainThread/37256]  DEBUG    TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba step [tool_call] Calling: wiki_search
+2026-04-22 17:19:47.077  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:49.063  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:50.013  [ThreadPoolExecutor-4_3/36780]  INFO     tool_executor: wiki_search returned 312 chars
+2026-04-22 17:19:50.014  [MainThread/37256]  DEBUG    TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba step [tool_result] Tool result
+2026-04-22 17:19:51.089  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:51.493  [ThreadPoolExecutor-4_0/30292]  INFO     tool_executor: web_search returned 1043 chars
+2026-04-22 17:19:51.495  [Dummy-2/38808]  INFO     synthesizer_node: context ~457 tokens  (system_prompt=70, conv_history=15, tool_results=372)
+2026-04-22 17:19:51.496  [MainThread/37256]  DEBUG    TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba step [tool_result] Tool result
+2026-04-22 17:19:51.496  [Dummy-2/38808]  INFO     synthesizer_node: calling synthesis LLM, 2 tool results
+2026-04-22 17:19:53.077  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:55.078  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:57.108  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:59.095  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:19:59.949  [Dummy-2/38808]  INFO     synthesizer_node: got answer (1258 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:19:59.958  [MainThread/37256]  DEBUG    TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba step [answer] Answer
+2026-04-22 17:19:59.965  [Dummy-2/38808]  INFO     stream_agent: session=fea2539a done in 19.5s, 6 steps
+2026-04-22 17:19:59.969  [MainThread/37256]  INFO     TestRunner: cell 3fd8866d-cf40-4fd1-968b-092500218fba DONE — latency=19.46s steps=6 answer_len=1258
+2026-04-22 17:19:59.977  [MainThread/37256]  INFO     TestRunner: provider '🔧 Multi-Tool — 2nd Best' (2e5b9414-9660-4233-8e18-70a5f275a1b1) — 1 cell(s) to run
+2026-04-22 17:19:59.979  [MainThread/37256]  DEBUG    TestRunner: shadow workspace_id=71345bd1-d02b-424f-ba8a-e624f30336bd for provider=2e5b9414-9660-4233-8e18-70a5f275a1b1
+2026-04-22 17:19:59.979  [MainThread/37256]  INFO     TestRunner: cell a3f6bc1e-e5e5-47fb-817b-5f8af03d75a5 — provider='🔧 Multi-Tool — 2nd Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:19:59.981  [MainThread/37256]  DEBUG    TestRunner: cell a3f6bc1e-e5e5-47fb-817b-5f8af03d75a5 new session_id=80b73bff-cee5-435c-a34e-68b360cb7319
+2026-04-22 17:19:59.998  [Dummy-3/25908]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:19:59.998  [Dummy-3/25908]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:20:00.010  [Dummy-3/25908]  INFO     planner_node: trying model 'qwen/qwen3-coder'
+2026-04-22 17:20:01.106  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:03.105  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:03.390  [Dummy-3/25908]  INFO     planner_node: plan obtained from model 'qwen/qwen3-coder'
+2026-04-22 17:20:03.390  [Dummy-3/25908]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:20:03.393  [Dummy-3/25908]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:20:03.393  [MainThread/37256]  DEBUG    TestRunner: cell a3f6bc1e-e5e5-47fb-817b-5f8af03d75a5 step [thinking] Planning: web_search
+2026-04-22 17:20:03.403  [MainThread/37256]  DEBUG    TestRunner: cell a3f6bc1e-e5e5-47fb-817b-5f8af03d75a5 step [tool_call] Calling: web_search
+2026-04-22 17:20:05.107  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:07.107  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:08.412  [Dummy-3/25908]  INFO     tool_executor: web_search returned 1407 chars
+2026-04-22 17:20:08.413  [Dummy-3/25908]  INFO     synthesizer_node: context ~465 tokens  (system_prompt=70, conv_history=15, tool_results=380)
+2026-04-22 17:20:08.414  [MainThread/37256]  DEBUG    TestRunner: cell a3f6bc1e-e5e5-47fb-817b-5f8af03d75a5 step [tool_result] Tool result
+2026-04-22 17:20:08.414  [Dummy-3/25908]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:20:09.109  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:11.138  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:13.153  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:15.142  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:17.140  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:19.140  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:21.144  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:23.144  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:25.145  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:27.147  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:29.148  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:31.165  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:33.165  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:35.157  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:37.161  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:37.254  [Dummy-3/25908]  INFO     synthesizer_node: got answer (1334 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:20:37.263  [MainThread/37256]  DEBUG    TestRunner: cell a3f6bc1e-e5e5-47fb-817b-5f8af03d75a5 step [answer] Answer
+2026-04-22 17:20:37.272  [Dummy-3/25908]  INFO     stream_agent: session=80b73bff done in 37.3s, 4 steps
+2026-04-22 17:20:37.277  [MainThread/37256]  INFO     TestRunner: cell a3f6bc1e-e5e5-47fb-817b-5f8af03d75a5 DONE — latency=37.27s steps=4 answer_len=1334
+2026-04-22 17:20:37.284  [MainThread/37256]  INFO     TestRunner: provider '🔧 Multi-Tool — Fastest' (3ba9fbd0-5003-486d-9a91-8028527c727e) — 1 cell(s) to run
+2026-04-22 17:20:37.286  [MainThread/37256]  DEBUG    TestRunner: shadow workspace_id=214dc0bb-80c1-49b9-9491-f6a91675f633 for provider=3ba9fbd0-5003-486d-9a91-8028527c727e
+2026-04-22 17:20:37.286  [MainThread/37256]  INFO     TestRunner: cell 17bf1add-997c-4c28-92c9-8b166e3d4432 — provider='🔧 Multi-Tool — Fastest' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:20:37.287  [MainThread/37256]  DEBUG    TestRunner: cell 17bf1add-997c-4c28-92c9-8b166e3d4432 new session_id=d265551b-7074-4268-9b4a-8a5be6063b22
+2026-04-22 17:20:37.303  [Dummy-4/33072]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:20:37.305  [Dummy-4/33072]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:20:37.316  [Dummy-4/33072]  INFO     planner_node: trying model 'meta-llama/llama-3.3-70b-instruct'
+2026-04-22 17:20:39.165  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:39.225  [Dummy-4/33072]  INFO     planner_node: plan obtained from model 'meta-llama/llama-3.3-70b-instruct'
+2026-04-22 17:20:39.225  [Dummy-4/33072]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:20:39.229  [Dummy-4/33072]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:20:39.229  [MainThread/37256]  DEBUG    TestRunner: cell 17bf1add-997c-4c28-92c9-8b166e3d4432 step [thinking] Planning: web_search
+2026-04-22 17:20:39.237  [MainThread/37256]  DEBUG    TestRunner: cell 17bf1add-997c-4c28-92c9-8b166e3d4432 step [tool_call] Calling: web_search
+2026-04-22 17:20:41.182  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:43.183  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:44.379  [Dummy-4/33072]  INFO     tool_executor: web_search returned 1688 chars
+2026-04-22 17:20:44.380  [Dummy-4/33072]  INFO     synthesizer_node: context ~536 tokens  (system_prompt=70, conv_history=15, tool_results=451)
+2026-04-22 17:20:44.381  [MainThread/37256]  DEBUG    TestRunner: cell 17bf1add-997c-4c28-92c9-8b166e3d4432 step [tool_result] Tool result
+2026-04-22 17:20:44.381  [Dummy-4/33072]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:20:45.184  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:47.202  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:49.200  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:51.191  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:52.322  [Dummy-4/33072]  INFO     synthesizer_node: got answer (1695 chars) from google/gemma-3-27b-it
+2026-04-22 17:20:52.331  [MainThread/37256]  DEBUG    TestRunner: cell 17bf1add-997c-4c28-92c9-8b166e3d4432 step [answer] Answer
+2026-04-22 17:20:52.338  [Dummy-4/33072]  INFO     stream_agent: session=d265551b done in 15.0s, 4 steps
+2026-04-22 17:20:52.343  [MainThread/37256]  INFO     TestRunner: cell 17bf1add-997c-4c28-92c9-8b166e3d4432 DONE — latency=15.03s steps=4 answer_len=1695
+2026-04-22 17:20:52.353  [MainThread/37256]  INFO     TestRunner: run b7da9ed7-f186-4976-a32f-da84211f4796 finalising (stop_flag=False)
+2026-04-22 17:20:52.361  [MainThread/37256]  INFO     TestRunner: run b7da9ed7-f186-4976-a32f-da84211f4796 FINISHED
+2026-04-22 17:20:53.191  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:55.190  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:57.204  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:20:59.208  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:01.207  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:03.215  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:05.209  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:07.208  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:09.212  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:11.217  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:13.205  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:15.205  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:17.208  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:19.203  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:21.204  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:23.210  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:25.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:27.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:29.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:31.226  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:33.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:35.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:37.227  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:39.258  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:41.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:43.226  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:45.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:47.225  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:49.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:51.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:53.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:55.234  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:57.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:21:59.232  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:01.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:03.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:05.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:07.229  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:09.225  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:11.226  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:13.230  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:15.228  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:17.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:19.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:21.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:23.225  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:25.231  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:27.228  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:29.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:31.229  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:33.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:35.225  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:37.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:39.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:41.231  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:43.233  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:45.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:47.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:49.230  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:51.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:53.226  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:55.235  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:57.218  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:22:59.226  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:01.228  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:03.229  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:05.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:07.224  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:09.224  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:11.218  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:13.233  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:15.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:17.225  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:19.226  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:21.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:23.228  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:25.233  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:27.229  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:29.228  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:31.235  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:33.227  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:35.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:37.225  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:39.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:41.230  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:43.232  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:45.230  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:47.232  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:49.226  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:51.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:53.232  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:55.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:57.231  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:23:59.231  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:01.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:03.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:05.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:07.224  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:09.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:11.221  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:13.233  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:15.232  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:17.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:19.224  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:21.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:23.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:25.231  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:27.230  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:29.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:31.227  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:33.219  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:35.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:37.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:39.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:41.223  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:43.224  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:45.220  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:47.227  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:49.222  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:51.218  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:53.224  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:55.735  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:57.234  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:24:59.235  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:01.246  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:03.236  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:05.235  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:07.244  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:09.245  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:11.275  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:13.239  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:15.235  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:17.241  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:19.238  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:21.245  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:23.234  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:25.238  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:27.235  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:29.237  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:31.242  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:33.242  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:35.242  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:37.245  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:39.235  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:41.243  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:43.244  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:45.246  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:47.264  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:49.258  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:51.260  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:53.256  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:55.253  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:57.258  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:25:59.250  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:01.266  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:03.255  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:05.262  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:07.257  [MainThread/37256]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:15.139  [MainThread/25736]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:26:15.139  [MainThread/25736]  INFO       MainWindow.__init__ complete
+2026-04-22 17:26:15.139  [MainThread/25736]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:26:17.158  [MainThread/25736]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:26:17.159  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.164  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.167  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.167  [MainThread/25736]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:26:17.167  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.167  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.170  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.171  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.172  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.172  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.172  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.175  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.176  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.177  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.177  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.177  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.179  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.181  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.181  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.182  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.182  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.184  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.185  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.186  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.186  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.186  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.188  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.190  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.190  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.190  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.190  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.193  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.194  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.195  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.195  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.195  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.199  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.200  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.201  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.201  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.201  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.204  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.206  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.206  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.206  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.206  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.209  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.211  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.211  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.212  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.212  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.214  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.216  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.216  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.216  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.216  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.219  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.220  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.221  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.221  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.221  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.223  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.225  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.226  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.226  [MainThread/25736]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:26:17.226  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.230  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.233  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.234  [MainThread/25736]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:26:17.235  [MainThread/25736]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:26:17.236  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.238  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.240  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.240  [MainThread/25736]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:26:17.240  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.241  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.243  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.245  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.245  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.246  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.246  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.248  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.250  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.250  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.250  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.251  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.253  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.254  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.254  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.254  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.254  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.258  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.259  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.259  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.260  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.260  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.265  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.269  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.269  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.269  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.271  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.280  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.287  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.287  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.287  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.287  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.290  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.292  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.292  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.292  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.292  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.296  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.299  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.299  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.299  [MainThread/25736]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:26:17.300  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.316  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.331  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.332  [MainThread/25736]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:26:17.333  [MainThread/25736]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:26:17.334  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.337  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.339  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.339  [MainThread/25736]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:26:17.339  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.340  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.343  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.344  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.345  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.345  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.345  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.348  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.349  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.350  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.350  [MainThread/25736]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:26:17.350  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.359  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.368  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.368  [MainThread/25736]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:26:17.369  [MainThread/25736]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:26:17.369  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.373  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.375  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.376  [MainThread/25736]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:26:17.376  [MainThread/25736]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:26:17.376  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.379  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.381  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.381  [MainThread/25736]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:26:17.382  [MainThread/25736]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:26:17.382  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.384  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.386  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.386  [MainThread/25736]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:26:17.386  [MainThread/25736]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:26:17.388  [MainThread/25736]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:26:17.391  [MainThread/25736]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:26:17.392  [MainThread/25736]  DEBUG    add_step  appending log html
+2026-04-22 17:26:17.393  [MainThread/25736]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:26:17.394  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:19.127  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:21.126  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:23.126  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:25.144  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:27.149  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:29.142  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:31.174  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:33.162  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:35.159  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:37.173  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:39.175  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:41.193  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:43.220  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:45.212  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:47.205  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:49.203  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:51.205  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:53.207  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:55.209  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:57.588  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:26:59.230  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:01.219  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:03.227  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:05.222  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:07.223  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:09.222  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:11.218  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:13.221  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:15.224  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:17.226  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:19.229  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:21.227  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:23.229  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:25.218  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:27.219  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:29.220  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:31.223  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:33.227  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:35.228  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:37.222  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:39.228  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:41.235  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:43.234  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:45.236  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:47.248  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:49.237  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:51.237  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:53.244  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:55.235  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:57.236  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:27:59.236  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:01.237  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:03.281  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:05.244  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:07.249  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:09.237  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:11.235  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:13.238  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:15.255  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:17.280  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:19.295  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:21.282  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:23.285  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:25.285  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:27.285  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:29.284  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:31.288  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:33.290  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:35.291  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:37.336  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:39.335  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:41.342  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:43.339  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:45.353  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:47.345  [MainThread/25736]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:53.578  [MainThread/36392]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:28:53.578  [MainThread/36392]  INFO       MainWindow.__init__ complete
+2026-04-22 17:28:53.578  [MainThread/36392]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:28:55.627  [MainThread/36392]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:28:55.628  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.634  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.636  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.636  [MainThread/36392]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:28:55.636  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.636  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.639  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.640  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.641  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.641  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.641  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.644  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.646  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.646  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.646  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.647  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.649  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.650  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.651  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.651  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.651  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.653  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.654  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.655  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.655  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.655  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.657  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.658  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.659  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.659  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.659  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.661  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.663  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.664  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.664  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.664  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.666  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.668  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.668  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.668  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.669  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.671  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.672  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.673  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.673  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.673  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.677  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.679  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.679  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.679  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.680  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.682  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.684  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.684  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.684  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.685  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.687  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.689  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.689  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.689  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.689  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.692  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.693  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.694  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.694  [MainThread/36392]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:28:55.694  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.698  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.701  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.701  [MainThread/36392]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:28:55.703  [MainThread/36392]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:28:55.704  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.707  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.708  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.708  [MainThread/36392]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:28:55.709  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.709  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.711  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.713  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.713  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.714  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.714  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.716  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.717  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.718  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.718  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.718  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.720  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.722  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.722  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.722  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.722  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.724  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.725  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.726  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.726  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.726  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.730  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.735  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.735  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.735  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.735  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.742  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.749  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.750  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.750  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.750  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.753  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.754  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.754  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.754  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.755  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.760  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.763  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.764  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.764  [MainThread/36392]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:28:55.764  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.782  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.799  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.799  [MainThread/36392]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:28:55.801  [MainThread/36392]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:28:55.801  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.805  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.808  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.808  [MainThread/36392]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:28:55.808  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.809  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.811  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.813  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.813  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.813  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.814  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.816  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.817  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.818  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.818  [MainThread/36392]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:28:55.818  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.827  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.834  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.835  [MainThread/36392]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:28:55.836  [MainThread/36392]  DEBUG    add_step  kind=thinking  start
+2026-04-22 17:28:55.836  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.840  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.843  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.843  [MainThread/36392]  DEBUG    add_step  done  kind=thinking
+2026-04-22 17:28:55.843  [MainThread/36392]  DEBUG    add_step  kind=tool_call  start
+2026-04-22 17:28:55.844  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.846  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.849  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.849  [MainThread/36392]  DEBUG    add_step  done  kind=tool_call
+2026-04-22 17:28:55.850  [MainThread/36392]  DEBUG    add_step  kind=tool_result  start
+2026-04-22 17:28:55.850  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.852  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.853  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.854  [MainThread/36392]  DEBUG    add_step  done  kind=tool_result
+2026-04-22 17:28:55.854  [MainThread/36392]  DEBUG    add_step  kind=answer  start
+2026-04-22 17:28:55.854  [MainThread/36392]  DEBUG    add_step  creating StepWidget
+2026-04-22 17:28:55.856  [MainThread/36392]  DEBUG    add_step  inserting widget into layout
+2026-04-22 17:28:55.858  [MainThread/36392]  DEBUG    add_step  appending log html
+2026-04-22 17:28:55.859  [MainThread/36392]  DEBUG    add_step  done  kind=answer
+2026-04-22 17:28:55.861  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:57.635  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:28:59.639  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:01.626  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:03.630  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:05.626  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:07.633  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:09.628  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:11.624  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:13.627  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:15.653  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:17.641  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:18.197  [MainThread/36392]  INFO     TestPage: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies)
+2026-04-22 17:29:18.224  [MainThread/36392]  INFO     TestRunner: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies), 8 tool(s), max_rpm=10
+2026-04-22 17:29:18.225  [MainThread/36392]  DEBUG    TestRunner: profile_ids=['3aa0ec57-d73a-4d09-a4c5-61f3b1c143bb', 'ffbe5635-db13-400a-a471-02dfad469885', '32686609-537d-4032-8ba6-b909daae83a9']
+2026-04-22 17:29:18.225  [MainThread/36392]  DEBUG    TestRunner: tool_ids=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:29:18.225  [MainThread/36392]  DEBUG    TestRunner: queries=[{'text': 'ywhat is the nearest railway station? im in nagerbazar, kolkata', 'kind': 'standalone'}]
+2026-04-22 17:29:18.227  [MainThread/36392]  INFO     TestRunner: db run_id=44b4012d-de5d-41a0-8ecc-dde815e2ee7f
+2026-04-22 17:29:18.234  [MainThread/36392]  INFO     TestRunner: provider 'overall best (elephant alpha+ gptoss120B)' (3aa0ec57-d73a-4d09-a4c5-61f3b1c143bb) — 1 cell(s) to run
+2026-04-22 17:29:18.236  [MainThread/36392]  DEBUG    TestRunner: shadow workspace_id=e2c53654-281d-48d5-a8fa-db2622ce2204 for provider=3aa0ec57-d73a-4d09-a4c5-61f3b1c143bb
+2026-04-22 17:29:18.236  [MainThread/36392]  INFO     TestRunner: cell b83875e8-f257-48eb-8d33-93a7813e978b — provider='overall best (elephant alpha+ gptoss120B)' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:29:18.237  [MainThread/36392]  DEBUG    TestRunner: cell b83875e8-f257-48eb-8d33-93a7813e978b new session_id=7aa4d355-1866-4205-8923-bde7ee4bc27d
+2026-04-22 17:29:18.268  [Dummy-1/28044]  INFO     Research graph compiled and checkpointer initialised
+2026-04-22 17:29:18.275  [Dummy-1/28044]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:29:18.275  [Dummy-1/28044]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:29:19.219  [Dummy-1/28044]  INFO     planner_node: trying model 'openrouter/elephant-alpha'
+2026-04-22 17:29:19.647  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:20.220  [Dummy-1/28044]  ERROR    planner_node: model 'openrouter/elephant-alpha' failed: Error code: 404 - {'error': {'message': 'Elephant Alpha was a stealth model revealed on April 21st as Ling-2.6-flash. Find it here: https://openrouter.ai/inclusionai/ling-2.6-flash:free', 'code': 404}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-22 17:29:20.221  [Dummy-1/28044]  INFO     planner_node: trying model 'minimax/minimax-m2.5'
+2026-04-22 17:29:21.651  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:23.641  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:25.644  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:26.891  [Dummy-1/28044]  INFO     planner_node: plan obtained from model 'minimax/minimax-m2.5'
+2026-04-22 17:29:26.891  [Dummy-1/28044]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:29:26.895  [Dummy-1/28044]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:29:26.895  [MainThread/36392]  DEBUG    TestRunner: cell b83875e8-f257-48eb-8d33-93a7813e978b step [thinking] Planning: web_search
+2026-04-22 17:29:26.904  [MainThread/36392]  DEBUG    TestRunner: cell b83875e8-f257-48eb-8d33-93a7813e978b step [tool_call] Calling: web_search
+2026-04-22 17:29:27.648  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:29.665  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:31.669  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:31.938  [Dummy-1/28044]  INFO     tool_executor: web_search returned 1407 chars
+2026-04-22 17:29:31.940  [Dummy-1/28044]  INFO     synthesizer_node: context ~465 tokens  (system_prompt=70, conv_history=15, tool_results=380)
+2026-04-22 17:29:31.941  [MainThread/36392]  DEBUG    TestRunner: cell b83875e8-f257-48eb-8d33-93a7813e978b step [tool_result] Tool result
+2026-04-22 17:29:31.941  [Dummy-1/28044]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:29:33.664  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:35.678  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:37.693  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:38.893  [Dummy-1/28044]  INFO     synthesizer_node: got answer (4446 chars) from openai/gpt-oss-120b
+2026-04-22 17:29:38.902  [MainThread/36392]  DEBUG    TestRunner: cell b83875e8-f257-48eb-8d33-93a7813e978b step [answer] Answer
+2026-04-22 17:29:38.913  [Dummy-1/28044]  INFO     stream_agent: session=7aa4d355 done in 20.6s, 4 steps
+2026-04-22 17:29:38.932  [MainThread/36392]  INFO     TestRunner: cell b83875e8-f257-48eb-8d33-93a7813e978b DONE — latency=20.63s steps=4 answer_len=4446
+2026-04-22 17:29:38.943  [MainThread/36392]  INFO     TestRunner: provider 'nvidia nemotron 30b for all tasks' (ffbe5635-db13-400a-a471-02dfad469885) — 1 cell(s) to run
+2026-04-22 17:29:38.946  [MainThread/36392]  DEBUG    TestRunner: shadow workspace_id=a9e51520-1a0c-4293-84cc-d9f1e0c06c80 for provider=ffbe5635-db13-400a-a471-02dfad469885
+2026-04-22 17:29:38.946  [MainThread/36392]  INFO     TestRunner: cell 2497f041-cc79-49ac-98e8-b905e0e6ee0e — provider='nvidia nemotron 30b for all tasks' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:29:38.948  [MainThread/36392]  DEBUG    TestRunner: cell 2497f041-cc79-49ac-98e8-b905e0e6ee0e new session_id=26a3c5e4-2aad-43ec-8674-7e8894a9586d
+2026-04-22 17:29:38.975  [Dummy-2/38204]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:29:38.975  [Dummy-2/38204]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:29:38.980  [Dummy-2/38204]  INFO     planner_node: trying model 'nvidia/nemotron-3-nano-30b-a3b'
+2026-04-22 17:29:39.695  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:40.273  [Dummy-2/38204]  ERROR    planner_node: model 'nvidia/nemotron-3-nano-30b-a3b' failed: Error code: 405 - {'error': {'message': 'Provider returned error', 'code': 405, 'metadata': {'raw': '{"detail":"json_schema response format is not supported for model: nvidia/Nemotron-3-Nano-30B-A3B"}', 'provider_name': 'DeepInfra', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-22 17:29:40.280  [Dummy-2/38204]  ERROR    stream_agent: unhandled exception: Planning LLM failed on all configured models. Last error: Error code: 405 - {'error': {'message': 'Provider returned error', 'code': 405, 'metadata': {'raw': '{"detail":"json_schema response format is not supported for model: nvidia/Nemotron-3-Nano-30B-A3B"}', 'provider_name': 'DeepInfra', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+Traceback (most recent call last):
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\worker.py", line 70, in _run_sync
+    for event in graph.stream(input_state, config, stream_mode="updates"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\main.py", line 2736, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 126, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 656, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\dev_work\llms\building_an_agent\1_with_gui_modular\app\agent\graph.py", line 178, in planner_node
+    raise RuntimeError(
+RuntimeError: Planning LLM failed on all configured models. Last error: Error code: 405 - {'error': {'message': 'Provider returned error', 'code': 405, 'metadata': {'raw': '{"detail":"json_schema response format is not supported for model: nvidia/Nemotron-3-Nano-30B-A3B"}', 'provider_name': 'DeepInfra', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+During task with name 'planner_node' and id 'b3f233c1-052a-1035-7301-219097443008'
+2026-04-22 17:29:40.282  [MainThread/36392]  ERROR    TestRunner: cell 2497f041-cc79-49ac-98e8-b905e0e6ee0e ERROR (stream) — Planning LLM failed on all configured models. Last error: Error code: 405 - {'error': {'message': 'Provider returned error', 'code': 405, 'metadata': {'raw': '{"detail":"json_schema response format is not supported for model: nvidia/Nemotron-3-Nano-30B-A3B"}', 'provider_name': 'DeepInfra', 'is_byok': False}}, 'user_id': 'user_37lcTTXffd97TqZcRetVmvWjAu6'}
+2026-04-22 17:29:40.288  [MainThread/36392]  INFO     TestRunner: provider 'nvidia nemotron 120b for all tasks' (32686609-537d-4032-8ba6-b909daae83a9) — 1 cell(s) to run
+2026-04-22 17:29:40.290  [MainThread/36392]  DEBUG    TestRunner: shadow workspace_id=88d00e32-c000-4cde-b61f-b0331ed6938c for provider=32686609-537d-4032-8ba6-b909daae83a9
+2026-04-22 17:29:41.697  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:43.701  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:44.976  [MainThread/36392]  INFO     TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 — provider='nvidia nemotron 120b for all tasks' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:29:44.983  [MainThread/36392]  DEBUG    TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 new session_id=b3763a4b-2ba8-4683-a534-dfac008ff9b7
+2026-04-22 17:29:45.000  [Dummy-3/32636]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:29:45.000  [Dummy-3/32636]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:29:45.006  [Dummy-3/32636]  INFO     planner_node: trying model 'nvidia/nemotron-3-super-120b-a12b'
+2026-04-22 17:29:45.689  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:47.693  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:49.690  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:51.692  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:53.698  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:55.701  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:57.687  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:29:59.690  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:01.694  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:03.688  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:05.687  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:07.716  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:09.706  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:11.713  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:13.705  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:15.707  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:17.731  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:19.720  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:21.730  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:22.404  [Dummy-3/32636]  INFO     planner_node: plan obtained from model 'nvidia/nemotron-3-super-120b-a12b'
+2026-04-22 17:30:22.404  [Dummy-3/32636]  INFO     planner_node: plan has 2 tool calls: ['web_search', 'wiki_search']
+2026-04-22 17:30:22.409  [ThreadPoolExecutor-7_2/32808]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:30:22.409  [ThreadPoolExecutor-7_3/32864]  INFO     tool_executor: running wiki_search with args={'query': 'Nagerbazar'}
+2026-04-22 17:30:22.411  [MainThread/36392]  DEBUG    TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 step [thinking] Planning: web_search, wiki_search
+2026-04-22 17:30:22.420  [MainThread/36392]  DEBUG    TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 step [tool_call] Calling: web_search
+2026-04-22 17:30:22.424  [MainThread/36392]  DEBUG    TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 step [tool_call] Calling: wiki_search
+2026-04-22 17:30:23.721  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:25.744  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:25.999  [ThreadPoolExecutor-7_3/32864]  INFO     tool_executor: wiki_search returned 274 chars
+2026-04-22 17:30:26.000  [MainThread/36392]  DEBUG    TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 step [tool_result] Tool result
+2026-04-22 17:30:27.430  [ThreadPoolExecutor-7_2/32808]  INFO     tool_executor: web_search returned 1407 chars
+2026-04-22 17:30:27.431  [Dummy-3/32636]  INFO     synthesizer_node: context ~539 tokens  (system_prompt=70, conv_history=15, tool_results=454)
+2026-04-22 17:30:27.431  [MainThread/36392]  DEBUG    TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 step [tool_result] Tool result
+2026-04-22 17:30:27.432  [Dummy-3/32636]  INFO     synthesizer_node: calling synthesis LLM, 2 tool results
+2026-04-22 17:30:27.736  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:29.753  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:31.770  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:33.766  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:35.766  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:37.788  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:39.794  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:41.786  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:43.792  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:45.793  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:47.790  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:49.781  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:51.781  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:53.786  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:55.783  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:57.785  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:30:59.789  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:01.792  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:03.792  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:05.796  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:07.783  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:09.788  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:11.790  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:13.781  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:15.781  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:17.789  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:19.782  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:21.793  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:23.791  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:24.063  [Dummy-3/32636]  INFO     synthesizer_node: got answer (1250 chars) from nvidia/nemotron-3-super-120b-a12b
+2026-04-22 17:31:24.073  [MainThread/36392]  DEBUG    TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 step [answer] Answer
+2026-04-22 17:31:24.083  [Dummy-3/32636]  INFO     stream_agent: session=b3763a4b done in 99.1s, 6 steps
+2026-04-22 17:31:24.089  [MainThread/36392]  INFO     TestRunner: cell 9f263035-4fb0-48ac-a38a-19c2be729814 DONE — latency=99.08s steps=6 answer_len=1250
+2026-04-22 17:31:24.097  [MainThread/36392]  INFO     TestRunner: run 44b4012d-de5d-41a0-8ecc-dde815e2ee7f finalising (stop_flag=False)
+2026-04-22 17:31:24.105  [MainThread/36392]  INFO     TestRunner: run 44b4012d-de5d-41a0-8ecc-dde815e2ee7f FINISHED
+2026-04-22 17:31:25.781  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:27.782  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:29.781  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:31.782  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:33.782  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:35.796  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:37.783  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:39.786  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:41.785  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:43.782  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:45.797  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:47.797  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:49.803  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:51.807  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:53.809  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:55.813  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:57.822  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:31:59.824  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:01.813  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:03.813  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:05.812  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:07.852  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:09.854  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:11.844  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:13.844  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:15.863  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:17.870  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:19.873  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:21.860  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:23.862  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:25.868  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:27.866  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:29.905  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:31.920  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:33.912  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:35.913  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:37.911  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:39.913  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:41.908  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:43.909  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:45.911  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:47.945  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:49.938  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:51.938  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:53.948  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:55.937  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:57.962  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:32:59.953  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:01.955  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:03.953  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:05.963  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:07.959  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:09.961  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:11.962  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:13.967  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:15.981  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:17.968  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:19.983  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:21.970  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:23.986  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:25.991  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:27.991  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:29.997  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:31.995  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:33.985  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:35.987  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:37.984  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:39.986  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:41.984  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:43.985  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:45.984  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:47.984  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:49.988  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:51.991  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:53.985  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:55.995  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:33:58.011  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:00.012  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:02.002  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:04.029  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:06.019  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:08.016  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:10.035  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:12.044  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:14.031  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:16.045  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:18.038  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:20.036  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:22.054  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:24.047  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:26.059  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:28.047  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:30.047  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:32.060  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:34.049  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:36.048  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:38.050  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:40.053  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:42.052  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:44.067  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:46.062  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:48.075  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:50.077  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:52.062  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:54.062  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:56.063  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:34:58.080  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:00.083  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:02.083  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:04.087  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:06.109  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:08.110  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:10.112  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:12.111  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:14.113  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:16.133  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:18.125  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:20.129  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:22.128  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:24.128  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:26.150  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:28.153  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:30.140  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:32.143  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:34.142  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:36.151  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:38.151  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:40.154  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:42.155  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:44.155  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:46.147  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:48.141  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:50.145  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:52.146  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:54.142  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:56.147  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:35:58.179  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:00.183  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:02.185  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:04.176  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:06.179  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:08.174  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:10.191  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:12.196  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:14.214  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:16.203  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:18.215  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:20.203  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:22.203  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:24.212  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:26.215  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:28.218  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:30.235  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:32.232  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:34.230  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:36.225  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:38.219  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:40.223  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:42.229  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:44.229  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:46.222  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:48.227  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:50.224  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:52.224  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:54.225  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:56.223  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:36:58.233  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:00.222  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:02.219  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:04.224  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:06.223  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:08.222  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:10.218  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:12.221  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:14.230  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:16.225  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:18.226  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:20.230  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:22.220  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:24.223  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:26.249  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:28.238  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:30.240  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:32.234  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:34.235  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:36.254  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:38.250  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:40.260  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:42.252  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:44.254  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:46.251  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:48.251  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:50.253  [MainThread/36392]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:37:56.047  [MainThread/32088]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:37:56.047  [MainThread/32088]  INFO       MainWindow.__init__ complete
+2026-04-22 17:37:56.048  [MainThread/32088]  INFO     ────────────────────────────────────────────────────────────────────────
+2026-04-22 17:37:58.048  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:00.068  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:02.075  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:04.063  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:06.076  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:08.070  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:10.075  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:12.079  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:14.088  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:16.081  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:18.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:20.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:22.086  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:24.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:26.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:28.079  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:30.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:32.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:34.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:36.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:38.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:40.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:42.087  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:44.088  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:46.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:48.080  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:50.084  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:52.084  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:54.079  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:56.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:38:58.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:00.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:02.092  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:04.079  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:06.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:08.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:10.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:12.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:14.082  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:16.077  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:18.031  [MainThread/32088]  INFO     TestPage: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies)
+2026-04-22 17:39:18.075  [MainThread/32088]  INFO     TestRunner: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies), 8 tool(s), max_rpm=10
+2026-04-22 17:39:18.076  [MainThread/32088]  DEBUG    TestRunner: profile_ids=['81ed3cd9-68a0-486d-89a1-3d9aba6b6f53', 'a2439852-d09f-4ee4-85ca-801c8300b664', '486345c7-8b81-490b-90ae-f2a2a1411715']
+2026-04-22 17:39:18.076  [MainThread/32088]  DEBUG    TestRunner: tool_ids=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:39:18.076  [MainThread/32088]  DEBUG    TestRunner: queries=[{'text': 'ywhat is the nearest railway station? im in nagerbazar, kolkata', 'kind': 'standalone'}]
+2026-04-22 17:39:18.079  [MainThread/32088]  INFO     TestRunner: db run_id=cb400417-6d31-44af-b73b-2603cd00e2a4
+2026-04-22 17:39:18.090  [MainThread/32088]  INFO     TestRunner: provider '💻 Code — Best' (81ed3cd9-68a0-486d-89a1-3d9aba6b6f53) — 1 cell(s) to run
+2026-04-22 17:39:18.099  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=d70f6523-ab0b-4152-8c81-2522891734f6 for provider=81ed3cd9-68a0-486d-89a1-3d9aba6b6f53
+2026-04-22 17:39:18.119  [MainThread/32088]  INFO     TestRunner: cell 142fd554-a996-43cc-86cb-4fea5f915717 — provider='💻 Code — Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:39:18.121  [MainThread/32088]  DEBUG    TestRunner: cell 142fd554-a996-43cc-86cb-4fea5f915717 new session_id=54e4f7b1-feec-4e24-9782-f5c0e3ab0ec5
+2026-04-22 17:39:18.153  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:18.177  [Dummy-1/31496]  INFO     Research graph compiled and checkpointer initialised
+2026-04-22 17:39:18.187  [Dummy-1/31496]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:39:18.187  [Dummy-1/31496]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:39:19.068  [Dummy-1/31496]  INFO     planner_node: trying model 'qwen/qwen3-coder'
+2026-04-22 17:39:20.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:22.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:22.943  [Dummy-1/31496]  INFO     planner_node: plan obtained from model 'qwen/qwen3-coder'
+2026-04-22 17:39:22.943  [Dummy-1/31496]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:39:22.948  [Dummy-1/31496]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:39:22.948  [MainThread/32088]  DEBUG    TestRunner: cell 142fd554-a996-43cc-86cb-4fea5f915717 step [thinking] Planning: web_search
+2026-04-22 17:39:22.968  [MainThread/32088]  DEBUG    TestRunner: cell 142fd554-a996-43cc-86cb-4fea5f915717 step [tool_call] Calling: web_search
+2026-04-22 17:39:24.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:26.081  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:28.081  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:29.281  [Dummy-1/31496]  INFO     tool_executor: web_search returned 1688 chars
+2026-04-22 17:39:29.283  [Dummy-1/31496]  INFO     synthesizer_node: context ~536 tokens  (system_prompt=70, conv_history=15, tool_results=451)
+2026-04-22 17:39:29.283  [MainThread/32088]  DEBUG    TestRunner: cell 142fd554-a996-43cc-86cb-4fea5f915717 step [tool_result] Tool result
+2026-04-22 17:39:29.283  [Dummy-1/31496]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:39:30.089  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:32.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:34.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:36.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:38.087  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:40.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:42.080  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:44.087  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:45.696  [Dummy-1/31496]  INFO     synthesizer_node: got answer (2627 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:39:45.705  [MainThread/32088]  DEBUG    TestRunner: cell 142fd554-a996-43cc-86cb-4fea5f915717 step [answer] Answer
+2026-04-22 17:39:45.715  [Dummy-1/31496]  INFO     stream_agent: session=54e4f7b1 done in 27.5s, 4 steps
+2026-04-22 17:39:45.722  [MainThread/32088]  INFO     TestRunner: cell 142fd554-a996-43cc-86cb-4fea5f915717 DONE — latency=27.53s steps=4 answer_len=2627
+2026-04-22 17:39:45.736  [MainThread/32088]  INFO     TestRunner: provider '💻 Code — 2nd Best' (a2439852-d09f-4ee4-85ca-801c8300b664) — 1 cell(s) to run
+2026-04-22 17:39:45.737  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=45d33ee6-a633-4bcf-8725-5c670105c9d4 for provider=a2439852-d09f-4ee4-85ca-801c8300b664
+2026-04-22 17:39:45.737  [MainThread/32088]  INFO     TestRunner: cell a23be870-09d7-4c80-8847-79be1ebf43fd — provider='💻 Code — 2nd Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:39:45.739  [MainThread/32088]  DEBUG    TestRunner: cell a23be870-09d7-4c80-8847-79be1ebf43fd new session_id=abd4633a-61f7-4638-91c2-83c9c63b325d
+2026-04-22 17:39:45.757  [Dummy-2/21464]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:39:45.757  [Dummy-2/21464]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:39:45.767  [Dummy-2/21464]  INFO     planner_node: trying model 'minimax/minimax-m2.5'
+2026-04-22 17:39:46.082  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:48.081  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:48.088  [Dummy-2/21464]  INFO     planner_node: plan obtained from model 'minimax/minimax-m2.5'
+2026-04-22 17:39:48.089  [Dummy-2/21464]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:39:48.091  [Dummy-2/21464]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:39:48.091  [MainThread/32088]  DEBUG    TestRunner: cell a23be870-09d7-4c80-8847-79be1ebf43fd step [thinking] Planning: web_search
+2026-04-22 17:39:48.103  [MainThread/32088]  DEBUG    TestRunner: cell a23be870-09d7-4c80-8847-79be1ebf43fd step [tool_call] Calling: web_search
+2026-04-22 17:39:50.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:52.086  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:53.110  [Dummy-2/21464]  INFO     tool_executor: web_search returned 1616 chars
+2026-04-22 17:39:53.112  [Dummy-2/21464]  INFO     synthesizer_node: context ~518 tokens  (system_prompt=70, conv_history=15, tool_results=433)
+2026-04-22 17:39:53.113  [MainThread/32088]  DEBUG    TestRunner: cell a23be870-09d7-4c80-8847-79be1ebf43fd step [tool_result] Tool result
+2026-04-22 17:39:53.113  [Dummy-2/21464]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:39:54.088  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:56.079  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:39:58.080  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:00.084  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:02.087  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:03.176  [Dummy-2/21464]  INFO     synthesizer_node: got answer (1658 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:40:03.184  [MainThread/32088]  DEBUG    TestRunner: cell a23be870-09d7-4c80-8847-79be1ebf43fd step [answer] Answer
+2026-04-22 17:40:03.192  [Dummy-2/21464]  INFO     stream_agent: session=abd4633a done in 17.4s, 4 steps
+2026-04-22 17:40:03.198  [MainThread/32088]  INFO     TestRunner: cell a23be870-09d7-4c80-8847-79be1ebf43fd DONE — latency=17.43s steps=4 answer_len=1658
+2026-04-22 17:40:03.204  [MainThread/32088]  INFO     TestRunner: provider '📊 Presentation — Best' (486345c7-8b81-490b-90ae-f2a2a1411715) — 1 cell(s) to run
+2026-04-22 17:40:03.207  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=d73fff8e-3979-4fd1-aa28-5f52f69ee5ba for provider=486345c7-8b81-490b-90ae-f2a2a1411715
+2026-04-22 17:40:03.207  [MainThread/32088]  INFO     TestRunner: cell eb3d712b-7cff-4914-b6df-07c527586a75 — provider='📊 Presentation — Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:40:03.208  [MainThread/32088]  DEBUG    TestRunner: cell eb3d712b-7cff-4914-b6df-07c527586a75 new session_id=4bc153b0-b140-40af-892f-0302054b9acd
+2026-04-22 17:40:03.225  [Dummy-3/23624]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:40:03.225  [Dummy-3/23624]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:40:03.235  [Dummy-3/23624]  INFO     planner_node: trying model 'nousresearch/hermes-3-llama-3.1-405b'
+2026-04-22 17:40:04.093  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:06.086  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:08.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:10.080  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:10.416  [Dummy-3/23624]  INFO     planner_node: plan obtained from model 'nousresearch/hermes-3-llama-3.1-405b'
+2026-04-22 17:40:10.416  [Dummy-3/23624]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:40:10.418  [Dummy-3/23624]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to nagerbazar, kolkata'}
+2026-04-22 17:40:10.418  [MainThread/32088]  DEBUG    TestRunner: cell eb3d712b-7cff-4914-b6df-07c527586a75 step [thinking] Planning: web_search
+2026-04-22 17:40:10.429  [MainThread/32088]  DEBUG    TestRunner: cell eb3d712b-7cff-4914-b6df-07c527586a75 step [tool_call] Calling: web_search
+2026-04-22 17:40:12.086  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:14.082  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:15.431  [Dummy-3/23624]  INFO     tool_executor: web_search returned 1497 chars
+2026-04-22 17:40:15.433  [Dummy-3/23624]  INFO     synthesizer_node: context ~488 tokens  (system_prompt=70, conv_history=15, tool_results=403)
+2026-04-22 17:40:15.434  [MainThread/32088]  DEBUG    TestRunner: cell eb3d712b-7cff-4914-b6df-07c527586a75 step [tool_result] Tool result
+2026-04-22 17:40:15.434  [Dummy-3/23624]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:40:16.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:18.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:20.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:22.082  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:24.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:26.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:28.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:30.088  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:32.080  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:34.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:36.080  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:38.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:40.087  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:42.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:44.081  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:46.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:48.086  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:48.262  [Dummy-3/23624]  INFO     synthesizer_node: got answer (1128 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:40:48.272  [MainThread/32088]  DEBUG    TestRunner: cell eb3d712b-7cff-4914-b6df-07c527586a75 step [answer] Answer
+2026-04-22 17:40:48.280  [Dummy-3/23624]  INFO     stream_agent: session=4bc153b0 done in 45.0s, 4 steps
+2026-04-22 17:40:48.284  [MainThread/32088]  INFO     TestRunner: cell eb3d712b-7cff-4914-b6df-07c527586a75 DONE — latency=45.05s steps=4 answer_len=1128
+2026-04-22 17:40:48.291  [MainThread/32088]  INFO     TestRunner: run cb400417-6d31-44af-b73b-2603cd00e2a4 finalising (stop_flag=False)
+2026-04-22 17:40:48.297  [MainThread/32088]  INFO     TestRunner: run cb400417-6d31-44af-b73b-2603cd00e2a4 FINISHED
+2026-04-22 17:40:50.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:52.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:54.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:56.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:40:58.085  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:00.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:02.079  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:04.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:06.084  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:08.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:10.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:12.084  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:14.082  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:16.083  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:18.078  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:20.122  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:22.119  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:24.110  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:26.124  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:28.129  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:30.137  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:32.125  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:34.160  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:36.181  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:38.202  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:40.201  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:42.203  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:44.203  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:46.206  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:48.210  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:50.209  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:52.211  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:54.215  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:56.215  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:41:58.203  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:00.204  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:02.209  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:04.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:06.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:08.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:10.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:12.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:14.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:16.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:18.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:20.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:22.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:24.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:26.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:28.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:30.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:32.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:34.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:36.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:38.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:40.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:42.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:44.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:46.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:48.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:50.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:52.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:54.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:56.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:42:58.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:00.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:01.485  [MainThread/32088]  INFO     TestPage: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies)
+2026-04-22 17:43:01.515  [MainThread/32088]  INFO     TestRunner: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies), 8 tool(s), max_rpm=10
+2026-04-22 17:43:01.517  [MainThread/32088]  DEBUG    TestRunner: profile_ids=['81ed3cd9-68a0-486d-89a1-3d9aba6b6f53', 'a2439852-d09f-4ee4-85ca-801c8300b664', '486345c7-8b81-490b-90ae-f2a2a1411715']
+2026-04-22 17:43:01.517  [MainThread/32088]  DEBUG    TestRunner: tool_ids=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:43:01.517  [MainThread/32088]  DEBUG    TestRunner: queries=[{'text': 'ywhat is the nearest railway station? im in nagerbazar, kolkata', 'kind': 'standalone'}]
+2026-04-22 17:43:01.519  [MainThread/32088]  INFO     TestRunner: db run_id=a1d595cc-2d43-4af6-9ab0-5d52cba41d76
+2026-04-22 17:43:01.525  [MainThread/32088]  INFO     TestRunner: provider '💻 Code — Best' (81ed3cd9-68a0-486d-89a1-3d9aba6b6f53) — 1 cell(s) to run
+2026-04-22 17:43:01.527  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=6d2e6784-5acf-487c-9c0d-26bfe7ee1c00 for provider=81ed3cd9-68a0-486d-89a1-3d9aba6b6f53
+2026-04-22 17:43:01.527  [MainThread/32088]  INFO     TestRunner: cell d5192380-ef41-4aa1-9afa-61e875e0a41c — provider='💻 Code — Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:43:01.528  [MainThread/32088]  DEBUG    TestRunner: cell d5192380-ef41-4aa1-9afa-61e875e0a41c new session_id=e7cc9924-f3c1-4edc-80b8-4cd607b11479
+2026-04-22 17:43:01.544  [Dummy-4/20260]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:43:01.544  [Dummy-4/20260]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:43:01.555  [Dummy-4/20260]  INFO     planner_node: trying model 'qwen/qwen3-coder'
+2026-04-22 17:43:02.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:04.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:06.157  [Dummy-4/20260]  INFO     planner_node: plan obtained from model 'qwen/qwen3-coder'
+2026-04-22 17:43:06.157  [Dummy-4/20260]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:43:06.160  [Dummy-4/20260]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar, Kolkata'}
+2026-04-22 17:43:06.160  [MainThread/32088]  DEBUG    TestRunner: cell d5192380-ef41-4aa1-9afa-61e875e0a41c step [thinking] Planning: web_search
+2026-04-22 17:43:06.171  [MainThread/32088]  DEBUG    TestRunner: cell d5192380-ef41-4aa1-9afa-61e875e0a41c step [tool_call] Calling: web_search
+2026-04-22 17:43:06.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:08.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:10.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:11.177  [Dummy-4/20260]  INFO     tool_executor: web_search returned 2511 chars
+2026-04-22 17:43:11.178  [Dummy-4/20260]  INFO     synthesizer_node: context ~741 tokens  (system_prompt=70, conv_history=15, tool_results=656)
+2026-04-22 17:43:11.178  [MainThread/32088]  DEBUG    TestRunner: cell d5192380-ef41-4aa1-9afa-61e875e0a41c step [tool_result] Tool result
+2026-04-22 17:43:11.178  [Dummy-4/20260]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:43:12.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:14.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:16.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:16.739  [Dummy-4/20260]  INFO     synthesizer_node: got answer (2072 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:43:16.748  [MainThread/32088]  DEBUG    TestRunner: cell d5192380-ef41-4aa1-9afa-61e875e0a41c step [answer] Answer
+2026-04-22 17:43:16.757  [Dummy-4/20260]  INFO     stream_agent: session=e7cc9924 done in 15.2s, 4 steps
+2026-04-22 17:43:16.762  [MainThread/32088]  INFO     TestRunner: cell d5192380-ef41-4aa1-9afa-61e875e0a41c DONE — latency=15.21s steps=4 answer_len=2072
+2026-04-22 17:43:16.771  [MainThread/32088]  INFO     TestRunner: provider '💻 Code — 2nd Best' (a2439852-d09f-4ee4-85ca-801c8300b664) — 1 cell(s) to run
+2026-04-22 17:43:16.773  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=4b381b54-6686-46f4-9cc6-7520642aeb21 for provider=a2439852-d09f-4ee4-85ca-801c8300b664
+2026-04-22 17:43:16.773  [MainThread/32088]  INFO     TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 — provider='💻 Code — 2nd Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:43:16.774  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 new session_id=ec5c2ead-4815-40ac-ae37-775ce2d2a392
+2026-04-22 17:43:16.792  [Dummy-5/36244]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:43:16.792  [Dummy-5/36244]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:43:16.803  [Dummy-5/36244]  INFO     planner_node: trying model 'minimax/minimax-m2.5'
+2026-04-22 17:43:18.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:20.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:20.919  [Dummy-5/36244]  INFO     planner_node: plan obtained from model 'minimax/minimax-m2.5'
+2026-04-22 17:43:20.920  [Dummy-5/36244]  INFO     planner_node: plan has 3 tool calls: ['web_search', 'web_search', 'web_search']
+2026-04-22 17:43:20.922  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [thinking] Planning: web_search, web_search, web_search
+2026-04-22 17:43:20.924  [ThreadPoolExecutor-13_2/30040]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:43:20.926  [ThreadPoolExecutor-13_3/22580]  INFO     tool_executor: running web_search with args={'query': 'Nagerbazar Kolkata railway station nearby'}
+2026-04-22 17:43:20.930  [ThreadPoolExecutor-13_4/33380]  INFO     tool_executor: running web_search with args={'query': 'How to reach Nagerbazar Kolkata by train nearest station'}
+2026-04-22 17:43:20.945  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [tool_call] Calling: web_search
+2026-04-22 17:43:20.949  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [tool_call] Calling: web_search
+2026-04-22 17:43:20.957  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [tool_call] Calling: web_search
+2026-04-22 17:43:22.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:24.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:25.948  [ThreadPoolExecutor-13_3/22580]  INFO     tool_executor: web_search returned 1517 chars
+2026-04-22 17:43:25.951  [ThreadPoolExecutor-13_4/33380]  INFO     tool_executor: web_search returned 2085 chars
+2026-04-22 17:43:25.952  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [tool_result] Tool result
+2026-04-22 17:43:25.961  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [tool_result] Tool result
+2026-04-22 17:43:26.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:26.959  [ThreadPoolExecutor-13_2/30040]  INFO     tool_executor: web_search returned 2083 chars
+2026-04-22 17:43:26.961  [Dummy-5/36244]  INFO     synthesizer_node: context ~1544 tokens  (system_prompt=70, conv_history=15, tool_results=1459)
+2026-04-22 17:43:26.962  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [tool_result] Tool result
+2026-04-22 17:43:26.962  [Dummy-5/36244]  INFO     synthesizer_node: calling synthesis LLM, 3 tool results
+2026-04-22 17:43:28.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:30.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:32.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:34.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:36.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:36.261  [Dummy-5/36244]  INFO     synthesizer_node: got answer (1667 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:43:36.269  [MainThread/32088]  DEBUG    TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 step [answer] Answer
+2026-04-22 17:43:36.278  [Dummy-5/36244]  INFO     stream_agent: session=ec5c2ead done in 19.5s, 8 steps
+2026-04-22 17:43:36.284  [MainThread/32088]  INFO     TestRunner: cell f29cc67e-8c35-409d-b8a4-2b4d63927698 DONE — latency=19.48s steps=8 answer_len=1667
+2026-04-22 17:43:36.292  [MainThread/32088]  INFO     TestRunner: provider '📊 Presentation — Best' (486345c7-8b81-490b-90ae-f2a2a1411715) — 1 cell(s) to run
+2026-04-22 17:43:36.295  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=160a87b1-a209-4dbb-b70e-2dc836885cb7 for provider=486345c7-8b81-490b-90ae-f2a2a1411715
+2026-04-22 17:43:36.295  [MainThread/32088]  INFO     TestRunner: cell beaf7474-3fe2-42d1-8fef-59d20add6b93 — provider='📊 Presentation — Best' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:43:36.296  [MainThread/32088]  DEBUG    TestRunner: cell beaf7474-3fe2-42d1-8fef-59d20add6b93 new session_id=f13b7057-9af0-4e13-a4b6-08b97b2491ba
+2026-04-22 17:43:36.311  [Dummy-6/39024]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:43:36.311  [Dummy-6/39024]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:43:36.322  [Dummy-6/39024]  INFO     planner_node: trying model 'nousresearch/hermes-3-llama-3.1-405b'
+2026-04-22 17:43:38.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:40.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:42.233  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:44.052  [Dummy-6/39024]  INFO     planner_node: plan obtained from model 'nousresearch/hermes-3-llama-3.1-405b'
+2026-04-22 17:43:44.052  [Dummy-6/39024]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:43:44.055  [Dummy-6/39024]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar, Kolkata'}
+2026-04-22 17:43:44.055  [MainThread/32088]  DEBUG    TestRunner: cell beaf7474-3fe2-42d1-8fef-59d20add6b93 step [thinking] Planning: web_search
+2026-04-22 17:43:44.066  [MainThread/32088]  DEBUG    TestRunner: cell beaf7474-3fe2-42d1-8fef-59d20add6b93 step [tool_call] Calling: web_search
+2026-04-22 17:43:44.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:46.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:48.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:49.065  [Dummy-6/39024]  INFO     tool_executor: web_search returned 2511 chars
+2026-04-22 17:43:49.066  [Dummy-6/39024]  INFO     synthesizer_node: context ~741 tokens  (system_prompt=70, conv_history=15, tool_results=656)
+2026-04-22 17:43:49.067  [Dummy-6/39024]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:43:49.067  [MainThread/32088]  DEBUG    TestRunner: cell beaf7474-3fe2-42d1-8fef-59d20add6b93 step [tool_result] Tool result
+2026-04-22 17:43:50.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:52.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:54.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:56.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:43:58.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:00.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:02.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:04.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:06.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:06.986  [Dummy-6/39024]  INFO     synthesizer_node: got answer (1968 chars) from meta-llama/llama-3.3-70b-instruct
+2026-04-22 17:44:06.995  [MainThread/32088]  DEBUG    TestRunner: cell beaf7474-3fe2-42d1-8fef-59d20add6b93 step [answer] Answer
+2026-04-22 17:44:07.004  [Dummy-6/39024]  INFO     stream_agent: session=f13b7057 done in 30.7s, 4 steps
+2026-04-22 17:44:07.016  [MainThread/32088]  INFO     TestRunner: cell beaf7474-3fe2-42d1-8fef-59d20add6b93 DONE — latency=30.69s steps=4 answer_len=1968
+2026-04-22 17:44:07.023  [MainThread/32088]  INFO     TestRunner: run a1d595cc-2d43-4af6-9ab0-5d52cba41d76 finalising (stop_flag=False)
+2026-04-22 17:44:07.027  [MainThread/32088]  INFO     TestRunner: run a1d595cc-2d43-4af6-9ab0-5d52cba41d76 FINISHED
+2026-04-22 17:44:08.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:10.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:12.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:14.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:16.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:18.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:20.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:22.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:24.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:26.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:28.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:30.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:32.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:34.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:36.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:38.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:40.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:42.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:44.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:46.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:48.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:50.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:52.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:54.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:56.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:44:58.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:00.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:02.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:04.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:06.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:08.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:10.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:12.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:14.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:16.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:18.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:20.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:22.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:24.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:26.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:28.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:30.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:32.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:34.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:36.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:38.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:40.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:42.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:44.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:46.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:48.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:50.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:52.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:54.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:56.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:45:58.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:00.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:02.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:04.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:06.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:08.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:10.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:12.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:14.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:16.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:18.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:20.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:22.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:24.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:26.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:28.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:31.776  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:32.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:34.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:36.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:38.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:40.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:42.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:44.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:46.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:48.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:50.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:52.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:54.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:56.233  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:46:58.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:00.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:02.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:04.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:06.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:08.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:10.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:12.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:14.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:16.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:18.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:20.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:22.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:24.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:26.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:28.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:30.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:32.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:34.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:36.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:38.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:40.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:42.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:44.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:46.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:48.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:50.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:52.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:54.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:56.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:47:58.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:00.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:02.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:04.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:06.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:08.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:10.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:12.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:14.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:16.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:18.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:18.833  [MainThread/32088]  INFO     TestPage: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies)
+2026-04-22 17:48:18.879  [MainThread/32088]  INFO     TestRunner: starting run 'Test Run 4 - afer subscription taken' — 3 provider(s), 1 quer(ies), 8 tool(s), max_rpm=10
+2026-04-22 17:48:18.880  [MainThread/32088]  DEBUG    TestRunner: profile_ids=['32686609-537d-4032-8ba6-b909daae83a9', '90973ef6-530d-4689-912f-5c5dd714c867', '7fde62e1-0499-4af1-b2da-d4109daf5593']
+2026-04-22 17:48:18.880  [MainThread/32088]  DEBUG    TestRunner: tool_ids=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:48:18.880  [MainThread/32088]  DEBUG    TestRunner: queries=[{'text': 'ywhat is the nearest railway station? im in nagerbazar, kolkata', 'kind': 'standalone'}]
+2026-04-22 17:48:18.882  [MainThread/32088]  INFO     TestRunner: db run_id=eb8f542e-e066-480d-bab4-9d3f8a577e16
+2026-04-22 17:48:18.889  [MainThread/32088]  INFO     TestRunner: provider 'nvidia nemotron 120b for all tasks' (32686609-537d-4032-8ba6-b909daae83a9) — 1 cell(s) to run
+2026-04-22 17:48:18.891  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=8799d80a-ee69-4939-856b-dd4d91d4f5ad for provider=32686609-537d-4032-8ba6-b909daae83a9
+2026-04-22 17:48:18.891  [MainThread/32088]  INFO     TestRunner: cell 67a6d26f-7581-4648-874e-e333c4fc4b31 — provider='nvidia nemotron 120b for all tasks' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:48:18.893  [MainThread/32088]  DEBUG    TestRunner: cell 67a6d26f-7581-4648-874e-e333c4fc4b31 new session_id=3d57e0c3-fa49-422a-a909-fa0b7d5c1bbd
+2026-04-22 17:48:18.909  [Dummy-7/36156]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:48:18.910  [Dummy-7/36156]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:48:18.916  [Dummy-7/36156]  INFO     planner_node: trying model 'nvidia/nemotron-3-super-120b-a12b'
+2026-04-22 17:48:20.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:22.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:24.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:26.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:28.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:28.708  [Dummy-7/36156]  INFO     planner_node: plan obtained from model 'nvidia/nemotron-3-super-120b-a12b'
+2026-04-22 17:48:28.709  [Dummy-7/36156]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:48:28.711  [Dummy-7/36156]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:48:28.711  [MainThread/32088]  DEBUG    TestRunner: cell 67a6d26f-7581-4648-874e-e333c4fc4b31 step [thinking] Planning: web_search
+2026-04-22 17:48:28.724  [MainThread/32088]  DEBUG    TestRunner: cell 67a6d26f-7581-4648-874e-e333c4fc4b31 step [tool_call] Calling: web_search
+2026-04-22 17:48:30.234  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:32.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:33.736  [Dummy-7/36156]  INFO     tool_executor: web_search returned 1540 chars
+2026-04-22 17:48:33.737  [Dummy-7/36156]  INFO     synthesizer_node: context ~499 tokens  (system_prompt=70, conv_history=15, tool_results=414)
+2026-04-22 17:48:33.737  [MainThread/32088]  DEBUG    TestRunner: cell 67a6d26f-7581-4648-874e-e333c4fc4b31 step [tool_result] Tool result
+2026-04-22 17:48:33.737  [Dummy-7/36156]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:48:34.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:36.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:38.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:40.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:42.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:44.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:46.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:48.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:49.020  [Dummy-7/36156]  INFO     synthesizer_node: got answer (2982 chars) from nvidia/nemotron-3-super-120b-a12b
+2026-04-22 17:48:49.029  [MainThread/32088]  DEBUG    TestRunner: cell 67a6d26f-7581-4648-874e-e333c4fc4b31 step [answer] Answer
+2026-04-22 17:48:49.037  [Dummy-7/36156]  INFO     stream_agent: session=3d57e0c3 done in 30.1s, 4 steps
+2026-04-22 17:48:49.049  [MainThread/32088]  INFO     TestRunner: cell 67a6d26f-7581-4648-874e-e333c4fc4b31 DONE — latency=30.12s steps=4 answer_len=2982
+2026-04-22 17:48:49.059  [MainThread/32088]  INFO     TestRunner: provider 'all minimax-m2.5' (90973ef6-530d-4689-912f-5c5dd714c867) — 1 cell(s) to run
+2026-04-22 17:48:49.062  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=795a8d79-b8d9-4da5-8d28-be6379b0bb52 for provider=90973ef6-530d-4689-912f-5c5dd714c867
+2026-04-22 17:48:49.062  [MainThread/32088]  INFO     TestRunner: cell 699d92a1-52aa-4167-a8be-33ae6a5f9b96 — provider='all minimax-m2.5' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:48:49.063  [MainThread/32088]  DEBUG    TestRunner: cell 699d92a1-52aa-4167-a8be-33ae6a5f9b96 new session_id=25b87614-bdb8-4774-81fa-84c629993e2f
+2026-04-22 17:48:49.082  [Dummy-8/29816]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:48:49.083  [Dummy-8/29816]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:48:49.089  [Dummy-8/29816]  INFO     planner_node: trying model 'minimax/minimax-m2.5'
+2026-04-22 17:48:50.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:51.544  [Dummy-8/29816]  INFO     planner_node: plan obtained from model 'minimax/minimax-m2.5'
+2026-04-22 17:48:51.544  [Dummy-8/29816]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:48:51.547  [Dummy-8/29816]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:48:51.547  [MainThread/32088]  DEBUG    TestRunner: cell 699d92a1-52aa-4167-a8be-33ae6a5f9b96 step [thinking] Planning: web_search
+2026-04-22 17:48:51.559  [MainThread/32088]  DEBUG    TestRunner: cell 699d92a1-52aa-4167-a8be-33ae6a5f9b96 step [tool_call] Calling: web_search
+2026-04-22 17:48:52.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:54.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:56.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:48:57.723  [Dummy-8/29816]  INFO     tool_executor: web_search returned 1540 chars
+2026-04-22 17:48:57.725  [Dummy-8/29816]  INFO     synthesizer_node: context ~499 tokens  (system_prompt=70, conv_history=15, tool_results=414)
+2026-04-22 17:48:57.725  [MainThread/32088]  DEBUG    TestRunner: cell 699d92a1-52aa-4167-a8be-33ae6a5f9b96 step [tool_result] Tool result
+2026-04-22 17:48:57.725  [Dummy-8/29816]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:48:58.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:00.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:00.851  [Dummy-8/29816]  INFO     synthesizer_node: got answer (753 chars) from minimax/minimax-m2.5
+2026-04-22 17:49:00.860  [MainThread/32088]  DEBUG    TestRunner: cell 699d92a1-52aa-4167-a8be-33ae6a5f9b96 step [answer] Answer
+2026-04-22 17:49:00.865  [Dummy-8/29816]  INFO     stream_agent: session=25b87614 done in 11.8s, 4 steps
+2026-04-22 17:49:00.868  [MainThread/32088]  INFO     TestRunner: cell 699d92a1-52aa-4167-a8be-33ae6a5f9b96 DONE — latency=11.78s steps=4 answer_len=753
+2026-04-22 17:49:00.874  [MainThread/32088]  INFO     TestRunner: provider 'all qwen3-coder' (7fde62e1-0499-4af1-b2da-d4109daf5593) — 1 cell(s) to run
+2026-04-22 17:49:00.876  [MainThread/32088]  DEBUG    TestRunner: shadow workspace_id=d1834ebe-8d37-49d2-bbda-2850a353397f for provider=7fde62e1-0499-4af1-b2da-d4109daf5593
+2026-04-22 17:49:00.876  [MainThread/32088]  INFO     TestRunner: cell be2677ef-ae2f-491e-a789-8f61a3af40e3 — provider='all qwen3-coder' kind=standalone q_idx=0 query='ywhat is the nearest railway station? im in nagerbazar, kolkata'
+2026-04-22 17:49:00.878  [MainThread/32088]  DEBUG    TestRunner: cell be2677ef-ae2f-491e-a789-8f61a3af40e3 new session_id=381ea557-8176-4b1a-8b2b-fb779bd79275
+2026-04-22 17:49:00.894  [Dummy-9/22980]  INFO     planner_node: context ~819 tokens  (plan_prompt=804, conv_history=15)
+2026-04-22 17:49:00.894  [Dummy-9/22980]  INFO     planner_node: calling planning LLM, available_tools=['web_search', 'wiki_search', 'visit_url', 'news_search', 'youtube_transcript', 'arxiv_search', 'save_text', 'create_slides']
+2026-04-22 17:49:00.907  [Dummy-9/22980]  INFO     planner_node: trying model 'qwen/qwen3-coder'
+2026-04-22 17:49:02.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:04.115  [Dummy-9/22980]  INFO     planner_node: plan obtained from model 'qwen/qwen3-coder'
+2026-04-22 17:49:04.115  [Dummy-9/22980]  INFO     planner_node: plan has 1 tool calls: ['web_search']
+2026-04-22 17:49:04.117  [Dummy-9/22980]  INFO     tool_executor: running web_search with args={'query': 'nearest railway station to Nagerbazar Kolkata'}
+2026-04-22 17:49:04.118  [MainThread/32088]  DEBUG    TestRunner: cell be2677ef-ae2f-491e-a789-8f61a3af40e3 step [thinking] Planning: web_search
+2026-04-22 17:49:04.128  [MainThread/32088]  DEBUG    TestRunner: cell be2677ef-ae2f-491e-a789-8f61a3af40e3 step [tool_call] Calling: web_search
+2026-04-22 17:49:04.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:06.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:08.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:09.134  [Dummy-9/22980]  INFO     tool_executor: web_search returned 1540 chars
+2026-04-22 17:49:09.136  [Dummy-9/22980]  INFO     synthesizer_node: context ~499 tokens  (system_prompt=70, conv_history=15, tool_results=414)
+2026-04-22 17:49:09.136  [MainThread/32088]  DEBUG    TestRunner: cell be2677ef-ae2f-491e-a789-8f61a3af40e3 step [tool_result] Tool result
+2026-04-22 17:49:09.136  [Dummy-9/22980]  INFO     synthesizer_node: calling synthesis LLM, 1 tool results
+2026-04-22 17:49:10.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:12.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:13.666  [Dummy-9/22980]  INFO     synthesizer_node: got answer (1566 chars) from qwen/qwen3-coder
+2026-04-22 17:49:13.678  [MainThread/32088]  DEBUG    TestRunner: cell be2677ef-ae2f-491e-a789-8f61a3af40e3 step [answer] Answer
+2026-04-22 17:49:13.685  [Dummy-9/22980]  INFO     stream_agent: session=381ea557 done in 12.8s, 4 steps
+2026-04-22 17:49:13.692  [MainThread/32088]  INFO     TestRunner: cell be2677ef-ae2f-491e-a789-8f61a3af40e3 DONE — latency=12.79s steps=4 answer_len=1566
+2026-04-22 17:49:13.698  [MainThread/32088]  INFO     TestRunner: run eb8f542e-e066-480d-bab4-9d3f8a577e16 finalising (stop_flag=False)
+2026-04-22 17:49:13.704  [MainThread/32088]  INFO     TestRunner: run eb8f542e-e066-480d-bab4-9d3f8a577e16 FINISHED
+2026-04-22 17:49:14.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:16.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:18.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:20.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:22.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:24.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:26.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:28.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:30.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:32.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:34.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:36.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:38.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:40.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:42.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:44.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:46.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:48.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:50.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:52.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:54.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:56.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:49:58.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:00.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:02.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:04.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:06.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:08.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:10.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:12.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:14.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:16.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:18.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:20.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:22.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:24.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:26.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:28.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:30.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:32.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:34.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:36.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:38.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:40.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:42.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:44.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:46.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:48.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:50.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:52.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:54.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:56.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:50:58.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:00.226  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:02.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:04.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:06.224  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:08.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:10.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:12.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:14.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:16.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:18.229  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:20.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:22.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:24.223  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:26.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:28.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:30.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:32.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:34.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:36.218  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:38.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:40.227  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:42.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:44.225  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:46.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:48.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:50.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:52.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:54.231  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:56.233  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:51:58.230  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:00.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:02.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:04.228  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:06.232  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:08.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:10.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:12.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:14.219  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:16.221  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:18.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:20.220  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:22.233  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:24.222  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:26.244  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:28.244  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:30.243  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:32.257  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:34.254  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:36.259  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:38.252  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:40.257  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:42.288  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:44.295  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:46.302  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:48.303  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:50.316  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:52.314  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:54.336  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:56.371  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:52:58.333  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:00.355  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:02.345  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:04.366  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:06.370  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:08.365  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:10.379  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:12.384  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:14.400  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:16.402  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:18.404  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:20.393  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:22.391  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:24.390  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:26.396  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:28.393  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:30.394  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:32.392  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:34.396  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:36.397  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:38.394  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:40.399  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive
+2026-04-22 17:53:42.399  [MainThread/32088]  DEBUG    HEARTBEAT  main-thread alive

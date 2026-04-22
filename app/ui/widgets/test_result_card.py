@@ -141,7 +141,6 @@ class TestResultCard(QFrame):
         body_layout.addWidget(self._answer_label)
 
         self._answer_box = AutoTextBrowser()
-        self._answer_box.setMaximumHeight(200)
         self._answer_box.hide()
         body_layout.addWidget(self._answer_box)
 
@@ -167,11 +166,13 @@ class TestResultCard(QFrame):
         self.set_status("running")
 
     def set_done(self, answer: str, latency_s: float) -> None:
+        import re
         self.set_status("done")
         self._latency_lbl.setText(f"{latency_s:.1f}s")
         if answer.strip():
             self._answer_label.show()
-            self._answer_box.setMarkdown(answer)
+            normalised = re.sub(r'<br\s*/?>', '\n', answer, flags=re.IGNORECASE)
+            self._answer_box.setMarkdown(normalised)
             self._answer_box.show()
         # Auto-expand when done
         if not self._expanded:
