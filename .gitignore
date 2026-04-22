@@ -2,3 +2,7 @@
 .backup_*
 .github
 __pycache__
+*.db
+*.log
+*.db
+*.db-wal
