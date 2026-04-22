@@ -1,0 +1,10 @@
+-- ALL
+# command style
+- make wiki and arxiv search of ...
+- make a comparative table of the points discussed 
+- make image slides of this discussion. be comprehensive and thorough
+# information finding
+- new developements in the transformer technology (in context of ai/llm)
+- diference between 4stroke and 2 stroke engines
+# generic follow up question
+- how have this changed the way humans interact with environment?

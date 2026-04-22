@@ -638,6 +638,19 @@ def list_test_runs() -> list[dict]:
     return result
 
 
+def get_test_run(run_id: str) -> dict | None:
+    with _connect() as conn:
+        row = conn.execute(
+            "SELECT id, name, config, status, created_at, updated_at FROM test_runs WHERE id=?",
+            (run_id,),
+        ).fetchone()
+    if not row:
+        return None
+    d = dict(row)
+    d["config"] = json.loads(d["config"]) if d["config"] else {}
+    return d
+
+
 def add_test_cell(
     run_id: str,
     provider_id: str,

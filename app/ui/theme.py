@@ -173,8 +173,9 @@ def build_stylesheet(t: dict) -> str:
     btn_dis  = "#223640" if is_dark else "#c1cde2"
     btn_prs  = "#245d38" if is_dark else "#215734"
     sec_lbl  = "#6a86a9" if is_dark else "#53729a"
-    tooltip_bg = "#f7fbf8" if is_dark else "#ffffff"
-    tooltip_border = "#c8d7cc" if is_dark else "#c3d2ea"
+    tooltip_bg     = bg_lt   if is_dark else "#ffffff"
+    tooltip_fg      = txt
+    tooltip_border  = border  if is_dark else "#c3d2ea"
     return f"""
 QMainWindow, QWidget {{
     background-color: {bg};
@@ -187,7 +188,7 @@ QLabel {{
 }}
 QToolTip {{
     background-color: {tooltip_bg};
-    color: {txt};
+    color: {tooltip_fg};
     border: 1px solid {tooltip_border};
     padding: 6px 8px;
     border-radius: 6px;
@@ -284,6 +285,8 @@ QPushButton#add_ws_btn {{
     border-radius: 8px;
     font-size: 18px;
     font-weight: 700;
+    padding: 0;
+    text-align: center;
 }}
 QPushButton#add_ws_btn:hover {{
     color: #ffffff;
@@ -372,11 +375,15 @@ QFrame#sidebar {{
     border-right: 1px solid {border};
 }}
 QFrame#sidebar_header_card, QFrame#workspace_summary_card, QFrame#tools_card,
-QFrame#chat_header, QFrame#composer_frame, QFrame#inspector_panel,
-QFrame#tab_bar_surface {{
+QFrame#chat_header, QFrame#composer_frame, QFrame#inspector_panel {{
     background-color: {bg_med};
     border: 1px solid {border};
     border-radius: 14px;
+}}
+QFrame#tab_bar_surface {{
+    background-color: {bg_med};
+    border-bottom: 1px solid {border};
+    border-radius: 0;
 }}
 QFrame#workspace_summary_card {{
     background-color: {bg_lt};

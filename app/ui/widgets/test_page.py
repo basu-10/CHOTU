@@ -5,34 +5,33 @@ Layout
 ------
 Left panel (config, ~38%):
   • Test name
-  • PROVIDERS  — checkboxes per available connection profile
-  • TOOLS      — checkboxes per available tool
-  • QUERIES    — editable list; each query is standalone or follow-up
+  • PROVIDERS  — expandable rows per profile (checkbox + hover tooltip + details)
+  • TOOLS      — override toggle, warning, per-tool checkboxes
+  • QUERIES    — grouped as standalone or follow-up chains
   • SETTINGS   — max runs/minute
-  • [▶ Start] [⬛ Stop] [🗑 Clear results]
 
-Right panel (results, ~62%):
-  • Scrollable list of TestResultCard widgets, one per (provider × query)
-  • Cards are added as test cells are registered and updated live
+Right panel (stacked, ~62%):
+  [0] _ResultsPanel  — live cards for the current run
+  [1] TestRunHistoryBrowser — browsable history of past runs
 """
 
 from __future__ import annotations
 
-import uuid
-
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
-    QButtonGroup, QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel,
+    QCheckBox, QFrame, QHBoxLayout, QLabel,
     QLineEdit, QPushButton, QScrollArea, QSizePolicy, QSpinBox,
-    QSplitter, QTextEdit, QVBoxLayout, QWidget,
+    QSplitter, QStackedWidget, QTextEdit, QVBoxLayout, QWidget,
 )
 
 import app.core.database as db
 from app.agent.models import AgentStep
 from app.agent.test_runner import TestRunner
 from app.agent.tools import TOOL_MAP
+from app.core.logger import log as _log
 from app.ui import theme
 from app.ui.widgets.test_result_card import TestResultCard
+from app.ui.widgets.test_run_history import TestRunHistoryBrowser
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -59,65 +58,239 @@ def _hline() -> QFrame:
     return line
 
 
-# ── Query row ─────────────────────────────────────────────────────────────────
+# ── Query groups ──────────────────────────────────────────────────────────────
 
-class _QueryRow(QFrame):
-    """One query row: text area + kind toggle + remove button."""
+class _StandaloneGroup(QFrame):
+    """A single standalone query field."""
 
-    def __init__(
-        self,
-        text: str = "",
-        kind: str = "standalone",
-        parent: QWidget | None = None,
-    ) -> None:
+    def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        row = QHBoxLayout(self)
-        row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(6)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(6)
+
+        accent = QFrame()
+        accent.setFixedWidth(3)
+        accent.setStyleSheet(
+            f"background: {theme.ACCENT}; border-radius: 1px; min-height: 40px;"
+        )
+        layout.addWidget(accent)
 
         self._text = QTextEdit()
-        self._text.setPlaceholderText("Enter query…")
-        self._text.setPlainText(text)
-        self._text.setFixedHeight(54)
+        self._text.setPlaceholderText("Enter standalone query… (runs in a fresh session)")
+        self._text.setFixedHeight(52)
         self._text.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
-        row.addWidget(self._text, 1)
+        layout.addWidget(self._text, 1)
 
-        right = QVBoxLayout()
-        right.setSpacing(4)
+        rm = QPushButton("✕")
+        rm.setObjectName("flat_btn")
+        rm.setFixedSize(24, 24)
+        rm.setToolTip("Remove")
+        rm.clicked.connect(self._remove)
+        layout.addWidget(rm, alignment=Qt.AlignmentFlag.AlignTop)
 
-        self._kind_combo = QComboBox()
-        self._kind_combo.addItems(["standalone", "follow-up"])
-        self._kind_combo.setCurrentText("standalone" if kind == "standalone" else "follow-up")
-        self._kind_combo.setFixedWidth(100)
-        self._kind_combo.setToolTip(
-            "standalone: fresh session every time\n"
-            "follow-up: continues from the previous query in the same session"
-        )
-        right.addWidget(self._kind_combo)
-
-        remove_btn = QPushButton("✕")
-        remove_btn.setObjectName("flat_btn")
-        remove_btn.setFixedSize(28, 28)
-        remove_btn.setToolTip("Remove this query")
-        remove_btn.clicked.connect(self._remove)
-        right.addWidget(remove_btn, alignment=Qt.AlignmentFlag.AlignRight)
-
-        row.addLayout(right)
-
-    def get_query(self) -> dict:
-        kind = self._kind_combo.currentText()
-        return {
-            "text": self._text.toPlainText().strip(),
-            "kind": "followup" if kind == "follow-up" else "standalone",
-        }
+    def get_queries(self) -> list[dict]:
+        text = self._text.toPlainText().strip()
+        return [{"text": text, "kind": "standalone"}] if text else []
 
     def _remove(self) -> None:
-        parent = self.parent()
-        self.setParent(None)  # type: ignore[arg-type]
+        self.setParent(None)   # type: ignore[arg-type]
         self.deleteLater()
-        # Shrink parent layout by re-triggering layout pass
-        if parent:
-            parent.adjustSize()
+
+
+class _FollowupGroup(QFrame):
+    """A follow-up chain: first field starts a new session, rest are follow-ups."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._fields: list[QTextEdit] = []
+
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(4)
+
+        # header row
+        hdr = QHBoxLayout()
+        chain_lbl = QLabel("FOLLOW-UP CHAIN")
+        chain_lbl.setStyleSheet(
+            f"color: {theme.ACCENT_HOVER}; font-size: 10px; font-weight: 700;"
+            f" letter-spacing: 0.8px;"
+        )
+        hdr.addWidget(chain_lbl)
+        hdr.addStretch()
+
+        add_btn = QPushButton("+ add follow-up query")
+        add_btn.setObjectName("flat_btn")
+        add_btn.setFixedHeight(20)
+        add_btn.setToolTip("Add another follow-up query to this chain")
+        add_btn.clicked.connect(self._add_followup_field)
+        hdr.addWidget(add_btn)
+
+        rm_grp = QPushButton("✕ remove group")
+        rm_grp.setObjectName("flat_btn")
+        rm_grp.setFixedHeight(20)
+        rm_grp.clicked.connect(self._remove)
+        hdr.addWidget(rm_grp)
+        outer.addLayout(hdr)
+
+        self._fields_layout = QVBoxLayout()
+        self._fields_layout.setSpacing(4)
+        outer.addLayout(self._fields_layout)
+
+        # Always start with 2 fields
+        self._add_field("Starting question (opens a fresh session)", is_start=True)
+        self._add_field("Follow-up query (continues from the starting question above)")
+
+    def _add_field(self, placeholder: str, is_start: bool = False) -> None:
+        row = QHBoxLayout()
+        row.setSpacing(6)
+
+        accent = QFrame()
+        accent.setFixedWidth(3)
+        color = theme.ACCENT if is_start else theme.TEXT_MUTED
+        accent.setStyleSheet(f"background: {color}; border-radius: 1px; min-height: 36px;")
+        row.addWidget(accent)
+
+        marker = QLabel("◎" if is_start else "↳")
+        marker.setFixedWidth(14)
+        marker.setStyleSheet(
+            f"color: {theme.ACCENT if is_start else theme.TEXT_MUTED}; font-size: 12px;"
+        )
+        row.addWidget(marker)
+
+        field = QTextEdit()
+        field.setPlaceholderText(placeholder)
+        field.setFixedHeight(48)
+        field.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        row.addWidget(field, 1)
+
+        self._fields.append(field)
+        self._fields_layout.addLayout(row)
+
+    def _add_followup_field(self) -> None:
+        n = len(self._fields)
+        self._add_field(f"Follow-up query #{n}  (continues from #{n - 1})")
+
+    def get_queries(self) -> list[dict]:
+        results = []
+        for i, field in enumerate(self._fields):
+            text = field.toPlainText().strip()
+            if text:
+                results.append({
+                    "text": text,
+                    "kind": "standalone" if i == 0 else "followup",
+                })
+        return results
+
+    def _remove(self) -> None:
+        self.setParent(None)   # type: ignore[arg-type]
+        self.deleteLater()
+
+
+# ── Provider row ──────────────────────────────────────────────────────────────
+
+class _ProviderRow(QWidget):
+    """Checkbox + expandable details for one connection profile."""
+
+    def __init__(self, profile: dict, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._profile  = profile
+        self._expanded = False
+
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+
+        # checkbox (left, handles its own click)
+        self._checkbox = QCheckBox()
+        self._checkbox.setChecked(True)
+
+        # right clickable area (expand/collapse)
+        right_area = QWidget()
+        right_area.setCursor(Qt.CursorShape.PointingHandCursor)
+        right_row = QHBoxLayout(right_area)
+        right_row.setContentsMargins(0, 0, 0, 0)
+        right_row.setSpacing(8)
+
+        name_lbl = QLabel(f"<b>{profile['name']}</b>")
+        name_lbl.setStyleSheet(f"color: {theme.TEXT_PRIMARY}; font-size: 12px;")
+        right_row.addWidget(name_lbl, 1)
+
+        badge = QLabel(profile["provider"])
+        badge.setStyleSheet(
+            f"color: {theme.TEXT_MUTED}; font-size: 10px;"
+            f" background: {theme.BG_DARK}; border-radius: 3px; padding: 1px 5px;"
+        )
+        right_row.addWidget(badge)
+
+        self._arrow = QLabel("▸")
+        self._arrow.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px;")
+        right_row.addWidget(self._arrow)
+
+        # Build hover tooltip — skip secret keys
+        settings  = profile.get("settings", {})
+        tip_parts = [f"Provider: {profile['provider']}"]
+        for k, v in settings.items():
+            if any(s in k.lower() for s in ("key", "secret", "token", "password")):
+                continue
+            tip_parts.append(f"{k}: {v}")
+        right_area.setToolTip("\n".join(tip_parts))
+        right_area.mousePressEvent = lambda _: self._toggle()
+
+        hdr_row = QHBoxLayout()
+        hdr_row.setContentsMargins(2, 4, 2, 4)
+        hdr_row.setSpacing(6)
+        hdr_row.addWidget(self._checkbox)
+        hdr_row.addWidget(right_area, 1)
+        outer.addLayout(hdr_row)
+
+        # expandable body
+        self._body = QFrame()
+        self._body.setStyleSheet(
+            f"border-left: 2px solid {theme.ACCENT}; margin-left: 28px;"
+        )
+        self._body.hide()
+        body_layout = QVBoxLayout(self._body)
+        body_layout.setContentsMargins(10, 6, 10, 8)
+        body_layout.setSpacing(3)
+
+        if settings:
+            for k, v in settings.items():
+                is_secret = any(s in k.lower() for s in ("key", "secret", "token", "password"))
+                if is_secret:
+                    display_v = "••••••••"
+                else:
+                    raw = str(v)
+                    # Truncate very long values so they don't force horizontal scroll
+                    display_v = (raw[:60] + "…") if len(raw) > 60 else raw
+                row_lbl = QLabel(
+                    f"<span style='color:{theme.TEXT_MUTED}'>{k}:</span>  {display_v}"
+                )
+                row_lbl.setStyleSheet(f"font-size: 11px; color: {theme.TEXT_PRIMARY};")
+                row_lbl.setWordWrap(True)
+                row_lbl.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+                body_layout.addWidget(row_lbl)
+        else:
+            body_layout.addWidget(QLabel("No settings configured."))
+
+        outer.addWidget(self._body)
+
+    def _toggle(self) -> None:
+        self._expanded = not self._expanded
+        self._body.setVisible(self._expanded)
+        self._arrow.setText("▾" if self._expanded else "▸")
+
+    @property
+    def profile_id(self) -> str:
+        return self._profile["id"]
+
+    @property
+    def profile_name(self) -> str:
+        return self._profile["name"]
+
+    @property
+    def is_checked(self) -> bool:
+        return self._checkbox.isChecked()
 
 
 # ── Config panel ──────────────────────────────────────────────────────────────
@@ -128,6 +301,16 @@ class _ConfigPanel(QWidget):
         self._provider_checks: dict[str, QCheckBox] = {}   # profile_id → checkbox
         self._tool_checks: dict[str, QCheckBox] = {}        # tool_id    → checkbox
         self._query_rows:  list[_QueryRow] = []
+
+
+# ── Config panel ──────────────────────────────────────────────────────────────
+
+class _ConfigPanel(QWidget):
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._provider_rows:  list[_ProviderRow] = []
+        self._tool_checks:    dict[str, QCheckBox] = {}
+        self._query_groups:   list[QWidget] = []   # _StandaloneGroup | _FollowupGroup
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -157,63 +340,93 @@ class _ConfigPanel(QWidget):
         # ── Providers ──────────────────────────────────────────────────
         prov_card, self._prov_layout = _card_frame()
         self._prov_layout.addWidget(_section_label("PROVIDERS"))
+        hint = QLabel("Hover a provider to preview LLM settings.  Click name to expand.")
+        hint.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 10px;")
+        hint.setWordWrap(True)
+        self._prov_layout.addWidget(hint)
         self._content.addWidget(prov_card)
         self.reload_providers()
 
         # ── Tools ─────────────────────────────────────────────────────
-        tools_card, self._tools_layout = _card_frame()
-        self._tools_layout.addWidget(_section_label("TOOLS"))
+        tools_card, tools_layout = _card_frame()
+        tools_hdr = QHBoxLayout()
+        tools_hdr.addWidget(_section_label("TOOLS"))
+        tools_hdr.addStretch()
+        self._override_btn = QPushButton("Allow Override: OFF")
+        self._override_btn.setCheckable(True)
+        self._override_btn.setObjectName("flat_btn")
+        self._override_btn.setFixedHeight(22)
+        self._override_btn.setToolTip(
+            "When ON, tool selections below override the tools\n"
+            "configured in the Settings panel for this test run."
+        )
+        self._override_btn.toggled.connect(self._on_override_toggled)
+        tools_hdr.addWidget(self._override_btn)
+        tools_layout.addLayout(tools_hdr)
+
+        self._tools_warning = QLabel(
+            "⚠  These tool selections OVERRIDE the tool settings from the Settings panel."
+        )
+        self._tools_warning.setWordWrap(True)
+        self._tools_warning.setStyleSheet(
+            "color: #f59e0b; font-size: 10px;"
+            " background: #2a1f05; border: 1px solid #f59e0b;"
+            " border-radius: 3px; padding: 4px 6px;"
+        )
+        self._tools_warning.hide()
+        tools_layout.addWidget(self._tools_warning)
+
+        self._tools_container = QWidget()
+        tc_layout = QVBoxLayout(self._tools_container)
+        tc_layout.setContentsMargins(0, 0, 0, 0)
+        tc_layout.setSpacing(4)
         for tool_id, tool_fn in TOOL_MAP.items():
             cb = QCheckBox(tool_id)
             cb.setChecked(True)
             desc = getattr(tool_fn, "description", "")
             if desc:
-                cb.setToolTip(desc[:120])
-            self._tools_layout.addWidget(cb)
+                cb.setToolTip(desc[:140])
+            tc_layout.addWidget(cb)
             self._tool_checks[tool_id] = cb
+        self._tools_container.hide()
+        tools_layout.addWidget(self._tools_container)
         self._content.addWidget(tools_card)
 
         # ── Queries ───────────────────────────────────────────────────
         queries_card, self._queries_layout = _card_frame()
-        queries_card_header = QHBoxLayout()
-        queries_card_header.addWidget(_section_label("QUERIES"))
-        queries_card_header.addStretch()
+        qhdr = QHBoxLayout()
+        qhdr.addWidget(_section_label("QUERIES"))
+        qhdr.addStretch()
 
-        add_standalone = QPushButton("+ Standalone")
-        add_standalone.setObjectName("flat_btn")
-        add_standalone.setFixedHeight(24)
-        add_standalone.setToolTip("Add a standalone query (runs with fresh context)")
-        add_standalone.clicked.connect(lambda: self._add_query("standalone"))
-        queries_card_header.addWidget(add_standalone)
+        add_sa = QPushButton("+ Standalone")
+        add_sa.setObjectName("flat_btn")
+        add_sa.setFixedHeight(24)
+        add_sa.setToolTip("Add a standalone query — runs in a fresh session")
+        add_sa.clicked.connect(self._add_standalone)
+        qhdr.addWidget(add_sa)
 
-        add_followup = QPushButton("+ Follow-up")
-        add_followup.setObjectName("flat_btn")
-        add_followup.setFixedHeight(24)
-        add_followup.setToolTip("Add a follow-up query (continues previous query in same session)")
-        add_followup.clicked.connect(lambda: self._add_query("followup"))
-        queries_card_header.addWidget(add_followup)
-
-        self._queries_layout.addLayout(queries_card_header)
-
-        self._queries_layout.addWidget(QLabel(
-            "standalone = fresh session  |  follow-up = continues from previous query"
-        ))
+        add_fu = QPushButton("+ Follow-up")
+        add_fu.setObjectName("flat_btn")
+        add_fu.setFixedHeight(24)
+        add_fu.setToolTip(
+            "Add a follow-up chain — the first field starts a session,\n"
+            "additional fields continue it in order"
+        )
+        add_fu.clicked.connect(self._add_followup)
+        qhdr.addWidget(add_fu)
+        self._queries_layout.addLayout(qhdr)
         self._content.addWidget(queries_card)
 
-        # ── Settings ──────────────────────────────────────────────────
+        # ── Rate limiting ─────────────────────────────────────────────
         settings_card, settings_layout = _card_frame()
         settings_layout.addWidget(_section_label("RATE LIMITING"))
-
         rpm_row = QHBoxLayout()
         rpm_row.addWidget(QLabel("Max runs / minute"))
         self._rpm_spin = QSpinBox()
         self._rpm_spin.setRange(0, 120)
         self._rpm_spin.setValue(10)
         self._rpm_spin.setSpecialValueText("Unlimited")
-        self._rpm_spin.setToolTip(
-            "Maximum number of agent runs per minute across all providers.\n"
-            "0 = no limit (use carefully with rate-limited APIs)."
-        )
+        self._rpm_spin.setToolTip("Maximum agent runs per minute (0 = no limit).")
         rpm_row.addWidget(self._rpm_spin)
         rpm_row.addStretch()
         settings_layout.addLayout(rpm_row)
@@ -221,15 +434,32 @@ class _ConfigPanel(QWidget):
 
         self._content.addStretch(1)
 
+    # ── Slots ─────────────────────────────────────────────────────────
+
+    def _on_override_toggled(self, checked: bool) -> None:
+        self._override_btn.setText(
+            "Allow Override: ON" if checked else "Allow Override: OFF"
+        )
+        self._tools_warning.setVisible(checked)
+        self._tools_container.setVisible(checked)
+
+    def _add_standalone(self) -> None:
+        grp = _StandaloneGroup()
+        self._query_groups.append(grp)
+        self._queries_layout.addWidget(grp)
+
+    def _add_followup(self) -> None:
+        grp = _FollowupGroup()
+        self._query_groups.append(grp)
+        self._queries_layout.addWidget(grp)
+
     # ── Public ────────────────────────────────────────────────────────
 
     def reload_providers(self) -> None:
-        """Refresh provider checkboxes from the DB."""
-        # Remove old checkboxes (skip index 0 = section_label)
-        for cb in list(self._provider_checks.values()):
-            self._prov_layout.removeWidget(cb)
-            cb.deleteLater()
-        self._provider_checks.clear()
+        for row in list(self._provider_rows):
+            self._prov_layout.removeWidget(row)
+            row.deleteLater()
+        self._provider_rows.clear()
 
         profiles = db.list_profiles()
         if not profiles:
@@ -239,45 +469,46 @@ class _ConfigPanel(QWidget):
             return
 
         for p in profiles:
-            cb = QCheckBox(f"{p['name']}  ({p['provider']})")
-            cb.setChecked(True)
-            cb.setProperty("profile_id", p["id"])
-            self._prov_layout.addWidget(cb)
-            self._provider_checks[p["id"]] = cb
+            row = _ProviderRow(p)
+            self._prov_layout.addWidget(row)
+            self._provider_rows.append(row)
 
     def get_config(self) -> dict | None:
-        """Return config dict or None if validation fails."""
         name = self._name_edit.text().strip() or "Test Run"
 
-        profile_ids = [
-            pid for pid, cb in self._provider_checks.items() if cb.isChecked()
-        ]
+        profile_ids   = [r.profile_id   for r in self._provider_rows if r.is_checked]
+        profile_names = [r.profile_name for r in self._provider_rows if r.is_checked]
         if not profile_ids:
-            return None   # caller shows error
+            return None
 
-        tool_ids = [tid for tid, cb in self._tool_checks.items() if cb.isChecked()]
+        tool_override = self._override_btn.isChecked()
+        tool_ids = (
+            [tid for tid, cb in self._tool_checks.items() if cb.isChecked()]
+            if tool_override
+            else list(TOOL_MAP.keys())   # no override → all tools enabled (workspace default)
+        )
 
-        queries = []
-        for row in self._query_rows:
-            q = row.get_query()
-            if q["text"]:
-                queries.append(q)
+        # Prune groups whose C++ objects have been destroyed (deleteLater may
+        # already have fired) — calling any method on a dead wrapper raises
+        # RuntimeError from shiboken.
+        from shiboken6 import isValid
+        self._query_groups = [g for g in self._query_groups if isValid(g)]
+        queries: list[dict] = []
+        for grp in self._query_groups:
+            queries.extend(grp.get_queries())
+
         if not queries:
-            return None   # caller shows error
+            return None
 
         return {
-            "name":        name,
-            "profile_ids": profile_ids,
-            "tool_ids":    tool_ids,
-            "queries":     queries,
-            "max_rpm":     self._rpm_spin.value(),
+            "name":          name,
+            "profile_ids":   profile_ids,
+            "profile_names": profile_names,
+            "tool_ids":      tool_ids,
+            "tool_override": tool_override,
+            "queries":       queries,
+            "max_rpm":       self._rpm_spin.value(),
         }
-
-    def _add_query(self, kind: str) -> None:
-        row = _QueryRow(kind=kind)
-        self._query_rows.append(row)
-        # Insert before the stretch
-        self._queries_layout.addWidget(row)
 
 
 # ── Results panel ─────────────────────────────────────────────────────────────
@@ -352,7 +583,7 @@ class TestPage(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self._runner = TestRunner(self)
+        self._runner     = TestRunner(self)
         self._is_running = False
 
         root = QVBoxLayout(self)
@@ -374,6 +605,14 @@ class TestPage(QWidget):
         subtitle.setStyleSheet(f"color: {theme.TEXT_MUTED}; font-size: 11px;")
         top.addWidget(subtitle)
         top.addStretch()
+
+        self._history_btn = QPushButton("📋  History")
+        self._history_btn.setObjectName("flat_btn")
+        self._history_btn.setFixedHeight(28)
+        self._history_btn.setCheckable(True)
+        self._history_btn.setToolTip("Browse past test runs")
+        self._history_btn.toggled.connect(self._on_history_toggled)
+        top.addWidget(self._history_btn)
 
         self._start_btn = QPushButton("▶  Start")
         self._start_btn.setObjectName("flat_btn")
@@ -404,9 +643,15 @@ class TestPage(QWidget):
 
         self._config  = _ConfigPanel()
         self._results = _ResultsPanel()
+        self._history = TestRunHistoryBrowser()
+
+        # Right side stacked: index 0 = results, 1 = history
+        self._right_stack = QStackedWidget()
+        self._right_stack.addWidget(self._results)
+        self._right_stack.addWidget(self._history)
 
         splitter.addWidget(self._config)
-        splitter.addWidget(self._results)
+        splitter.addWidget(self._right_stack)
         splitter.setStretchFactor(0, 0)
         splitter.setStretchFactor(1, 1)
         splitter.setSizes([360, 640])
@@ -422,20 +667,39 @@ class TestPage(QWidget):
         self._runner.run_finished.connect(self._on_run_finished)
         self._runner.run_stopped.connect(self._on_run_finished)
 
-    # ── Button handlers ───────────────────────────────────────────────
+    # ── Handlers ─────────────────────────────────────────────────────
+
+    @Slot(bool)
+    def _on_history_toggled(self, checked: bool) -> None:
+        self._right_stack.setCurrentIndex(1 if checked else 0)
+        self._history_btn.setText("✕  History" if checked else "📋  History")
+        if checked:
+            self._history.load()
 
     def _on_start(self) -> None:
         if self._is_running:
             return
-        self._config.reload_providers()
-        config = self._config.get_config()
-        if config is None:
-            self._show_error(
-                "Please select at least one provider and add at least one query."
+        try:
+            self._config.reload_providers()
+            config = self._config.get_config()
+            if config is None:
+                self._show_error(
+                    "Please select at least one provider and add at least one query."
+                )
+                return
+            _log.info(
+                "TestPage: starting run '%s' — %d provider(s), %d quer(ies)",
+                config.get("name"),
+                len(config.get("profile_ids", [])),
+                len(config.get("queries", [])),
             )
-            return
-        self._results.clear()
-        self._runner.start(config)
+            # Switch to live results view
+            self._history_btn.setChecked(False)
+            self._results.clear()
+            self._runner.start(config)
+        except Exception:
+            _log.exception("TestPage: _on_start failed")
+            raise
 
     def _on_stop(self) -> None:
         self._runner.stop()

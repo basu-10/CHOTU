@@ -76,7 +76,18 @@ class TestRunner(QObject):
         max_rpm     = int(config.get("max_rpm", 0))
         min_interval = (60.0 / max_rpm) if max_rpm > 0 else 0.0
 
+        _log.info(
+            "TestRunner: starting run '%s' — %d provider(s), %d quer(ies), "
+            "%d tool(s), max_rpm=%s",
+            name, len(profile_ids), len(queries), len(tool_ids),
+            max_rpm or "unlimited",
+        )
+        _log.debug("TestRunner: profile_ids=%s", profile_ids)
+        _log.debug("TestRunner: tool_ids=%s", tool_ids)
+        _log.debug("TestRunner: queries=%s", queries)
+
         run_id = db.create_test_run(name, config)
+        _log.info("TestRunner: db run_id=%s", run_id)
         self.run_started.emit(run_id)
         db.update_test_run_status(run_id, "running")
 
@@ -118,6 +129,11 @@ class TestRunner(QObject):
                 profile   = provider_cells[0]["profile"]
                 tool_ids_ = tool_ids  # same tools for all providers
 
+                _log.info(
+                    "TestRunner: provider '%s' (%s) — %d cell(s) to run",
+                    provider_cells[0]["provider_name"], profile_id, len(provider_cells),
+                )
+
                 # Create one shadow workspace for this provider
                 ws_id = db.create_workspace(
                     name=f"__testrun__{run_id[:8]}",
@@ -125,6 +141,7 @@ class TestRunner(QObject):
                     color="#444444",
                     profile_id=profile_id,
                 )
+                _log.debug("TestRunner: shadow workspace_id=%s for provider=%s", ws_id, profile_id)
                 self._shadow_workspace_ids.append(ws_id)
 
                 # Track session_id for follow-up chains
@@ -145,12 +162,20 @@ class TestRunner(QObject):
                     query_text = cell["query_text"]
                     query_kind = cell["query_kind"]
 
+                    _log.info(
+                        "TestRunner: cell %s — provider='%s' kind=%s q_idx=%d query=%r",
+                        cell_id, cell["provider_name"], query_kind,
+                        cell["query_idx"], query_text[:120],
+                    )
+
                     # Determine session_id
                     if query_kind == "followup" and followup_session_id:
                         session_id = followup_session_id
+                        _log.debug("TestRunner: cell %s reusing followup session_id=%s", cell_id, session_id)
                     else:
                         session_id          = db.create_session(ws_id, title=query_text[:60])
                         followup_session_id = session_id
+                        _log.debug("TestRunner: cell %s new session_id=%s", cell_id, session_id)
 
                     db.update_test_cell(cell_id, "running")
                     self.cell_started.emit(
@@ -172,10 +197,19 @@ class TestRunner(QObject):
                                     "detail": step.detail,
                                     "meta":   step.meta,
                                 })
+                                _log.debug(
+                                    "TestRunner: cell %s step [%s] %s",
+                                    cell_id, step.kind, step.label,
+                                )
                                 self.cell_step.emit(run_id, cell_id, step)
                             elif kind == "done":
                                 _, reply, _, run_meta = item
                                 latency = run_meta.get("latency_s", 0.0)
+                                _log.info(
+                                    "TestRunner: cell %s DONE — latency=%.2fs steps=%d "
+                                    "answer_len=%d",
+                                    cell_id, latency, len(steps_acc), len(reply),
+                                )
                                 db.update_test_cell(
                                     cell_id, "done",
                                     steps=steps_acc,
@@ -185,19 +219,25 @@ class TestRunner(QObject):
                                 self.cell_done.emit(run_id, cell_id, reply, float(latency))
                             elif kind == "error":
                                 err = item[1]
+                                _log.error(
+                                    "TestRunner: cell %s ERROR (stream) — %s", cell_id, err
+                                )
                                 db.update_test_cell(cell_id, "error", error=err)
                                 self.cell_error.emit(run_id, cell_id, err)
                     except Exception as exc:
-                        _log.exception("TestRunner: cell %s failed: %s", cell_id, exc)
+                        _log.exception("TestRunner: cell %s EXCEPTION — %s", cell_id, exc)
                         db.update_test_cell(cell_id, "error", error=str(exc))
                         self.cell_error.emit(run_id, cell_id, str(exc))
 
         finally:
+            _log.info("TestRunner: run %s finalising (stop_flag=%s)", run_id, self._stop_flag)
             self._cleanup_shadow_workspaces()
             if self._stop_flag:
+                _log.info("TestRunner: run %s STOPPED by user", run_id)
                 db.update_test_run_status(run_id, "stopped")
                 self.run_stopped.emit(run_id)
             else:
+                _log.info("TestRunner: run %s FINISHED", run_id)
                 db.update_test_run_status(run_id, "done")
                 self.run_finished.emit(run_id)
 

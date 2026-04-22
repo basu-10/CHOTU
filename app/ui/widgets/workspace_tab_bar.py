@@ -76,13 +76,13 @@ class WorkspaceTabBar(QWidget):
         self._tab_widgets:     dict[str, _WorkspaceTab] = {}
 
         outer = QHBoxLayout(self)
-        outer.setContentsMargins(12, 5, 12, 0)
-        outer.setSpacing(8)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
 
         surface = QFrame()
         surface.setObjectName("tab_bar_surface")
         surface_layout = QHBoxLayout(surface)
-        surface_layout.setContentsMargins(10, 5, 8, 5)
+        surface_layout.setContentsMargins(12, 5, 10, 5)
         surface_layout.setSpacing(8)
         outer.addWidget(surface, 1)
 
