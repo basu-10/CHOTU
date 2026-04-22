@@ -398,7 +398,7 @@ class MainWindow(QMainWindow):
             get_session_folder(self._current_workspace_id, session_id)
         )
         messages = db.get_messages(session_id)
-        self._chat_panel.load_session(messages)
+        self._chat_panel.load_session(messages, session_id)
         self._chat_panel.show_fork_button(len(messages) > 0)
         self._steps_panel.clear_steps()
 
@@ -595,8 +595,9 @@ class MainWindow(QMainWindow):
             log.warning("edit rewind: reset_thread_history failed: %s", exc)
 
         # Reload chat panel from the now-truncated DB history
+        self._chat_panel.invalidate_session(self._current_session_id)
         messages = db.get_messages(self._current_session_id)
-        self._chat_panel.load_session(messages)
+        self._chat_panel.load_session(messages, self._current_session_id)
         self._steps_panel.clear_steps()
         self._chat_panel.show_fork_button(len(messages) > 0)
 

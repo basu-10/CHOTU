@@ -1,5 +1,17 @@
 # CHOTU
 
+## Getting Started
+
+Requirements: Windows, Python 3.10 or later (with "Add to PATH" ticked during install).
+
+1. Clone or download and unzip the repository.
+2. Double-click **setup.cmd** — this creates a local virtual environment and installs all dependencies. It only needs to be run once (or after pulling updates that change `requirements.txt`).
+3. Double-click **start_CHOTU.cmd** to launch the app.
+
+No other installation or configuration is needed to open the app. To connect a model, open the settings dialog inside the app and create a connection profile for your provider (LM Studio, Ollama, or OpenRouter).
+
+---
+
 CHOTU is a modular PySide6 desktop app for running multiple workflow-specific workspaces from one interface. Each workspace owns a fixed tool set, keeps its own chat history, and gives users a split view of conversation, readable execution steps, and detailed logs.
 
 ## What It Does

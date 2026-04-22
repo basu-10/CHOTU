@@ -8,7 +8,7 @@ from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QFrame, QHBoxLayout, QMenu, QPushButton, QScrollArea,
-    QTextEdit, QVBoxLayout, QLabel, QWidget,
+    QStackedWidget, QTextEdit, QVBoxLayout, QLabel, QWidget,
 )
 
 from app.ui import theme
@@ -22,27 +22,27 @@ class ChatPanel(QWidget):
     retry_requested = Signal(str)
     edit_requested  = Signal(str, str)
 
+    _MAX_CACHE: int = 12  # max rendered sessions kept in memory
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self._is_busy = False
         self._fork_enabled = False
         self._pills_user_hidden = False
+        # Session render cache: keeps QScrollArea widgets alive across switches
+        self._session_cache: dict[str, tuple] = {}   # session_id -> (QScrollArea, QVBoxLayout)
+        self._cache_order: list[str] = []
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(10)
 
-        # Scroll area for bubbles
-        self._msg_scroll = QScrollArea()
-        self._msg_scroll.setWidgetResizable(True)
-        self._msg_scroll.setFrameShape(QFrame.NoFrame)
-        self._bubble_container = QWidget()
-        self._bubble_container.setObjectName("chat_canvas")
-        self._bubble_layout = QVBoxLayout(self._bubble_container)
-        self._bubble_layout.setContentsMargins(16, 16, 16, 16)
-        self._bubble_layout.setSpacing(8)
-        self._bubble_layout.addStretch()
-        self._msg_scroll.setWidget(self._bubble_container)
-        layout.addWidget(self._msg_scroll, 1)
+        # Stacked widget — one scroll-page per cached session
+        self._chat_stack = QStackedWidget()
+        layout.addWidget(self._chat_stack, 1)
+
+        # Initial placeholder page (replaced on first load_session call)
+        self._msg_scroll, self._bubble_container, self._bubble_layout = self._make_scroll_page()
+        self._chat_stack.addWidget(self._msg_scroll)
 
         # Typing indicator
         self._typing = QLabel("Agent is thinking...")
@@ -98,15 +98,67 @@ class ChatPanel(QWidget):
 
     # Public API
 
-    def load_session(self, messages):
-        self.clear()
+    def _make_scroll_page(self):
+        """Create a fresh (scroll_area, bubble_container, bubble_layout) triple."""
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        container = QWidget()
+        container.setObjectName("chat_canvas")
+        blay = QVBoxLayout(container)
+        blay.setContentsMargins(16, 16, 16, 16)
+        blay.setSpacing(8)
+        blay.addStretch()
+        scroll.setWidget(container)
+        return scroll, container, blay
+
+    def load_session(self, messages, session_id=None):
+        """Render messages into the chat area, using a cached scroll page if available."""
+        if session_id and session_id in self._session_cache:
+            scroll, blay = self._session_cache[session_id]
+            self._msg_scroll = scroll
+            self._bubble_layout = blay
+            self._bubble_container = scroll.widget()
+            self._chat_stack.setCurrentWidget(scroll)
+            self._cache_order.remove(session_id)
+            self._cache_order.append(session_id)
+            QTimer.singleShot(80, self._scroll_to_last_user)
+            return
+
+        scroll, container, blay = self._make_scroll_page()
+        self._msg_scroll = scroll
+        self._bubble_container = container
+        self._bubble_layout = blay
+
         for msg in messages:
             if msg["role"] in ("user", "assistant"):
                 self.append_bubble(
                     msg["role"], msg["content"],
                     msg.get("metadata"), msg.get("id"),
                 )
+
+        if session_id:
+            if len(self._session_cache) >= self._MAX_CACHE:
+                oldest = self._cache_order.pop(0)
+                old_scroll, _ = self._session_cache.pop(oldest)
+                self._chat_stack.removeWidget(old_scroll)
+                old_scroll.deleteLater()
+            self._chat_stack.addWidget(scroll)
+            self._session_cache[session_id] = (scroll, blay)
+            self._cache_order.append(session_id)
+        else:
+            self._chat_stack.addWidget(scroll)
+
+        self._chat_stack.setCurrentWidget(scroll)
         QTimer.singleShot(80, self._scroll_to_last_user)
+
+    def invalidate_session(self, session_id: str) -> None:
+        """Remove a session's cached scroll page so the next load rebuilds from DB."""
+        if session_id in self._session_cache:
+            scroll, _ = self._session_cache.pop(session_id)
+            self._cache_order.remove(session_id)
+            self._chat_stack.removeWidget(scroll)
+            scroll.deleteLater()
 
     def load_prompts(self, workspace_id):
         self._pills_user_hidden = False
