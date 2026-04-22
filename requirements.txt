@@ -17,3 +17,4 @@ beautifulsoup4
 html2text
 python-pptx
 Pillow
+openpyxl
