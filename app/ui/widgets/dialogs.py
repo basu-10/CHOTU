@@ -24,7 +24,15 @@ from PySide6.QtWidgets import (
 )
 
 import app.core.database as db
-from app.core.config import get_theme_mode, load_config, save_config, get_tool_settings, save_tool_settings
+from app.core.config import (
+    get_max_batch_searches,
+    get_save_dir,
+    get_theme_mode,
+    get_tool_settings,
+    save_tool_settings,
+    set_max_batch_searches,
+    set_save_location,
+)
 from app.ui import theme
 from app.ui.widgets.auto_text_browser import AutoTextBrowser
 
@@ -1217,9 +1225,8 @@ class SettingsDialog(QDialog):
     # ══════════════════════════════════════════════════════════════════
 
     def _load_general_settings(self) -> None:
-        cfg = load_config()
-        self._save_loc_edit.setText(cfg.get("save_location", "~/Documents/tinyAgent"))
-        self._max_searches_edit.setText(str(cfg.get("max_batch_searches", 8)))
+        self._save_loc_edit.setText(str(get_save_dir()))
+        self._max_searches_edit.setText(str(get_max_batch_searches()))
         mode = get_theme_mode()
         if mode == "auto":
             self._theme_auto_rb.setChecked(True)
@@ -1244,10 +1251,10 @@ class SettingsDialog(QDialog):
 
     def _apply_save_location(self) -> None:
         path = self._save_loc_edit.text().strip() or "~/Documents/tinyAgent"
-        cfg = load_config()
-        cfg["save_location"] = path
-        save_config(cfg)
-        QMessageBox.information(self, "Saved", f"Save location updated to:\n{path}")
+        set_save_location(path)
+        saved_path = str(get_save_dir())
+        self._save_loc_edit.setText(saved_path)
+        QMessageBox.information(self, "Saved", f"Save location updated to:\n{saved_path}")
 
     def _apply_max_searches(self) -> None:
         raw = self._max_searches_edit.text().strip()
@@ -1258,9 +1265,8 @@ class SettingsDialog(QDialog):
         except ValueError:
             QMessageBox.warning(self, "Invalid value", "Please enter a whole number ≥ 0.")
             return
-        cfg = load_config()
-        cfg["max_batch_searches"] = val
-        save_config(cfg)
+        set_max_batch_searches(val)
+        self._max_searches_edit.setText(str(get_max_batch_searches()))
         label = "unlimited" if val == 0 else str(val)
         QMessageBox.information(self, "Saved", f"Max searches per query set to: {label}")
 

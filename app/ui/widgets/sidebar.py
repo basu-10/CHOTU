@@ -19,9 +19,10 @@ from app.ui.widgets.flow_layout import FlowLayout
 
 
 class Sidebar(QFrame):
-    session_selected      = Signal(str)   # session_id
-    new_session_requested = Signal()
-    toggle_requested      = Signal()      # collapse/expand
+    session_selected          = Signal(str)   # session_id
+    new_session_requested     = Signal()
+    toggle_requested          = Signal()      # collapse/expand
+    workspace_settings_requested = Signal()  # open workspace settings popover
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -58,11 +59,22 @@ class Sidebar(QFrame):
         summary_label.setObjectName("section_label")
         summary_layout.addWidget(summary_label)
 
+        ws_name_row = QHBoxLayout()
+        ws_name_row.setContentsMargins(0, 0, 0, 0)
+        ws_name_row.setSpacing(4)
         self._workspace_name = QLabel("Select a workspace")
         self._workspace_name.setStyleSheet(
             f"color: {theme.TEXT_PRIMARY}; font-size: 15px; font-weight: 700;"
         )
-        summary_layout.addWidget(self._workspace_name)
+        ws_name_row.addWidget(self._workspace_name, 1)
+
+        self._ws_settings_btn = QPushButton("⚙")
+        self._ws_settings_btn.setFixedSize(22, 22)
+        self._ws_settings_btn.setObjectName("flat_btn")
+        self._ws_settings_btn.setToolTip("Workspace settings (rename, colour, tools, archive…)")
+        self._ws_settings_btn.clicked.connect(self.workspace_settings_requested)
+        ws_name_row.addWidget(self._ws_settings_btn)
+        summary_layout.addLayout(ws_name_row)
 
         self._workspace_meta = QLabel("Each workspace keeps its own chats and fixed tool set.")
         self._workspace_meta.setWordWrap(True)
@@ -172,19 +184,28 @@ class Sidebar(QFrame):
             if s.get("parent_session_id") and s["parent_session_id"] not in session_map
         }
 
-        ordered: list[tuple[dict, bool]] = []  # (session, is_fork_indent)
+        ordered: list[tuple[dict, bool, bool]] = []  # (session, is_fork_indent, is_first_fork)
         for root in roots:
             is_orphan_fork = root["id"] in orphan_fork_ids
-            ordered.append((root, is_orphan_fork))
-            for child in sorted(children_map.get(root["id"], []), key=lambda x: x["created_at"]):
-                ordered.append((child, True))
+            ordered.append((root, is_orphan_fork, False))
+            children = sorted(children_map.get(root["id"], []), key=lambda x: x["created_at"])
+            for idx, child in enumerate(children):
+                ordered.append((child, True, idx == 0))
 
         _dark = theme.TEXT_MUTED  # colour for fork items
 
-        for s, is_fork in ordered:
+        for s, is_fork, is_first_fork in ordered:
+            if is_first_fork:
+                # Non-selectable group header for the fork chain
+                sep_item = QListWidgetItem("  └─ branches")
+                sep_item.setFlags(Qt.ItemFlag.NoItemFlags)
+                sep_item.setForeground(QColor(theme.BORDER_COLOR))
+                sep_item.setToolTip("Forked sessions from the chat above")
+                sep_item.setData(Qt.UserRole, None)
+                self._list.addItem(sep_item)
             if is_fork:
-                display = f"  ⑂  {s['title']}"
-                tooltip = f"⑂ Fork\n{s['title']}\nUpdated {s['updated_at'].replace('T', ' ')[:16]}"
+                display = f"    ⤶  {s['title']}"
+                tooltip = f"⤶ Fork\n{s['title']}\nUpdated {s['updated_at'].replace('T', ' ')[:16]}"
             else:
                 display = s["title"]
                 tooltip = f"{s['title']}\nUpdated {s['updated_at'].replace('T', ' ')[:16]}"
@@ -244,22 +265,38 @@ class Sidebar(QFrame):
         if not item:
             return
         session_id = item.data(Qt.UserRole)
+        if not session_id:  # separator / group header
+            return
         menu = QMenu(self)
-        rename_act = menu.addAction("Rename")
-        delete_act = menu.addAction("Delete")
+        rename_act  = menu.addAction("Rename")
+        menu.addSeparator()
+        archive_act = menu.addAction("📂  Archive Session")
+        delete_act  = menu.addAction("Delete")
         action = menu.exec(self._list.mapToGlobal(pos))
         if action == rename_act:
             self._rename(session_id, item)
+        elif action == archive_act:
+            self._archive(session_id)
         elif action == delete_act:
             self._delete(session_id)
 
     def _rename(self, session_id: str, item: QListWidgetItem) -> None:
         text, ok = QInputDialog.getText(
-            self, "Rename Chat", "New name:", text=item.text()
+            self, "Rename Chat", "New name:", text=item.text().strip().lstrip("⤶").strip()
         )
         if ok and text.strip():
             db.rename_session(session_id, text.strip())
-            item.setText(text.strip())
+            self.refresh(self._current_workspace_id)
+
+    def _archive(self, session_id: str) -> None:
+        reply = QMessageBox.question(
+            self, "Archive Chat",
+            "Archive this chat session? It will be hidden but not deleted.",
+            QMessageBox.Yes | QMessageBox.No,
+        )
+        if reply == QMessageBox.Yes:
+            db.archive_session(session_id)
+            self.refresh(self._current_workspace_id)
 
     def _delete(self, session_id: str) -> None:
         reply = QMessageBox.question(

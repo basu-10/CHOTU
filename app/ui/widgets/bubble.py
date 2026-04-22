@@ -11,8 +11,9 @@ from __future__ import annotations
 import re
 
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QContextMenuEvent
 from PySide6.QtWidgets import (
-    QApplication, QFrame, QHBoxLayout, QLabel,
+    QApplication, QFrame, QHBoxLayout, QLabel, QMenu,
     QPushButton, QSizePolicy, QTextEdit, QVBoxLayout, QWidget,
 )
 
@@ -238,6 +239,10 @@ class MessageBubble(QFrame):
         normalised = re.sub(r'<br\s*/?>', '\n', content, flags=re.IGNORECASE)
         text_view.setMarkdown(normalised)
         text_view.setStyleSheet("QTextBrowser { background: transparent; border: none; }")
+        text_view.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        text_view.customContextMenuRequested.connect(
+            lambda pos: self._show_context_menu(text_view.mapToGlobal(pos))
+        )
         vl.addWidget(text_view)
 
         # ── action bar ────────────────────────────────────────────────
@@ -364,3 +369,38 @@ class MessageBubble(QFrame):
     def _on_edit_cancel(self) -> None:
         self._edit_zone.hide()
         self._text_view.show()
+
+    # ── Context menu ─────────────────────────────────────────────────────────
+
+    def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+        self._show_context_menu(event.globalPos())
+
+    def _show_context_menu(self, global_pos) -> None:
+        from app.ui.widgets.dialogs import MetadataDialog
+        menu = QMenu(self)
+        copy_act = menu.addAction("⎘  Copy message")
+        if self._is_user:
+            menu.addSeparator()
+            edit_act  = menu.addAction("✎  Edit and resend")
+            retry_act = menu.addAction("↺  Retry this message")
+        else:
+            menu.addSeparator()
+            fork_act = menu.addAction("⎇  Fork chat from here")
+        if not self._is_user or self._metadata:
+            menu.addSeparator()
+            details_act = menu.addAction("ⓘ  Show details")
+        action = menu.exec(global_pos)
+        if action is None:
+            return
+        if action == copy_act:
+            QApplication.clipboard().setText(self._content)
+        elif self._is_user:
+            if action == edit_act:
+                self._on_edit_click()
+            elif action == retry_act:
+                self.retry_requested.emit(self._content)
+        else:
+            if action == fork_act:
+                self.fork_requested.emit(self._message_id)
+            elif (not self._is_user or self._metadata) and action == details_act:
+                MetadataDialog(self._metadata, parent=self).exec()

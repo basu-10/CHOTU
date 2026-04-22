@@ -15,9 +15,23 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from app.core.config import _PROJECT_ROOT, get_session_folder, get_workspace_folder
+from app.core.config import (
+    _PROJECT_ROOT,
+    get_default_tool_settings,
+    load_legacy_config,
+    normalize_save_dir,
+)
+from app.core.config import get_session_folder, get_workspace_folder
 
 DB_PATH = _PROJECT_ROOT / "chat_history.db"
+
+_APP_PREF_DEFAULTS: dict[str, object] = {
+    "theme_mode": "dark",
+    "save_location": "~/Documents/tinyAgent",
+    "max_batch_searches": 4,
+    "tool_settings": get_default_tool_settings(),
+    "testspace.last_state": {},
+}
 
 
 def _connect() -> sqlite3.Connection:
@@ -30,6 +44,62 @@ def _connect() -> sqlite3.Connection:
 
 def _now() -> str:
     return datetime.utcnow().isoformat()
+
+
+def _pref_default(key: str):
+    value = _APP_PREF_DEFAULTS.get(key)
+    return json.loads(json.dumps(value)) if value is not None else None
+
+
+def _normalize_pref_value(key: str, value):
+    if key == "theme_mode":
+        return value if value in ("auto", "dark", "light") else _pref_default(key)
+    if key == "save_location":
+        if not isinstance(value, str) or not value.strip():
+            return _pref_default(key)
+        return normalize_save_dir(value.strip())
+    if key == "max_batch_searches":
+        try:
+            parsed = int(value)
+        except (TypeError, ValueError):
+            return _pref_default(key)
+        return max(0, parsed)
+    if key in ("tool_settings", "testspace.last_state"):
+        return value if isinstance(value, dict) else _pref_default(key)
+    return value
+
+
+def _seed_preference(conn: sqlite3.Connection, key: str, value) -> None:
+    conn.execute(
+        """
+        INSERT OR IGNORE INTO app_preferences (key, value_json, updated_at)
+        VALUES (?,?,?)
+        """,
+        (key, json.dumps(value), _now()),
+    )
+
+
+def _migrate_legacy_preferences(conn: sqlite3.Connection) -> None:
+    legacy_cfg = load_legacy_config()
+    if not legacy_cfg:
+        for key, value in _APP_PREF_DEFAULTS.items():
+            _seed_preference(conn, key, _normalize_pref_value(key, value))
+        return
+
+    legacy_theme_mode = legacy_cfg.get("theme_mode")
+    if legacy_theme_mode not in ("auto", "dark", "light"):
+        legacy_theme_mode = "dark" if legacy_cfg.get("dark_mode", True) else "light"
+
+    legacy_tool_settings = legacy_cfg.get("tool_settings", _pref_default("tool_settings"))
+    migrated = {
+        "theme_mode": legacy_theme_mode,
+        "save_location": legacy_cfg.get("save_location", _pref_default("save_location")),
+        "max_batch_searches": legacy_cfg.get("max_batch_searches", _pref_default("max_batch_searches")),
+        "tool_settings": legacy_tool_settings,
+        "testspace.last_state": _pref_default("testspace.last_state"),
+    }
+    for key, value in migrated.items():
+        _seed_preference(conn, key, _normalize_pref_value(key, value))
 
 
 def init_db() -> None:
@@ -162,7 +232,25 @@ def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_prompt_templates_workspace
             ON prompt_templates(workspace_id, sort_order)
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS app_preferences (
+                key        TEXT PRIMARY KEY,
+                value_json TEXT NOT NULL DEFAULT '{}',
+                updated_at TEXT NOT NULL
+            )
+        """)
+        _migrate_legacy_preferences(conn)
         conn.commit()
+        # Migration: add archived columns
+        for migration_sql in (
+            "ALTER TABLE workspaces ADD COLUMN archived INTEGER NOT NULL DEFAULT 0",
+            "ALTER TABLE sessions   ADD COLUMN archived INTEGER NOT NULL DEFAULT 0",
+        ):
+            try:
+                conn.execute(migration_sql)
+                conn.commit()
+            except sqlite3.OperationalError:
+                pass  # already exists
 
 
 _WORKSPACE_COLORS = [
@@ -194,10 +282,11 @@ def create_workspace(
     return ws_id
 
 
-def list_workspaces() -> list[dict]:
+def list_workspaces(include_archived: bool = False) -> list[dict]:
+    clause = "" if include_archived else "WHERE archived=0"
     with _connect() as conn:
         rows = conn.execute(
-            "SELECT id, name, color, tool_ids, profile_id, created_at FROM workspaces ORDER BY created_at"
+            f"SELECT id, name, color, tool_ids, profile_id, created_at, archived FROM workspaces {clause} ORDER BY created_at"
         ).fetchall()
     result = []
     for r in rows:
@@ -210,7 +299,7 @@ def list_workspaces() -> list[dict]:
 def get_workspace(workspace_id: str) -> dict | None:
     with _connect() as conn:
         row = conn.execute(
-            "SELECT id, name, color, tool_ids, profile_id, created_at FROM workspaces WHERE id=?",
+            "SELECT id, name, color, tool_ids, profile_id, created_at, archived FROM workspaces WHERE id=?",
             (workspace_id,),
         ).fetchone()
     if not row:
@@ -264,6 +353,18 @@ def delete_workspace(workspace_id: str) -> None:
         conn.commit()
 
 
+def archive_workspace(workspace_id: str) -> None:
+    with _connect() as conn:
+        conn.execute("UPDATE workspaces SET archived=1 WHERE id=?", (workspace_id,))
+        conn.commit()
+
+
+def unarchive_workspace(workspace_id: str) -> None:
+    with _connect() as conn:
+        conn.execute("UPDATE workspaces SET archived=0 WHERE id=?", (workspace_id,))
+        conn.commit()
+
+
 def count_workspace_sessions(workspace_id: str) -> int:
     with _connect() as conn:
         row = conn.execute(
@@ -305,10 +406,23 @@ def delete_session(session_id: str) -> None:
         conn.commit()
 
 
-def list_sessions(workspace_id: str) -> list[dict]:
+def archive_session(session_id: str) -> None:
+    with _connect() as conn:
+        conn.execute("UPDATE sessions SET archived=1, updated_at=? WHERE id=?", (_now(), session_id))
+        conn.commit()
+
+
+def unarchive_session(session_id: str) -> None:
+    with _connect() as conn:
+        conn.execute("UPDATE sessions SET archived=0, updated_at=? WHERE id=?", (_now(), session_id))
+        conn.commit()
+
+
+def list_sessions(workspace_id: str, include_archived: bool = False) -> list[dict]:
+    clause = "" if include_archived else " AND archived=0"
     with _connect() as conn:
         rows = conn.execute(
-            "SELECT id, workspace_id, thread_id, title, parent_session_id, created_at, updated_at FROM sessions WHERE workspace_id=? ORDER BY updated_at DESC",
+            f"SELECT id, workspace_id, thread_id, title, parent_session_id, created_at, updated_at, archived FROM sessions WHERE workspace_id=?{clause} ORDER BY updated_at DESC",
             (workspace_id,),
         ).fetchall()
     return [dict(r) for r in rows]
@@ -616,6 +730,48 @@ def get_usage_stats() -> dict:
         "per_workspace": per_workspace,
         "total_runs":    total_runs,
     }
+
+
+def get_testspace_state() -> dict:
+    value = get_app_preference("testspace.last_state", _pref_default("testspace.last_state"))
+    return value if isinstance(value, dict) else {}
+
+
+def save_testspace_state(state: dict) -> None:
+    set_app_preference("testspace.last_state", state if isinstance(state, dict) else {})
+
+
+def get_app_preference(key: str, default=None):
+    fallback = _pref_default(key) if default is None else default
+    with _connect() as conn:
+        row = conn.execute(
+            "SELECT value_json FROM app_preferences WHERE key=?",
+            (key,),
+        ).fetchone()
+    if not row:
+        return json.loads(json.dumps(fallback)) if isinstance(fallback, (dict, list)) else fallback
+    try:
+        parsed = json.loads(row["value_json"])
+    except Exception:
+        parsed = fallback
+    normalized = _normalize_pref_value(key, parsed)
+    return json.loads(json.dumps(normalized)) if isinstance(normalized, (dict, list)) else normalized
+
+
+def set_app_preference(key: str, value) -> None:
+    normalized = _normalize_pref_value(key, value)
+    with _connect() as conn:
+        conn.execute(
+            """
+            INSERT INTO app_preferences (key, value_json, updated_at)
+            VALUES (?,?,?)
+            ON CONFLICT(key) DO UPDATE SET
+                value_json=excluded.value_json,
+                updated_at=excluded.updated_at
+            """,
+            (key, json.dumps(normalized), _now()),
+        )
+        conn.commit()
 
 
 # ── Prompt templates ──────────────────────────────────────────────────────────

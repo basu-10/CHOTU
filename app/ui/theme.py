@@ -18,7 +18,7 @@ from PySide6.QtCore import QObject, Signal
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QApplication
 
-from app.core.config import get_theme_mode, load_config, save_config
+from app.core.config import get_theme_mode
 
 
 def is_system_dark() -> bool:
@@ -573,6 +573,18 @@ QPushButton#kebab_btn:hover {{
     background-color: {bg_lt};
     color: {txt};
 }}
+QPushButton#pill_caret_btn {{
+    background-color: transparent;
+    border: 1px solid {border};
+    border-radius: 11px;
+    color: {muted};
+    font-size: 12px;
+    padding: 0;
+}}
+QPushButton#pill_caret_btn:hover {{
+    border-color: {acc};
+    color: {acc};
+}}
 QLabel#section_label {{
     color: {sec_lbl};
     font-size: 10px;
@@ -710,7 +722,7 @@ STYLESHEET: str = build_stylesheet(_DARK)
 
 def apply_theme(dark: bool) -> None:
     """
-    Switch the application theme at runtime and persist the choice to config.yaml.
+    Switch the application theme at runtime and persist the choice to the database.
 
     Updates all module-level colour globals and re-applies the QSS stylesheet.
     Widgets created *after* this call automatically receive the new colours.
@@ -751,9 +763,5 @@ def apply_theme(dark: bool) -> None:
         palette.setColor(QPalette.Highlight,       QColor(ACCENT))
         palette.setColor(QPalette.HighlightedText, QColor("#ffffff"))
         app.setPalette(palette)
-
-    cfg = load_config()
-    cfg["dark_mode"] = dark          # keep legacy key in sync
-    save_config(cfg)
 
     emitter.theme_changed.emit(dark)

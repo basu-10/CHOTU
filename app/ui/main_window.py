@@ -138,6 +138,10 @@ class MainWindow(QMainWindow):
         self._sidebar.session_selected.connect(self._on_session_selected)
         self._sidebar.new_session_requested.connect(self._on_new_session)
         self._sidebar.toggle_requested.connect(self._toggle_sidebar)
+        self._sidebar.workspace_settings_requested.connect(self._on_sidebar_workspace_settings)
+
+        self._ws_tab_bar.workspace_archived.connect(self._on_workspace_archived_or_deleted)
+        self._ws_tab_bar.workspace_deleted.connect(self._on_workspace_archived_or_deleted)
 
         self._steps_panel.toggle_requested.connect(self._toggle_steps_panel)
         self._main_splitter.splitterMoved.connect(self._on_splitter_moved)
@@ -213,6 +217,27 @@ class MainWindow(QMainWindow):
 
         dlg = ConnectionProfilesDialog(self)
         dlg.exec()
+
+    def _on_sidebar_workspace_settings(self) -> None:
+        """Open the workspace settings popover for the currently active workspace."""
+        ws_id = self._current_workspace_id
+        if ws_id:
+            self._ws_tab_bar._open_settings(ws_id)
+
+    def _on_workspace_archived_or_deleted(self, workspace_id: str) -> None:
+        """After a workspace is archived or deleted, refresh sidebar and switch context."""
+        remaining = db.list_workspaces()
+        if remaining:
+            new_id = remaining[0]["id"]
+            if new_id != self._current_workspace_id:
+                self._switch_to_workspace(new_id)
+            else:
+                self._sidebar.refresh(self._current_workspace_id)
+        else:
+            self._current_workspace_id = None
+            self._current_session_id = None
+            self._sidebar.refresh(None)
+            self._show_home_page()
 
     def _show_home_page(self) -> None:
         self._content_stack.setCurrentWidget(self._home_page)

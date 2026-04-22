@@ -56,9 +56,10 @@ CHOTU is a modular PySide6 desktop app for running multiple workflow-specific wo
 
 ## Configuration
 
-- Core settings are stored in config.yaml.
+- Built-in defaults are stored in default_configs.yaml.
+- User preferences are stored in SQLite alongside the rest of the app state.
 - Connection profiles are managed from the in-app settings dialog.
-- Theme choice, save location, and model connectivity settings persist between runs.
+- Theme choice, save location, tool settings, and other UI preferences persist in the database between runs.
 
 ## Tools
 

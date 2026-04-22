@@ -22,7 +22,8 @@ Tech stack
   YouTube          youtube-transcript-api
   arXiv            arxiv Python library
   Persistence      SQLite — chat_history.db (UI read-model) + checkpoints.db (LangGraph)
-  Config           YAML (config.yaml at project root)
+  Defaults         YAML (default_configs.yaml at project root)
+  Preferences      SQLite (chat_history.db -> app_preferences)
   Slides           python-pptx (PPT output), Pillow (PNG image output)
   Notifications    Qt signal bus (PySide6 QObject) with debouncing; toasts rendered in UI
   Async            qasync merges asyncio event loop with Qt main thread

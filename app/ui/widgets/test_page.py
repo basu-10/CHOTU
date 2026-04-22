@@ -17,6 +17,8 @@ Right panel (stacked, ~62%):
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import (
     QCheckBox, QFrame, QHBoxLayout, QLabel,
@@ -63,8 +65,14 @@ def _hline() -> QFrame:
 class _StandaloneGroup(QFrame):
     """A single standalone query field."""
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        text: str = "",
+        on_change: Callable[[], None] | None = None,
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
+        self._on_change = on_change
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(6)
@@ -80,6 +88,8 @@ class _StandaloneGroup(QFrame):
         self._text.setPlaceholderText("Enter standalone query… (runs in a fresh session)")
         self._text.setFixedHeight(52)
         self._text.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self._text.setPlainText(text)
+        self._text.textChanged.connect(self._notify_changed)
         layout.addWidget(self._text, 1)
 
         rm = QPushButton("✕")
@@ -93,7 +103,18 @@ class _StandaloneGroup(QFrame):
         text = self._text.toPlainText().strip()
         return [{"text": text, "kind": "standalone"}] if text else []
 
+    def export_state(self) -> dict:
+        return {
+            "type": "standalone",
+            "text": self._text.toPlainText(),
+        }
+
+    def _notify_changed(self) -> None:
+        if self._on_change:
+            self._on_change()
+
     def _remove(self) -> None:
+        self._notify_changed()
         self.setParent(None)   # type: ignore[arg-type]
         self.deleteLater()
 
@@ -101,8 +122,14 @@ class _StandaloneGroup(QFrame):
 class _FollowupGroup(QFrame):
     """A follow-up chain: first field starts a new session, rest are follow-ups."""
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        fields: list[str] | None = None,
+        on_change: Callable[[], None] | None = None,
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
+        self._on_change = on_change
         self._fields: list[QTextEdit] = []
 
         outer = QVBoxLayout(self)
@@ -137,11 +164,17 @@ class _FollowupGroup(QFrame):
         self._fields_layout.setSpacing(4)
         outer.addLayout(self._fields_layout)
 
-        # Always start with 2 fields
-        self._add_field("Starting question (opens a fresh session)", is_start=True)
-        self._add_field("Follow-up query (continues from the starting question above)")
+        initial_fields = fields or ["", ""]
+        for index, value in enumerate(initial_fields):
+            self._add_field(
+                "Starting question (opens a fresh session)"
+                if index == 0 else
+                ("Follow-up query (continues from the starting question above)" if index == 1 else f"Follow-up query #{index + 1}  (continues from #{index})"),
+                is_start=index == 0,
+                text=value,
+            )
 
-    def _add_field(self, placeholder: str, is_start: bool = False) -> None:
+    def _add_field(self, placeholder: str, is_start: bool = False, text: str = "") -> None:
         row = QHBoxLayout()
         row.setSpacing(6)
 
@@ -162,6 +195,8 @@ class _FollowupGroup(QFrame):
         field.setPlaceholderText(placeholder)
         field.setFixedHeight(48)
         field.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        field.setPlainText(text)
+        field.textChanged.connect(self._notify_changed)
         row.addWidget(field, 1)
 
         self._fields.append(field)
@@ -170,6 +205,7 @@ class _FollowupGroup(QFrame):
     def _add_followup_field(self) -> None:
         n = len(self._fields)
         self._add_field(f"Follow-up query #{n}  (continues from #{n - 1})")
+        self._notify_changed()
 
     def get_queries(self) -> list[dict]:
         results = []
@@ -182,7 +218,18 @@ class _FollowupGroup(QFrame):
                 })
         return results
 
+    def export_state(self) -> dict:
+        return {
+            "type": "followup",
+            "fields": [field.toPlainText() for field in self._fields],
+        }
+
+    def _notify_changed(self) -> None:
+        if self._on_change:
+            self._on_change()
+
     def _remove(self) -> None:
+        self._notify_changed()
         self.setParent(None)   # type: ignore[arg-type]
         self.deleteLater()
 
@@ -192,10 +239,16 @@ class _FollowupGroup(QFrame):
 class _ProviderRow(QWidget):
     """Checkbox + expandable details for one connection profile."""
 
-    def __init__(self, profile: dict, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        profile: dict,
+        on_change: Callable[[], None] | None = None,
+        parent: QWidget | None = None,
+    ) -> None:
         super().__init__(parent)
         self._profile  = profile
         self._expanded = False
+        self._on_change = on_change
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
@@ -204,6 +257,7 @@ class _ProviderRow(QWidget):
         # checkbox (left, handles its own click)
         self._checkbox = QCheckBox()
         self._checkbox.setChecked(True)
+        self._checkbox.toggled.connect(self._notify_changed)
 
         # right clickable area (expand/collapse)
         right_area = QWidget()
@@ -292,6 +346,13 @@ class _ProviderRow(QWidget):
     def is_checked(self) -> bool:
         return self._checkbox.isChecked()
 
+    def set_checked(self, checked: bool) -> None:
+        self._checkbox.setChecked(checked)
+
+    def _notify_changed(self) -> None:
+        if self._on_change:
+            self._on_change()
+
 
 # ── Config panel ──────────────────────────────────────────────────────────────
 
@@ -311,6 +372,9 @@ class _ConfigPanel(QWidget):
         self._provider_rows:  list[_ProviderRow] = []
         self._tool_checks:    dict[str, QCheckBox] = {}
         self._query_groups:   list[QWidget] = []   # _StandaloneGroup | _FollowupGroup
+        self._is_restoring_state = False
+        self._is_building = True
+        self._saved_state = db.get_testspace_state()
 
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
@@ -326,6 +390,8 @@ class _ConfigPanel(QWidget):
         scroll.setWidget(container)
 
         self._build()
+        self._is_building = False
+        self._restore_state()
 
     def _build(self) -> None:
         # ── Test name ──────────────────────────────────────────────────
@@ -334,6 +400,7 @@ class _ConfigPanel(QWidget):
         self._name_edit = QLineEdit()
         self._name_edit.setPlaceholderText("My Test Run")
         self._name_edit.setText("Test Run")
+        self._name_edit.textChanged.connect(self._persist_state)
         name_layout.addWidget(self._name_edit)
         self._content.addWidget(name_card)
 
@@ -361,6 +428,7 @@ class _ConfigPanel(QWidget):
             "configured in the Settings panel for this test run."
         )
         self._override_btn.toggled.connect(self._on_override_toggled)
+        self._override_btn.toggled.connect(self._persist_state)
         tools_hdr.addWidget(self._override_btn)
         tools_layout.addLayout(tools_hdr)
 
@@ -383,6 +451,7 @@ class _ConfigPanel(QWidget):
         for tool_id, tool_fn in TOOL_MAP.items():
             cb = QCheckBox(tool_id)
             cb.setChecked(True)
+            cb.toggled.connect(self._persist_state)
             desc = getattr(tool_fn, "description", "")
             if desc:
                 cb.setToolTip(desc[:140])
@@ -427,6 +496,7 @@ class _ConfigPanel(QWidget):
         self._rpm_spin.setValue(10)
         self._rpm_spin.setSpecialValueText("Unlimited")
         self._rpm_spin.setToolTip("Maximum agent runs per minute (0 = no limit).")
+        self._rpm_spin.valueChanged.connect(self._persist_state)
         rpm_row.addWidget(self._rpm_spin)
         rpm_row.addStretch()
         settings_layout.addLayout(rpm_row)
@@ -444,14 +514,16 @@ class _ConfigPanel(QWidget):
         self._tools_container.setVisible(checked)
 
     def _add_standalone(self) -> None:
-        grp = _StandaloneGroup()
+        grp = _StandaloneGroup(on_change=self._persist_state)
         self._query_groups.append(grp)
         self._queries_layout.addWidget(grp)
+        self._persist_state()
 
     def _add_followup(self) -> None:
-        grp = _FollowupGroup()
+        grp = _FollowupGroup(on_change=self._persist_state)
         self._query_groups.append(grp)
         self._queries_layout.addWidget(grp)
+        self._persist_state()
 
     # ── Public ────────────────────────────────────────────────────────
 
@@ -468,10 +540,79 @@ class _ConfigPanel(QWidget):
             self._prov_layout.addWidget(none_lbl)
             return
 
+        selected_ids = set(self._saved_state.get("profile_ids", []))
         for p in profiles:
-            row = _ProviderRow(p)
+            row = _ProviderRow(p, on_change=self._persist_state)
+            if selected_ids:
+                row.set_checked(p["id"] in selected_ids)
             self._prov_layout.addWidget(row)
             self._provider_rows.append(row)
+
+        if not self._is_restoring_state:
+            self._persist_state()
+
+    def _snapshot_state(self) -> dict:
+        from shiboken6 import isValid
+
+        self._query_groups = [g for g in self._query_groups if isValid(g)]
+        return {
+            "name": self._name_edit.text().strip() or "Test Run",
+            "profile_ids": [r.profile_id for r in self._provider_rows if r.is_checked],
+            "tool_override": self._override_btn.isChecked(),
+            "tool_ids": [tid for tid, cb in self._tool_checks.items() if cb.isChecked()],
+            "queries": [grp.export_state() for grp in self._query_groups],
+            "max_rpm": self._rpm_spin.value(),
+        }
+
+    def _persist_state(self, *_args) -> None:
+        if self._is_restoring_state or self._is_building:
+            return
+        self._saved_state = self._snapshot_state()
+        db.save_testspace_state(self._saved_state)
+
+    def _clear_query_groups(self) -> None:
+        for grp in list(self._query_groups):
+            self._queries_layout.removeWidget(grp)
+            grp.deleteLater()
+        self._query_groups.clear()
+
+    def _restore_state(self) -> None:
+        state = self._saved_state
+        if not state:
+            return
+
+        self._is_restoring_state = True
+        try:
+            self._name_edit.setText(state.get("name", "Test Run"))
+            self._override_btn.setChecked(bool(state.get("tool_override", False)))
+
+            selected_tool_ids = set(state.get("tool_ids", []))
+            if selected_tool_ids:
+                for tool_id, cb in self._tool_checks.items():
+                    cb.setChecked(tool_id in selected_tool_ids)
+
+            max_rpm = state.get("max_rpm")
+            if isinstance(max_rpm, int):
+                self._rpm_spin.setValue(max_rpm)
+
+            self.reload_providers()
+
+            self._clear_query_groups()
+            for group_state in state.get("queries", []):
+                if group_state.get("type") == "followup":
+                    grp = _FollowupGroup(
+                        fields=group_state.get("fields") or ["", ""],
+                        on_change=self._persist_state,
+                    )
+                else:
+                    grp = _StandaloneGroup(
+                        text=group_state.get("text", ""),
+                        on_change=self._persist_state,
+                    )
+                self._query_groups.append(grp)
+                self._queries_layout.addWidget(grp)
+        finally:
+            self._is_restoring_state = False
 
     def get_config(self) -> dict | None:
         name = self._name_edit.text().strip() or "Test Run"

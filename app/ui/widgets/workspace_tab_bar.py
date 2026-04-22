@@ -59,6 +59,8 @@ class WorkspaceTabBar(QWidget):
     workspace_created        = Signal()
     workspace_renamed        = Signal(str, str)   # workspace_id, new_name
     workspace_view_requested = Signal()           # pill clicked → go back to workspace
+    workspace_archived       = Signal(str)        # workspace_id
+    workspace_deleted        = Signal(str)        # workspace_id
     app_settings_requested   = Signal()
     home_requested           = Signal()
     dashboard_requested      = Signal()
@@ -322,12 +324,69 @@ class WorkspaceTabBar(QWidget):
         dlg.renamed.connect(lambda wid, name: self._on_rename_committed(wid, name))
         dlg.color_changed.connect(lambda wid, color: self._on_color_changed(wid, color))
         dlg.profile_changed.connect(lambda wid, pid: db.set_workspace_profile(wid, pid or None))
+        dlg.archive_requested.connect(self._on_archive_workspace)
+        dlg.delete_requested.connect(self._on_delete_workspace)
         # Position near the tab
         tab = self._tab_widgets.get(workspace_id)
         if tab:
             pos = tab.mapToGlobal(tab.rect().bottomLeft())
             dlg.move(pos)
         dlg.exec()
+
+    def _on_archive_workspace(self, workspace_id: str) -> None:
+        db.archive_workspace(workspace_id)
+        tab = self._tab_widgets.pop(workspace_id, None)
+        if tab:
+            self._tabs_layout.removeWidget(tab)
+            tab.deleteLater()
+        # Switch to another workspace if the archived one was active
+        if self._current_id == workspace_id:
+            remaining = list(self._tab_widgets.keys())
+            if remaining:
+                self._set_active(remaining[0])
+            else:
+                self._current_id = None
+        self.workspace_archived.emit(workspace_id)
+
+    def _on_delete_workspace(self, workspace_id: str) -> None:
+        from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QListWidgetItem, QMessageBox
+        ws = db.get_workspace(workspace_id)
+        if not ws:
+            return
+        sessions = db.list_sessions(workspace_id, include_archived=True)
+        # Build confirmation dialog with session preview
+        confirm = QMessageBox(self)
+        confirm.setIcon(QMessageBox.Icon.Warning)
+        confirm.setWindowTitle("Permanently Delete Workspace")
+        n = len(sessions)
+        preview = ", ".join(s["title"] for s in sessions[:5])
+        if n > 5:
+            preview += f" … and {n - 5} more"
+        detail = (
+            f"Workspace: {ws['name']}\n"
+            f"This will permanently delete {n} chat session{'s' if n != 1 else ''}"
+            + (f":\n  {preview}" if sessions else ".")
+        )
+        confirm.setText(f"Permanently delete workspace '{ws['name']}' and all its data?")
+        confirm.setDetailedText(detail)
+        confirm.setStandardButtons(
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel
+        )
+        confirm.setDefaultButton(QMessageBox.StandardButton.Cancel)
+        if confirm.exec() != QMessageBox.StandardButton.Yes:
+            return
+        db.delete_workspace(workspace_id)
+        tab = self._tab_widgets.pop(workspace_id, None)
+        if tab:
+            self._tabs_layout.removeWidget(tab)
+            tab.deleteLater()
+        if self._current_id == workspace_id:
+            remaining = list(self._tab_widgets.keys())
+            if remaining:
+                self._set_active(remaining[0])
+            else:
+                self._current_id = None
+        self.workspace_deleted.emit(workspace_id)
 
     def _on_rename_committed(self, workspace_id: str, name: str) -> None:
         if not name.strip():
@@ -344,50 +403,40 @@ class WorkspaceTabBar(QWidget):
 # ── Individual tab widget ──────────────────────────────────────────────────────
 
 class _WorkspaceTab(QWidget):
-    clicked           = Signal()
+    clicked            = Signal()
     settings_requested = Signal()
 
     def __init__(self, ws: dict, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self._ws_id   = ws["id"]
-        self._active  = False
+        self._ws_id  = ws["id"]
+        self._active = False
         self.setFixedHeight(36)
         self.setMinimumWidth(80)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.customContextMenuRequested.connect(
+            lambda pos: self.settings_requested.emit()
+        )
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(10, 0, 4, 0)
+        layout.setContentsMargins(10, 0, 10, 0)
         layout.setSpacing(2)
 
-        # Inline label that can be replaced by a QLineEdit on double-click
         self._label = QLabel(ws["name"])
         self._label.setStyleSheet(f"color: {ws['color']}; font-weight: 600; font-size: 12px;")
         self._label.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
+        self._label.setToolTip(f"{ws['name']}  —  right-click for settings")
         layout.addWidget(self._label, 1)
-        self._label.setToolTip(ws["name"])
-
-        self._settings_btn = QPushButton("⚙")
-        self._settings_btn.setFixedSize(20, 20)
-        self._settings_btn.setStyleSheet(
-            f"QPushButton {{ background: transparent; color: {theme.TEXT_MUTED};"
-            f" font-size: 12px; border: none; padding: 0; }}"
-            f"QPushButton:hover {{ color: {theme.TEXT_PRIMARY}; }}"
-        )
-        self._settings_btn.setToolTip("Workspace settings")
-        self._settings_btn.clicked.connect(self.settings_requested)
-        self._settings_btn.setVisible(False)
-        layout.addWidget(self._settings_btn)
 
         self._update_style()
 
     def update_from_workspace(self, ws: dict) -> None:
         self._label.setText(ws["name"])
         self._label.setStyleSheet(f"color: {ws['color']}; font-weight: 600; font-size: 12px;")
-        self._label.setToolTip(ws["name"])
+        self._label.setToolTip(f"{ws['name']}  —  right-click for settings")
 
     def set_active(self, active: bool) -> None:
         self._active = active
-        self._settings_btn.setVisible(active)
         self._update_style()
 
     def _update_style(self) -> None:
@@ -405,14 +454,18 @@ class _WorkspaceTab(QWidget):
     def mousePressEvent(self, event) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
             self.clicked.emit()
+        else:
+            super().mousePressEvent(event)
 
 
 # ── Workspace settings popover ────────────────────────────────────────────────
 
 class _WorkspaceSettingsPopover(QDialog):
-    renamed        = Signal(str, str)   # workspace_id, new_name
-    color_changed  = Signal(str, str)   # workspace_id, hex_color
-    profile_changed = Signal(str, str)  # workspace_id, profile_id ("" = global)
+    renamed          = Signal(str, str)   # workspace_id, new_name
+    color_changed    = Signal(str, str)   # workspace_id, hex_color
+    profile_changed  = Signal(str, str)  # workspace_id, profile_id ("" = global)
+    archive_requested = Signal(str)       # workspace_id
+    delete_requested  = Signal(str)       # workspace_id
 
     def __init__(self, ws: dict, parent: QWidget | None = None) -> None:
         super().__init__(parent, Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
@@ -517,9 +570,40 @@ class _WorkspaceSettingsPopover(QDialog):
         apply_profile_btn.clicked.connect(self._apply_profile)
         layout.addWidget(apply_profile_btn)
 
+        sep5 = QFrame()
+        sep5.setFrameShape(QFrame.Shape.HLine)
+        sep5.setStyleSheet(f"color: {theme.BORDER_COLOR};")
+        layout.addWidget(sep5)
+
+        archive_btn = QPushButton("Archive Workspace")
+        archive_btn.setStyleSheet(
+            f"QPushButton {{ color: {theme.TEXT_MUTED}; text-align: left; }}"
+            f"QPushButton:hover {{ color: {theme.TEXT_PRIMARY}; }}"
+        )
+        archive_btn.setToolTip("Hide this workspace (can be restored later)")
+        archive_btn.clicked.connect(self._on_archive)
+        layout.addWidget(archive_btn)
+
+        delete_btn = QPushButton("Delete Workspace Permanently…")
+        delete_btn.setStyleSheet(
+            "QPushButton { color: #c0392b; text-align: left; }"
+            "QPushButton:hover { color: #e74c3c; }"
+        )
+        delete_btn.setToolTip("Permanently delete this workspace and all its sessions")
+        delete_btn.clicked.connect(self._on_delete)
+        layout.addWidget(delete_btn)
+
         close_btn = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         close_btn.rejected.connect(self.accept)
         layout.addWidget(close_btn)
+
+    def _on_archive(self) -> None:
+        self.archive_requested.emit(self._ws_id)
+        self.accept()
+
+    def _on_delete(self) -> None:
+        self.delete_requested.emit(self._ws_id)
+        self.accept()
 
     def _apply_rename(self) -> None:
         name = self._name_edit.text().strip()
